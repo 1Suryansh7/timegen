@@ -28,5 +28,5 @@ Also change the date in the note under the course list (`app.js`, search for "te
 - CDCs: BITS semester charts and ChronoFactorem's public list (MIT licence, crux-bphc/chronofactorem-rewrite).
 - DELs and HUELs: BITS "Details of Programmes" PDF, 2022. Newer courses are placed by department and marked in the app.
 - First-year sets: worked out from the semester I 2026-27 registration package. BITS had not published a semester II one.
-- Photos: Wikimedia Commons, cropped and resized. `day.jpg` by JRDkg, `night.jpg` by Gorlapraveen123, `flowers.jpg` by Sankhyac, `storm.jpg` by Sanyam.wikime (all CC BY-SA 4.0), `dusk.jpg` by Vinwe (CC BY-SA 3.0). Keep the credits on the page; the licences require them.
+- Photos: Wikimedia Commons, cropped and resized. `day.jpg` by JRDkg, `night.jpg` by Gorlapraveen123, `flowers.jpg` by Sankhyac, `storm.jpg` by Sanyam.wikime (all CC BY-SA 4.0), `dusk.jpg` by Vinwe (CC BY-SA 3.0). Keep the "Photo credits" link on the first page; the licences require it.
 - Logo: from the cover of the timetable PDF. It is a BITS Pilani trademark, so keep the "Not run by or endorsed by BITS Pilani" line next to it.

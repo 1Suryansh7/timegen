@@ -29,9 +29,9 @@ const units = n => S.year === 1 ? `${n} credit hours` : `${n} cred${n === 1 ? ''
 const LIMIT = 25, total = l => l.reduce((n, id) => n + byId.get(id).u, 0), left = () => S.year === 1 ? Infinity : LIMIT - total(plan().courses);   // creds; first-years are on the new credit-hour system
 const fit = id => byId.get(id).u > left() ? { is: 'full' } : E.probe(id, plan().courses, plan().picks);
 const tone = id => { const h = HUE[Math.max(0, plan().courses.indexOf(id)) % HUE.length]; return root.dataset.theme === 'dark' ? `--c:oklch(.31 .062 ${h});--d:oklch(.44 .1 ${h});--f:oklch(.95 .03 ${h});--k:oklch(.79 .13 ${h});--o:#121315` : `--c:oklch(.94 .042 ${h});--d:oklch(.84 .095 ${h});--f:oklch(.31 .085 ${h});--k:oklch(.54 .155 ${h});--o:#fff`; };
-/* photos from Wikimedia Commons, cropped; their licences ask for the credit shown on each */
+/* photos from Wikimedia Commons, cropped; their licences ask for credit, which is behind the "Photo credits" link */
 const SHOTS = { day: ['JRDkg', 'CC BY-SA 4.0', 'Bits_Clock_tower.jpg', 'The BITS Pilani clock tower above the garden'], night: ['Gorlapraveen123', 'CC BY-SA 4.0', 'BITS_Pilani.jpg', 'Sunrise behind the BITS Pilani clock tower'], flowers: ['Sankhyac', 'CC BY-SA 4.0', 'Clock_Tower,_BITS_Pilani.jpg', 'Red flowers in front of the clock tower'], storm: ['Sanyam.wikime', 'CC BY-SA 4.0', 'Sandstorm,_BITS_Pilani,_Pilani_(Rajasthan).jpg', 'A sandstorm rising behind the clock tower'], dusk: ['Vinwe', 'CC BY-SA 3.0', 'BITS_Clocktower.jpg', 'The clock tower at dusk'] };
-const shot = (n, cls) => `<figure class="${cls} ${n}"><img src="img/${n}.jpg" alt="${SHOTS[n][3]}"><figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:${SHOTS[n][2]}" target="_blank" rel="noopener">${SHOTS[n][0]}</a>, ${SHOTS[n][1]}</figcaption></figure>`;
+const shot = (n, cls) => `<figure class="${cls} ${n}"><img src="img/${n}.jpg" alt="${SHOTS[n][3]}"></figure>`;
 for (const c of TT.courses) for (const s of c.sec) { s.i = s.i.map(x => x.replace(/\s*\(…?$/, '…')); if (s.i.length > 1) s.i = s.i.filter(x => x !== 'To be announced'); }
 const team = s => s.i.length ? s.i.slice(0, 3).join(', ') + (s.i.length > 3 ? ` +${s.i.length - 3}` : '') : 'Teacher not listed';
 const progress = () => { const p = plan(), all = p.courses.flatMap(id => asks(id).map(k => [id, k])); return { all: all.length, got: all.filter(([id, k]) => p.picks[id]?.[k]).length }; };
@@ -46,12 +46,13 @@ function gate() {
   $('gate').innerHTML = `${shot(step > 1 ? 'flowers' : root.dataset.theme === 'dark' ? 'night' : 'day', 'shot')}<div class="core">${step === 1 ? `<img class="crest" src="img/bits-logo.png" alt="BITS Pilani" width="92" height="92"><h1>Which year are you in?</h1><p class="lead">BITS Pilani, second semester 2026–27</p><div class="years">${YEARS.map((n, i) => `<button data-year="${i + 1}" aria-label="${n} year">${n}</button>`).join('')}</div>`
     : step === 2 ? `<button class="back" data-back="1">${YEARS[y - 1]} year</button><h1>${y === 5 ? 'Your M.Sc.?' : 'Your branch?'}</h1>${y === 5 ? `<div class="brs">${pill(open('B'), 'deg')}</div>` : `<div class="cols"><section><h2>B.E.</h2>${pill(open('A'), 'deg')}</section><section><h2>M.Sc.</h2>${pill(open('B'), 'deg')}</section></div>`}`
     : `<button class="back" data-back="2">${G.deg} ${short(G.deg)}</button><h1>${y === 5 ? 'Your B.E.?' : 'Doing a dual degree?'}</h1><div class="brs">${y < 5 ? '<button class="wide" data-deg2="">No, just this one</button>' : ''}${pill(open('A'), 'deg2')}</div>`}
-<p class="fine">Made by a student. Not run by or endorsed by BITS Pilani.</p></div>`;
+<p class="fine">Made by a student. Not run by or endorsed by BITS Pilani. <button data-credits="1">Photo credits</button></p></div>`;
   pose(); if (step === 3 && !dual) enter();
 }
+const credits = () => ask(`<h2>Photo credits</h2><p>From Wikimedia Commons, cropped to fit.</p><ul class="moves">${Object.values(SHOTS).map(([by, lic, file, what]) => `<li>${what}<span>by <a href="https://commons.wikimedia.org/wiki/File:${file}" target="_blank" rel="noopener">${by}</a>, <a href="https://creativecommons.org/licenses/by-sa/${lic.slice(-3)}/" target="_blank" rel="noopener">${lic}</a></span></li>`).join('')}</ul>`, [['Close', null, 'quiet']]);
 function enter() { Object.assign(S, { year: G.year, deg: G.deg, deg2: G.deg2 || '' }); S.plans[key()] = plan() ? tidy(plan()) : start(); focus = ''; undo = spin = null; q = ''; save(); location.hash = 'build'; }
 $('gate').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return; const d = b.dataset; Lines.nudge();
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.credits) return credits(); Lines.nudge();
   if (d.year) G = { year: +d.year, deg: '', deg2: null }; else if (d.deg) { G.deg = d.deg; if (G.year < 2 || d.deg[0] !== 'B') return enter(); } else if ('deg2' in d) { G.deg2 = d.deg2; return enter(); } else if (d.back === '1') G.year = 0; else G.deg = '';
   gate(); scrollTo(0, 0);
 });
