@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BITS timetable planner</title>
+<meta name="description" content="Choose your own teachers and sections, avoid clashes, and plan your second semester 2026–27 timetable at BITS Pilani.">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('timetable-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
+<link rel="icon" href="img/bits-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="lines" aria-hidden="true"></canvas>
+<header class="bar"><a class="logo" href="#"><img src="img/bits-logo.png" alt="BITS Pilani" width="38" height="38">Timetable</a><nav id="nav" aria-label="Views"></nav><a class="me" id="me" href="#"></a><button class="theme" id="theme"></button><div class="done" id="done" aria-hidden="true"><i></i></div></header>
+<main id="gate" class="gate" hidden></main>
+<main id="main" hidden></main>
+<dialog id="dlg"></dialog><dialog id="side" class="drawer"></dialog><div id="toast" role="status"></div>
+<noscript>This planner needs JavaScript.</noscript>
+<script src="data.js"></script><script src="engine.js"></script><script src="lines.js"></script><script src="app.js"></script>
+</body>
+</html>

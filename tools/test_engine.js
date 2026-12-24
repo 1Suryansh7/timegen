@@ -1,0 +1,36 @@
+// node test_engine.js : checks the data and rules without a browser
+globalThis.window = globalThis; const path = require('path'); require(path.join(__dirname, '../data.js')); require(path.join(__dirname, '../engine.js'));
+const E = globalThis.Engine, { TT, byId } = E, known = {}; let bad = 0, n = 0; const ok = (c, m) => { n++; if (!c) { bad++; if (bad < 25) console.log('FAIL', m); } };
+// an overlap check written differently from the engine's, to catch mistakes in either
+const naive = picks => { const seen = {}, out = []; for (const id in picks) { const own = new Set(); for (const s of Object.values(picks[id])) for (const [d, h] of byId.get(id).sec.find(x => x.n === s).t) { const k = d + ':' + h; if (seen[k] && !(byId.get(id).shared && own.has(k))) out.push(k); seen[k] = id; own.add(k); } } return out; };
+const whole = (picks, ids) => ids.every(id => Object.keys(byId.get(id).kinds).every(k => picks[id]?.[k]));
+let seed = 11; const rnd = n => (seed = seed * 16807 % 2147483647) % n;
+const random = ids => Object.fromEntries(ids.map(id => { const c = byId.get(id), p = {}; for (const k in c.kinds) p[k] = c.kinds[k][rnd(c.kinds[k].length)].n; if (c.shared) p.L = c.kinds.L.find(l => l.t.join() === E.sec(id, p.T).t.join()).n; return [id, p]; }));
+ok(TT.courses.length === 392, 'course count'); ok(TT.courses.filter(c => c.shared).map(c => c.id).join() === 'MGTS U102', 'only MGTS U102 shares its hour');
+let fixed = 0, none = 0, slow = 0;
+for (const y of [1, 2, 3, 4, 5]) for (const d in E.DEG) for (const d2 of ['', ...(d[0] === 'B' && y > 1 ? Object.keys(E.DEG).filter(x => x[0] === 'A') : [])]) {
+  if (E.STARTED[d] > 2027 - y || (d2 && E.STARTED[d2] > 2027 - y)) continue;
+  const st = { year: y, deg: d, deg2: d2 }, tag = `${y} ${d}${d2}`, ids = E.cdcs(st).map(x => x.id || x.any[0]), cg = E.catalogue(st), cats = new Set(Object.values(cg).map(v => v.cat).filter(Boolean));
+  for (const c of TT.courses) { const k = cg[c.id]; ok(k.no || (y === 1 ? c.cod >= 5000 && k.cat === 'CDC' : c.cod < 5000), tag + ' shows ' + c.id); }
+  if (y === 1) ok(![...cats].some(k => ['HUEL', 'ELEC', 'REPEAT'].includes(k)), tag + ' electives visible'); else ok(cats.has('HUEL') && cats.has('ELEC'), tag + ' has no electives');
+  if (!ids.length) { ok(y >= 4, tag + ' has no CDCs'); continue; }
+  const p = E.first(ids), ex = E.examClashes(ids); if (p) ok(whole(p, ids) && !naive(p).length && !E.clashes(p).length, tag + ' overlap');
+  else { const pair = ids.flatMap((a, i) => ids.slice(i + 1).map(b => [a, b])).find(q => !E.first(q)); ok(pair, tag + ' called impossible without a clashing pair'); (known[pair] ||= []).push(tag); }
+  if (ex.length) (known['exam ' + ex[0].ids] ||= []).push(tag);
+  if (d2 || !p) continue;
+  for (const a of E.arrange(ids, {}, { sat: 1, late: 1 }).slice(0, 5)) ok(!naive(a).length && whole(a, ids), tag + ' arrange');
+  for (const k of y === 1 ? [] : ['HUEL', 'ELEC']) for (const c of E.suggest(k, st, ids, p, 3)) { const q = E.first([...ids, c.id], p); ok(q && !naive(q).length && E.examClashes([...ids, c.id]).length <= ex.length, tag + ' bad suggestion ' + c.id); }
+  for (let i = 0; i < 6; i++) {                               // a random timetable, one section the student insists on, then repair it
+    const r = random(ids), id = ids[rnd(ids.length)], k = Object.keys(r[id])[0], must = { [id]: byId.get(id).shared ? r[id] : { [k]: r[id][k] } }, t = Date.now(), f = E.fixes(ids, r, must); slow = Math.max(slow, Date.now() - t);
+    if (!f.length) { none++; ok(!E.first(ids, must), `${tag} gave up on a solvable clash`); continue; }
+    fixed++; for (const x of f) ok(!naive(x.picks).length && whole(x.picks, ids) && x.picks[id][k] === r[id][k], tag + ' bad fix'); ok(f.every((x, i) => !i || x.moves.length >= f[i - 1].moves.length), tag + ' fixes out of order');
+    if (!naive(r).length) ok(f[0].moves.length === 0, tag + ' changed a clean timetable');
+    const parts = ids.flatMap(q => Object.keys(byId.get(q).kinds).filter(z => !(byId.get(q).shared && z === 'L')).map(z => [q, z]));   // is one change really not enough?
+    if (f[0].moves.length > 1) ok(!parts.some(([q, z]) => !(q === id && z === k) && byId.get(q).kinds[z].some(s => { const v = { ...r, [q]: { ...r[q], [z]: s.n } }; if (byId.get(q).shared) v[q].L = byId.get(q).kinds.L.find(l => l.t.join() === s.t.join()).n; return !naive(v).length; })), `${tag} changed ${f[0].moves.length} when 1 would do`);
+  }
+}
+console.log('repairs:', fixed, 'solved,', none, 'proven impossible, slowest', slow, 'ms');
+const st = { year: 2, deg: 'AA', deg2: '' }, ids = E.cdcs(st).map(x => x.id || x.any[0]); let t0 = Date.now(); const tally = {}, half = Object.fromEntries(ids.slice(0, 3).map(i => [i, { L: 'L1' }]));
+for (const c of TT.courses) if (E.catalogue(st)[c.id].cat && !ids.includes(c.id)) { const r = E.probe(c.id, ids, half); tally[r.is] = (tally[r.is] || 0) + 1; ok(r.is === 'fits' || r.with, 'probe without a reason ' + c.id); } console.log('probing every course:', tally, Date.now() - t0, 'ms');
+ok(E.at([[0, 4], [2, 4], [4, 10]]) === 'Mon, Wed 11 am and Fri 5 pm' && E.at([[1, 3], [1, 4], [1, 5]]) === 'Tue 10 am–1 pm' && E.at([[4, 6], [4, 7]]) === 'Fri 1–3 pm', 'times: ' + [E.at([[0, 4], [2, 4], [4, 10]]), E.at([[1, 3], [1, 4], [1, 5]]), E.at([[4, 6], [4, 7]])]);
+console.log('Clashes between compulsory courses, present in the BITS PDF itself:', Object.keys(known).length); if (process.argv[2] === '-v') for (const k in known) console.log('  ', k, '<-', known[k].join(' ')); console.log(n, 'checks,', bad, 'failed'); process.exit(bad ? 1 : 0);

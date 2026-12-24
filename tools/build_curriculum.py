@@ -1,0 +1,36 @@
+"""One-off: turn the official programme document + ChronoFactorem's CDC list into curriculum.json.
+Usage: python build_curriculum.py DETAILS_OF_PROGRAMMES.pdf CDCs.json
+Output is a plain file meant to be read and corrected by hand."""
+import json, re, sys, os
+import fitz
+doc = fitz.open(sys.argv[1]); chrono = json.load(open(sys.argv[2], encoding='utf-8'))
+pages = [' '.join(re.sub(r'\n\s*\d+\s*$', '\n', doc[n].get_text().strip()).split()) for n in range(67, 85)]
+t = re.sub(r'Course No\.? Course Title L P U', ' ', ' '.join(pages))
+end = t.index('A student may avail a maximum of 3 Project')
+hstart, hend = t.index('Pool of Humanities courses'), t.index('It may be noted that a student cannot count')
+codes = lambda s: sorted({f'{a} {b}' for a, b in re.findall(r'\b([A-Z]{2,5}) ([FG]\d{3})\b', s)})
+order = ['A9', 'A1', 'A2', 'A7', 'A3', 'AA', 'A8', 'AB', 'A4', 'A5', 'B1', 'B2', 'B3', 'B4', 'B5']
+marks = sorted([(m.start(), 'C') for m in re.finditer(r'(?<!ELECTIVE )CORE COURSES', t[:end])] +
+               [(m.start(), 'E') for m in re.finditer('DISCIPLINE ELECTIVE COURSES', t[:end])]) + [(end, 'Z')]
+core, dels, i = {}, {}, -1
+for j, (pos, k) in enumerate(marks[:-1]):
+    if k == 'C': i += 1
+    if i < len(order): (core if k == 'C' else dels)[order[i]] = codes(t[pos:marks[j + 1][0]])
+titles = {}
+for a, b, name in re.findall(r'\b([A-Z]{2,5}) ([FG]\d{3}) (.+?)\s+(?=\d)', t):
+    if len(name) < 75 and not re.search(r'[A-Z]{2,5} [FG]\d|COURSES|Course', name): titles.setdefault(f'{a} {b}', name)
+
+def cdc(k):
+    return {s: v for s, v in chrono[k].items() if s != '1-1' and s != '1-2'}
+deg = {k: cdc(k) for k in chrono}
+# Not in ChronoFactorem's list: Manufacturing (programme document p.15); AJ and B7 started in 2025, so only 2-2 exists yet,
+# read from the timetable's own ENVS and SNS courses.
+deg['AB'] = {'2-1': ['MATH F211', 'MF F211', 'MF F216', 'MF F217', 'MF F218'], '2-2': ['MF F219', 'MF F220', 'MF F221', 'MF F222', 'BITS F225', 'ECON/MGTS F211/F211'],
+             '3-1': ['MF F314', 'MF F315', 'MF F316'], '3-2': ['MF F317', 'MF F318', 'MF F319', 'MF F320']}
+deg['AJ'] = {'2-2': ['ENVS F221', 'ENVS F222', 'ENVS F223', 'ENVS F224']}
+deg['B7'] = {'2-2': ['SNS F212', 'SNS F213', 'SNS F243', 'SNS F244']}
+# Pharmacy: programme document p.17, plus PHA F217 which this timetable runs alongside them.
+deg['A5']['2-2'] = ['PHA F241', 'PHA F215', 'PHA F244', 'PHA F217', 'MATH F113']
+json.dump({'cdc': deg, 'del': dels, 'huel': codes(t[hstart:hend]), 'titles': titles},
+          open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'curriculum.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+print(len(deg), 'degrees', {k: len(v) for k, v in dels.items()}, 'huel', len(codes(t[hstart:hend])), 'titles', len(titles))

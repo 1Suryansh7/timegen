@@ -1,0 +1,3746 @@
+{
+ "cdc": {
+  "A1": {
+   "2-1": [
+    "MATH F211",
+    "CHE F211",
+    "CHE F212",
+    "CHE F213",
+    "CHE F214",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "CHE F241",
+    "CHE F242",
+    "CHE F243",
+    "CHE F244",
+    "BITS F225"
+   ],
+   "3-1": [
+    "CHE F311",
+    "CHE F312",
+    "CHE F313",
+    "CHE F314"
+   ],
+   "3-2": [
+    "CHE F341",
+    "CHE F342",
+    "CHE F343"
+   ]
+  },
+  "A2": {
+   "2-1": [
+    "MATH F211",
+    "CE F211",
+    "CE F231",
+    "CE F213",
+    "CE F230",
+    "BITS F225"
+   ],
+   "2-2": [
+    "CE F241",
+    "CE F242",
+    "CE F243",
+    "CE F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "CE F320",
+    "CE F312",
+    "CE F313"
+   ],
+   "3-2": [
+    "CE F342",
+    "CE F321",
+    "CE F343"
+   ]
+  },
+  "A3": {
+   "2-1": [
+    "MATH F211",
+    "EEE F211",
+    "EEE F212",
+    "EEE F215",
+    "EEE F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "EEE F241",
+    "EEE F242",
+    "EEE F243",
+    "EEE F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "EEE F311",
+    "MATH F212",
+    "EEE F313"
+   ],
+   "3-2": [
+    "EEE F341",
+    "EEE F342",
+    "EEE F312"
+   ]
+  },
+  "A4": {
+   "2-1": [
+    "MATH F211",
+    "ME F211",
+    "ME F212",
+    "ME F216",
+    "ME F217",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "ME F218",
+    "ME F219",
+    "ME F220",
+    "ME F221",
+    "BITS F225"
+   ],
+   "3-1": [
+    "ME F314",
+    "ME F315",
+    "ME F316",
+    "ME F317"
+   ],
+   "3-2": [
+    "ME F318",
+    "ME F319",
+    "ME F320",
+    "ME F341"
+   ]
+  },
+  "A7": {
+   "2-1": [
+    "MATH F211",
+    "CS F214",
+    "CS F222",
+    "CS F213",
+    "CS F215",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "CS F211",
+    "CS F241",
+    "CS F212",
+    "BITS F225"
+   ],
+   "3-1": [
+    "CS F351",
+    "CS F372",
+    "CS F301",
+    "CS F342"
+   ],
+   "3-2": [
+    "CS F363",
+    "CS F364",
+    "CS F303"
+   ]
+  },
+  "A8": {
+   "2-1": [
+    "MATH F211",
+    "INSTR F211",
+    "INSTR F212",
+    "INSTR F215",
+    "INSTR F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "INSTR F241",
+    "INSTR F242",
+    "INSTR F243",
+    "INSTR F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "INSTR F311",
+    "INSTR F312",
+    "INSTR F313"
+   ],
+   "3-2": [
+    "INSTR F341",
+    "INSTR F342",
+    "INSTR F343"
+   ]
+  },
+  "AA": {
+   "2-1": [
+    "MATH F211",
+    "ECE F211",
+    "ECE F212",
+    "ECE F215",
+    "ECE F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "ECE F241",
+    "ECE F242",
+    "ECE F243",
+    "ECE F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "ECE F311",
+    "ECE F331",
+    "ECE F434"
+   ],
+   "3-2": [
+    "ECE F341",
+    "ECE F343",
+    "ECE F344"
+   ]
+  },
+  "A5": {
+   "2-1": [
+    "PHA F215",
+    "PHA F211",
+    "BITS F218",
+    "PHA F217",
+    "BITS F225",
+    "BITS F111"
+   ],
+   "2-2": [
+    "PHA F241",
+    "PHA F215",
+    "PHA F244",
+    "PHA F217",
+    "MATH F113"
+   ],
+   "3-1": [
+    "PHA F311",
+    "PHA F312",
+    "PHA F244",
+    "PHA F315"
+   ],
+   "3-2": [
+    "PHA F341",
+    "PHA F342",
+    "PHA F343",
+    "PHA F344"
+   ]
+  },
+  "AD": {
+   "2-1": [
+    "MATH F211",
+    "MAC F211",
+    "MAC F212",
+    "MAC F213",
+    "MAC F214",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "MAC F241",
+    "MAC F242",
+    "MAC F243",
+    "MAC F244",
+    "MAC F245",
+    "BITS F225"
+   ],
+   "3-1": [
+    "MAC F311",
+    "MAC F312",
+    "MAC F313",
+    "MAC F314"
+   ],
+   "3-2": [
+    "MAC F341",
+    "MAC F342"
+   ]
+  },
+  "AJ": {
+   "2-2": [
+    "ENVS F221",
+    "ENVS F222",
+    "ENVS F223",
+    "ENVS F224"
+   ]
+  },
+  "B1": {
+   "2-1": [
+    "MATH F211",
+    "BIO F211",
+    "BIO F212",
+    "BIO F213",
+    "BIO F214",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "BIO F241",
+    "BIO F242",
+    "BIO F243",
+    "BIO F244",
+    "BITS F225"
+   ],
+   "3-1": [
+    "BIO F311",
+    "BIO F312",
+    "BIO F313"
+   ],
+   "3-2": [
+    "BIO F341",
+    "BIO F342",
+    "BIO F215"
+   ]
+  },
+  "B1A1": {
+   "2-1": [
+    "MATH F211",
+    "BIO F211",
+    "BIO F212",
+    "BIO F213",
+    "BIO F214",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "BIO F241",
+    "BIO F242",
+    "BIO F243",
+    "BIO F244",
+    "BITS F225"
+   ],
+   "3-1": [
+    "BIO F311",
+    "BIO F312",
+    "BIO F313",
+    "CHE F211",
+    "CHE F212",
+    "CHE F213",
+    "CHE F214"
+   ],
+   "3-2": [
+    "BIO F341",
+    "BIO F342",
+    "BIO F215",
+    "CHE F241",
+    "CHE F242",
+    "CHE F243",
+    "CHE F244"
+   ],
+   "4-1": [
+    "CHE F311",
+    "CHE F312",
+    "CHE F313",
+    "CHE F314"
+   ],
+   "4-2": [
+    "CHE F341",
+    "CHE F342",
+    "CHE F343"
+   ]
+  },
+  "B1A2": {
+   "2-1": [
+    "MATH F211",
+    "BIO F211",
+    "BIO F212",
+    "BIO F213",
+    "BIO F214",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "BIO F241",
+    "BIO F242",
+    "BIO F243",
+    "BIO F244",
+    "BITS F225"
+   ],
+   "3-1": [
+    "BIO F311",
+    "BIO F312",
+    "BIO F313",
+    "CE F211",
+    "CE F231",
+    "CE F213",
+    "CE F230"
+   ],
+   "3-2": [
+    "BIO F341",
+    "BIO F342",
+    "BIO F215",
+    "CE F241",
+    "CE F242",
+    "CE F243",
+    "CE F244"
+   ],
+   "4-1": [
+    "CE F320",
+    "CE F312",
+    "CE F313"
+   ],
+   "4-2": [
+    "CE F342",
+    "CE F321",
+    "CE F343"
+   ]
+  },
+  "B1A3": {
+   "2-1": [
+    "MATH F211",
+    "BIO F211",
+    "BIO F212",
+    "BIO F213",
+    "BIO F214",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "BIO F241",
+    "BIO F242",
+    "BIO F243",
+    "BIO F244",
+    "BITS F225"
+   ],
+   "3-1": [
+    "BIO F311",
+    "BIO F312",
+    "BIO F313",
+    "EEE F211",
+    "EEE F212",
+    "EEE F215",
+    "EEE F214"
+   ],
+   "3-2": [
+    "BIO F341",
+    "BIO F342",
+    "BIO F215",
+    "EEE F241",
+    "EEE F242",
+    "EEE F243",
+    "EEE F244"
+   ],
+   "4-1": [
+    "EEE F311",
+    "MATH F212",
+    "EEE F313"
+   ],
+   "4-2": [
+    "EEE F341",
+    "EEE F342",
+    "EEE F312"
+   ]
+  },
+  "B1A4": {
+   "2-1": [
+    "MATH F211",
+    "BIO F211",
+    "BIO F212",
+    "BIO F213",
+    "BIO F214",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "BIO F241",
+    "BIO F242",
+    "BIO F243",
+    "BIO F244",
+    "BITS F225"
+   ],
+   "3-1": [
+    "BIO F311",
+    "BIO F312",
+    "BIO F313",
+    "ME F211",
+    "ME F212",
+    "ME F216",
+    "ME F217"
+   ],
+   "3-2": [
+    "BIO F341",
+    "BIO F342",
+    "BIO F215",
+    "ME F218",
+    "ME F219",
+    "ME F220",
+    "ME F221"
+   ],
+   "4-1": [
+    "ME F314",
+    "ME F315",
+    "ME F316",
+    "ME F317"
+   ],
+   "4-2": [
+    "ME F318",
+    "ME F319",
+    "ME F320",
+    "ME F341"
+   ]
+  },
+  "B1A7": {
+   "2-1": [
+    "MATH F211",
+    "BIO F211",
+    "BIO F212",
+    "BIO F213",
+    "BIO F214",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "BIO F241",
+    "BIO F242",
+    "BIO F243",
+    "BIO F244",
+    "BITS F225"
+   ],
+   "3-1": [
+    "BIO F311",
+    "BIO F312",
+    "BIO F313",
+    "CS F214",
+    "CS F222",
+    "CS F213",
+    "CS F215"
+   ],
+   "3-2": [
+    "BIO F341",
+    "BIO F342",
+    "BIO F215",
+    "CS F211",
+    "CS F241",
+    "CS F212"
+   ],
+   "4-1": [
+    "CS F351",
+    "CS F372",
+    "CS F301",
+    "CS F342"
+   ],
+   "4-2": [
+    "CS F363",
+    "CS F364",
+    "CS F303"
+   ]
+  },
+  "B1A8": {
+   "2-1": [
+    "MATH F211",
+    "BIO F211",
+    "BIO F212",
+    "BIO F213",
+    "BIO F214",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "BIO F241",
+    "BIO F242",
+    "BIO F243",
+    "BIO F244",
+    "BITS F225"
+   ],
+   "3-1": [
+    "BIO F311",
+    "BIO F312",
+    "BIO F313",
+    "INSTR F211",
+    "INSTR F212",
+    "INSTR F215",
+    "INSTR F214"
+   ],
+   "3-2": [
+    "BIO F341",
+    "BIO F342",
+    "BIO F215",
+    "INSTR F241",
+    "INSTR F242",
+    "INSTR F243",
+    "INSTR F244"
+   ],
+   "4-1": [
+    "INSTR F311",
+    "INSTR F312",
+    "INSTR F313"
+   ],
+   "4-2": [
+    "INSTR F341",
+    "INSTR F342",
+    "INSTR F343"
+   ]
+  },
+  "B1AA": {
+   "2-1": [
+    "MATH F211",
+    "BIO F211",
+    "BIO F212",
+    "BIO F213",
+    "BIO F214",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "BIO F241",
+    "BIO F242",
+    "BIO F243",
+    "BIO F244",
+    "BITS F225"
+   ],
+   "3-1": [
+    "BIO F311",
+    "BIO F312",
+    "BIO F313",
+    "ECE F211",
+    "ECE F212",
+    "ECE F215",
+    "ECE F214"
+   ],
+   "3-2": [
+    "BIO F341",
+    "BIO F342",
+    "BIO F215",
+    "ECE F241",
+    "ECE F242",
+    "ECE F243",
+    "ECE F244"
+   ],
+   "4-1": [
+    "ECE F311",
+    "ECE F331",
+    "ECE F434"
+   ],
+   "4-2": [
+    "ECE F341",
+    "ECE F343",
+    "ECE F344"
+   ]
+  },
+  "B1AD": {
+   "2-1": [
+    "MATH F211",
+    "BIO F211",
+    "BIO F212",
+    "BIO F213",
+    "BIO F214",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "BIO F241",
+    "BIO F242",
+    "BIO F243",
+    "BIO F244",
+    "BITS F225"
+   ],
+   "3-1": [
+    "BIO F311",
+    "BIO F312",
+    "BIO F313",
+    "MAC F211",
+    "MAC F212",
+    "MAC F213",
+    "MAC F214"
+   ],
+   "3-2": [
+    "BIO F341",
+    "BIO F342",
+    "BIO F215",
+    "MAC F241",
+    "MAC F242",
+    "MAC F243",
+    "MAC F244",
+    "MAC F245"
+   ],
+   "4-1": [
+    "MAC F311",
+    "MAC F312",
+    "MAC F313",
+    "MAC F314"
+   ],
+   "4-2": [
+    "MAC F341",
+    "MAC F342"
+   ]
+  },
+  "B2": {
+   "2-1": [
+    "MATH F211",
+    "CHEM F211",
+    "CHEM F212",
+    "CHEM F213",
+    "CHEM F214",
+    "PHY F212",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "CHEM F241",
+    "CHEM F242",
+    "CHEM F243",
+    "CHEM F244",
+    "BITS F225"
+   ],
+   "3-1": [
+    "CHEM F311",
+    "CHEM F312",
+    "CHEM F313"
+   ],
+   "3-2": [
+    "CHEM F341",
+    "CHEM F342",
+    "CHEM F343"
+   ]
+  },
+  "B2A1": {
+   "2-1": [
+    "MATH F211",
+    "CHEM F211",
+    "CHEM F212",
+    "CHEM F213",
+    "CHEM F214",
+    "PHY F212",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "CHEM F241",
+    "CHEM F242",
+    "CHEM F243",
+    "CHEM F244",
+    "BITS F225"
+   ],
+   "3-1": [
+    "CHEM F311",
+    "CHEM F312",
+    "CHEM F313",
+    "CHE F211",
+    "CHE F212",
+    "CHE F213"
+   ],
+   "3-2": [
+    "CHEM F341",
+    "CHEM F342",
+    "CHEM F343",
+    "CHE F241",
+    "CHE F242",
+    "CHE F243",
+    "CHE F244"
+   ],
+   "4-1": [
+    "CHE F311",
+    "CHE F312",
+    "CHE F313",
+    "CHE F314"
+   ],
+   "4-2": [
+    "CHE F341",
+    "CHE F342",
+    "CHE F343"
+   ]
+  },
+  "B2A2": {
+   "2-1": [
+    "MATH F211",
+    "CHEM F211",
+    "CHEM F212",
+    "CHEM F213",
+    "CHEM F214",
+    "PHY F212",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "CHEM F241",
+    "CHEM F242",
+    "CHEM F243",
+    "CHEM F244",
+    "BITS F225"
+   ],
+   "3-1": [
+    "CHEM F311",
+    "CHEM F312",
+    "CHEM F313",
+    "CE F211",
+    "CE F231",
+    "CE F213",
+    "CE F230"
+   ],
+   "3-2": [
+    "CHEM F341",
+    "CHEM F342",
+    "CHEM F343",
+    "CE F241",
+    "CE F242",
+    "CE F243",
+    "CE F244"
+   ],
+   "4-1": [
+    "CE F320",
+    "CE F312",
+    "CE F313"
+   ],
+   "4-2": [
+    "CE F342",
+    "CE F321",
+    "CE F343"
+   ]
+  },
+  "B2A3": {
+   "2-1": [
+    "MATH F211",
+    "CHEM F211",
+    "CHEM F212",
+    "CHEM F213",
+    "CHEM F214",
+    "PHY F212",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "CHEM F241",
+    "CHEM F242",
+    "CHEM F243",
+    "CHEM F244",
+    "BITS F225"
+   ],
+   "3-1": [
+    "CHEM F311",
+    "CHEM F312",
+    "CHEM F313",
+    "EEE F211",
+    "EEE F212",
+    "EEE F215",
+    "EEE F214"
+   ],
+   "3-2": [
+    "CHEM F341",
+    "CHEM F342",
+    "CHEM F343",
+    "EEE F241",
+    "EEE F242",
+    "EEE F243",
+    "EEE F244"
+   ],
+   "4-1": [
+    "EEE F311",
+    "MATH F212",
+    "EEE F313"
+   ],
+   "4-2": [
+    "EEE F341",
+    "EEE F342",
+    "EEE F312"
+   ]
+  },
+  "B2A4": {
+   "2-1": [
+    "MATH F211",
+    "CHEM F211",
+    "CHEM F212",
+    "CHEM F213",
+    "CHEM F214",
+    "PHY F212",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "CHEM F241",
+    "CHEM F242",
+    "CHEM F243",
+    "CHEM F244",
+    "BITS F225"
+   ],
+   "3-1": [
+    "CHEM F311",
+    "CHEM F312",
+    "CHEM F313",
+    "ME F211",
+    "ME F212",
+    "ME F216",
+    "ME F217"
+   ],
+   "3-2": [
+    "CHEM F341",
+    "CHEM F342",
+    "CHEM F343",
+    "ME F218",
+    "ME F219",
+    "ME F220",
+    "ME F221"
+   ],
+   "4-1": [
+    "ME F314",
+    "ME F315",
+    "ME F316",
+    "ME F317"
+   ],
+   "4-2": [
+    "ME F318",
+    "ME F319",
+    "ME F320",
+    "ME F341"
+   ]
+  },
+  "B2A7": {
+   "2-1": [
+    "MATH F211",
+    "CHEM F211",
+    "CHEM F212",
+    "CHEM F213",
+    "CHEM F214",
+    "PHY F212",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "CHEM F241",
+    "CHEM F242",
+    "CHEM F243",
+    "CHEM F244",
+    "BITS F225"
+   ],
+   "3-1": [
+    "CHEM F311",
+    "CHEM F312",
+    "CHEM F313",
+    "CS F214",
+    "CS F222",
+    "CS F213",
+    "CS F215"
+   ],
+   "3-2": [
+    "CHEM F341",
+    "CHEM F342",
+    "CHEM F343",
+    "CS F211",
+    "CS F241",
+    "CS F212"
+   ],
+   "4-1": [
+    "CS F351",
+    "CS F372",
+    "CS F301",
+    "CS F342"
+   ],
+   "4-2": [
+    "CS F363",
+    "CS F364",
+    "CS F303"
+   ]
+  },
+  "B2A8": {
+   "2-1": [
+    "MATH F211",
+    "CHEM F211",
+    "CHEM F212",
+    "CHEM F213",
+    "CHEM F214",
+    "PHY F212",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "CHEM F241",
+    "CHEM F242",
+    "CHEM F243",
+    "CHEM F244",
+    "BITS F225"
+   ],
+   "3-1": [
+    "CHEM F311",
+    "CHEM F312",
+    "CHEM F313",
+    "INSTR F211",
+    "INSTR F212",
+    "INSTR F215",
+    "INSTR F214"
+   ],
+   "3-2": [
+    "CHEM F341",
+    "CHEM F342",
+    "CHEM F343",
+    "INSTR F241",
+    "INSTR F242",
+    "INSTR F243",
+    "INSTR F244"
+   ],
+   "4-1": [
+    "INSTR F311",
+    "INSTR F312",
+    "INSTR F313"
+   ],
+   "4-2": [
+    "INSTR F341",
+    "INSTR F342",
+    "INSTR F343"
+   ]
+  },
+  "B2AA": {
+   "2-1": [
+    "MATH F211",
+    "CHEM F211",
+    "CHEM F212",
+    "CHEM F213",
+    "CHEM F214",
+    "PHY F212",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "CHEM F241",
+    "CHEM F242",
+    "CHEM F243",
+    "CHEM F244",
+    "BITS F225"
+   ],
+   "3-1": [
+    "CHEM F311",
+    "CHEM F312",
+    "CHEM F313",
+    "ECE F211",
+    "ECE F212",
+    "ECE F215",
+    "ECE F214"
+   ],
+   "3-2": [
+    "CHEM F341",
+    "CHEM F342",
+    "CHEM F343",
+    "ECE F241",
+    "ECE F242",
+    "ECE F243",
+    "ECE F244"
+   ],
+   "4-1": [
+    "ECE F311",
+    "ECE F331",
+    "ECE F434"
+   ],
+   "4-2": [
+    "ECE F341",
+    "ECE F343",
+    "ECE F344"
+   ]
+  },
+  "B2AD": {
+   "2-1": [
+    "MATH F211",
+    "CHEM F211",
+    "CHEM F212",
+    "CHEM F213",
+    "CHEM F214",
+    "PHY F212",
+    "ECON/MGTS F211/F211"
+   ],
+   "2-2": [
+    "CHEM F241",
+    "CHEM F242",
+    "CHEM F243",
+    "CHEM F244",
+    "BITS F225"
+   ],
+   "3-1": [
+    "CHEM F313",
+    "CHEM F311",
+    "CHEM F312",
+    "MAC F211",
+    "MAC F212",
+    "MAC F213",
+    "MAC F214"
+   ],
+   "3-2": [
+    "CHEM F341",
+    "CHEM F342",
+    "CHEM F343",
+    "MAC F241",
+    "MAC F242",
+    "MAC F243",
+    "MAC F244",
+    "MAC F245"
+   ],
+   "4-1": [
+    "MAC F311",
+    "MAC F312",
+    "MAC F313",
+    "MAC F314"
+   ],
+   "4-2": [
+    "MAC F341",
+    "MAC F342"
+   ]
+  },
+  "B3": {
+   "2-1": [
+    "MATH F211",
+    "ECON F211",
+    "ECON F212",
+    "ECON F213",
+    "ECON F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "ECON F241",
+    "ECON F242",
+    "ECON F243",
+    "ECON F244",
+    "MGTS F211"
+   ],
+   "3-1": [
+    "ECON F311",
+    "ECON F312",
+    "ECON F313"
+   ],
+   "3-2": [
+    "ECON F341",
+    "ECON F342",
+    "ECON F343"
+   ]
+  },
+  "B3A1": {
+   "2-1": [
+    "MATH F211",
+    "ECON F211",
+    "ECON F212",
+    "ECON F213",
+    "ECON F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "ECON F241",
+    "ECON F242",
+    "ECON F243",
+    "ECON F244",
+    "MGTS F211"
+   ],
+   "3-1": [
+    "ECON F311",
+    "ECON F312",
+    "ECON F313",
+    "CHE F211",
+    "CHE F212",
+    "CHE F213",
+    "CHE F214"
+   ],
+   "3-2": [
+    "ECON F341",
+    "ECON F342",
+    "ECON F343",
+    "CHE F241",
+    "CHE F242",
+    "CHE F243",
+    "CHE F244"
+   ],
+   "4-1": [
+    "CHE F311",
+    "CHE F312",
+    "CHE F313",
+    "CHE F314"
+   ],
+   "4-2": [
+    "CHE F341",
+    "CHE F342",
+    "CHE F343"
+   ]
+  },
+  "B3A2": {
+   "2-1": [
+    "MATH F211",
+    "ECON F211",
+    "ECON F212",
+    "ECON F213",
+    "ECON F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "ECON F241",
+    "ECON F242",
+    "ECON F243",
+    "ECON F244",
+    "MGTS F211"
+   ],
+   "3-1": [
+    "ECON F311",
+    "ECON F312",
+    "ECON F313",
+    "CE F211",
+    "CE F231",
+    "CE F213",
+    "CE F230"
+   ],
+   "3-2": [
+    "ECON F341",
+    "ECON F342",
+    "ECON F343",
+    "CE F241",
+    "CE F242",
+    "CE F243",
+    "CE F244"
+   ],
+   "4-1": [
+    "CE F320",
+    "CE F312",
+    "CE F313"
+   ],
+   "4-2": [
+    "CE F342",
+    "CE F321",
+    "CE F343"
+   ]
+  },
+  "B3A3": {
+   "2-1": [
+    "MATH F211",
+    "ECON F211",
+    "ECON F212",
+    "ECON F213",
+    "ECON F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "ECON F241",
+    "ECON F242",
+    "ECON F243",
+    "ECON F244",
+    "MGTS F211"
+   ],
+   "3-1": [
+    "ECON F311",
+    "ECON F312",
+    "ECON F313",
+    "EEE F211",
+    "EEE F212",
+    "EEE F215",
+    "EEE F214"
+   ],
+   "3-2": [
+    "ECON F341",
+    "ECON F342",
+    "ECON F343",
+    "EEE F241",
+    "EEE F242",
+    "EEE F243",
+    "EEE F244"
+   ],
+   "4-1": [
+    "EEE F311",
+    "MATH F212",
+    "EEE F313"
+   ],
+   "4-2": [
+    "EEE F341",
+    "EEE F342",
+    "EEE F312"
+   ]
+  },
+  "B3A4": {
+   "2-1": [
+    "MATH F211",
+    "ECON F211",
+    "ECON F212",
+    "ECON F213",
+    "ECON F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "ECON F241",
+    "ECON F242",
+    "ECON F243",
+    "ECON F244",
+    "MGTS F211"
+   ],
+   "3-1": [
+    "ECON F311",
+    "ECON F312",
+    "ECON F313",
+    "ME F211",
+    "ME F212",
+    "ME F216",
+    "ME F217"
+   ],
+   "3-2": [
+    "ECON F341",
+    "ECON F342",
+    "ECON F343",
+    "ME F218",
+    "ME F219",
+    "ME F220",
+    "ME F221"
+   ],
+   "4-1": [
+    "ME F314",
+    "ME F315",
+    "ME F316",
+    "ME F317"
+   ],
+   "4-2": [
+    "ME F318",
+    "ME F319",
+    "ME F320",
+    "ME F341"
+   ]
+  },
+  "B3A7": {
+   "2-1": [
+    "MATH F211",
+    "ECON F211",
+    "ECON F212",
+    "ECON F213",
+    "ECON F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "ECON F241",
+    "ECON F242",
+    "ECON F243",
+    "ECON F244",
+    "MGTS F211"
+   ],
+   "3-1": [
+    "ECON F311",
+    "ECON F312",
+    "ECON F313",
+    "CS F214",
+    "CS F222",
+    "CS F213",
+    "CS F215"
+   ],
+   "3-2": [
+    "ECON F341",
+    "ECON F342",
+    "ECON F343",
+    "CS F211",
+    "CS F241",
+    "CS F212"
+   ],
+   "4-1": [
+    "CS F351",
+    "CS F372",
+    "CS F301",
+    "CS F342"
+   ],
+   "4-2": [
+    "CS F363",
+    "CS F364",
+    "CS F303"
+   ]
+  },
+  "B3A8": {
+   "2-1": [
+    "MATH F211",
+    "ECON F211",
+    "ECON F212",
+    "ECON F213",
+    "ECON F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "ECON F241",
+    "ECON F242",
+    "ECON F243",
+    "ECON F244",
+    "MGTS F211"
+   ],
+   "3-1": [
+    "ECON F311",
+    "ECON F312",
+    "ECON F313",
+    "INSTR F211",
+    "INSTR F212",
+    "INSTR F215",
+    "INSTR F214"
+   ],
+   "3-2": [
+    "ECON F341",
+    "ECON F342",
+    "ECON F343",
+    "INSTR F241",
+    "INSTR F242",
+    "INSTR F243",
+    "INSTR F244"
+   ],
+   "4-1": [
+    "INSTR F311",
+    "INSTR F312",
+    "INSTR F313"
+   ],
+   "4-2": [
+    "INSTR F341",
+    "INSTR F342",
+    "INSTR F343"
+   ]
+  },
+  "B3AA": {
+   "2-1": [
+    "MATH F211",
+    "ECON F211",
+    "ECON F212",
+    "ECON F213",
+    "ECON F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "ECON F241",
+    "ECON F242",
+    "ECON F243",
+    "ECON F244",
+    "MGTS F211"
+   ],
+   "3-1": [
+    "ECON F311",
+    "ECON F312",
+    "ECON F313",
+    "ECE F211",
+    "ECE F212",
+    "ECE F215",
+    "ECE F214"
+   ],
+   "3-2": [
+    "ECON F341",
+    "ECON F342",
+    "ECON F343",
+    "ECE F241",
+    "ECE F242",
+    "ECE F243",
+    "ECE F244"
+   ],
+   "4-1": [
+    "ECE F311",
+    "ECE F331",
+    "ECE F434"
+   ],
+   "4-2": [
+    "ECE F341",
+    "ECE F343",
+    "ECE F344"
+   ]
+  },
+  "B3AD": {
+   "2-1": [
+    "MATH F211",
+    "ECON F211",
+    "ECON F212",
+    "ECON F213",
+    "ECON F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "MGTS F211",
+    "ECON F241",
+    "ECON F242",
+    "ECON F243",
+    "ECON F244"
+   ],
+   "3-1": [
+    "ECON F311",
+    "ECON F312",
+    "ECON F313",
+    "MAC F211",
+    "MAC F212",
+    "MAC F213",
+    "MAC F214"
+   ],
+   "3-2": [
+    "ECON F341",
+    "ECON F342",
+    "ECON F343",
+    "MAC F241",
+    "MAC F242",
+    "MAC F243",
+    "MAC F244",
+    "MAC F245"
+   ],
+   "4-1": [
+    "MAC F311",
+    "MAC F312",
+    "MAC F313",
+    "MAC F314"
+   ],
+   "4-2": [
+    "MAC F341",
+    "MAC F342"
+   ]
+  },
+  "B4": {
+   "2-1": [
+    "MATH F211",
+    "MATH F212",
+    "MATH F213",
+    "MATH F214",
+    "MATH F215",
+    "BITS F225"
+   ],
+   "2-2": [
+    "MATH F241",
+    "MATH F242",
+    "MATH F243",
+    "MATH F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "MATH F311",
+    "MATH F312",
+    "MATH F313"
+   ],
+   "3-2": [
+    "MATH F341",
+    "MATH F342",
+    "MATH F343"
+   ]
+  },
+  "B4A1": {
+   "2-1": [
+    "MATH F211",
+    "MATH F212",
+    "MATH F213",
+    "MATH F214",
+    "MATH F215",
+    "BITS F225"
+   ],
+   "2-2": [
+    "MATH F241",
+    "MATH F242",
+    "MATH F243",
+    "MATH F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "MATH F311",
+    "MATH F312",
+    "MATH F313",
+    "CHE F211",
+    "CHE F212",
+    "CHE F213",
+    "CHE F214"
+   ],
+   "3-2": [
+    "MATH F341",
+    "MATH F342",
+    "MATH F343",
+    "CHE F241",
+    "CHE F242",
+    "CHE F243",
+    "CHE F244"
+   ],
+   "4-1": [
+    "CHE F311",
+    "CHE F312",
+    "CHE F313",
+    "CHE F314"
+   ],
+   "4-2": [
+    "CHE F341",
+    "CHE F342",
+    "CHE F343"
+   ]
+  },
+  "B4A2": {
+   "2-1": [
+    "MATH F211",
+    "MATH F212",
+    "MATH F213",
+    "MATH F214",
+    "MATH F215",
+    "BITS F225"
+   ],
+   "2-2": [
+    "MATH F241",
+    "MATH F242",
+    "MATH F243",
+    "MATH F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "MATH F311",
+    "MATH F312",
+    "MATH F313",
+    "CE F211",
+    "CE F231",
+    "CE F213",
+    "CE F230"
+   ],
+   "3-2": [
+    "MATH F341",
+    "MATH F342",
+    "MATH F343",
+    "CE F241",
+    "CE F242",
+    "CE F243",
+    "CE F244"
+   ],
+   "4-1": [
+    "CE F320",
+    "CE F312",
+    "CE F313"
+   ],
+   "4-2": [
+    "CE F342",
+    "CE F321",
+    "CE F343"
+   ]
+  },
+  "B4A3": {
+   "2-1": [
+    "MATH F211",
+    "MATH F212",
+    "MATH F213",
+    "MATH F214",
+    "MATH F215",
+    "BITS F225"
+   ],
+   "2-2": [
+    "MATH F241",
+    "MATH F242",
+    "MATH F243",
+    "MATH F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "MATH F311",
+    "MATH F312",
+    "MATH F313",
+    "EEE F211",
+    "EEE F212",
+    "EEE F215",
+    "EEE F214"
+   ],
+   "3-2": [
+    "MATH F341",
+    "MATH F342",
+    "MATH F343",
+    "EEE F241",
+    "EEE F242",
+    "EEE F243",
+    "EEE F244"
+   ],
+   "4-1": [
+    "EEE F311",
+    "EEE F313"
+   ],
+   "4-2": [
+    "EEE F341",
+    "EEE F342",
+    "EEE F312"
+   ]
+  },
+  "B4A4": {
+   "2-1": [
+    "MATH F211",
+    "MATH F212",
+    "MATH F213",
+    "MATH F214",
+    "MATH F215",
+    "BITS F225"
+   ],
+   "2-2": [
+    "MATH F241",
+    "MATH F242",
+    "MATH F243",
+    "MATH F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "MATH F311",
+    "MATH F312",
+    "MATH F313",
+    "ME F211",
+    "ME F212",
+    "ME F216",
+    "ME F217"
+   ],
+   "3-2": [
+    "MATH F341",
+    "MATH F342",
+    "MATH F343",
+    "ME F218",
+    "ME F219",
+    "ME F220",
+    "ME F221"
+   ],
+   "4-1": [
+    "ME F314",
+    "ME F315",
+    "ME F316",
+    "ME F317"
+   ],
+   "4-2": [
+    "ME F318",
+    "ME F319",
+    "ME F320",
+    "ME F341"
+   ]
+  },
+  "B4A7": {
+   "2-1": [
+    "MATH F211",
+    "MATH F212",
+    "MATH F213",
+    "MATH F214",
+    "MATH F215",
+    "BITS F225"
+   ],
+   "2-2": [
+    "MATH F241",
+    "MATH F242",
+    "MATH F243",
+    "MATH F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "MATH F311",
+    "MATH F312",
+    "MATH F313",
+    "CS F214",
+    "CS F213",
+    "CS F215"
+   ],
+   "3-2": [
+    "MATH F341",
+    "MATH F342",
+    "MATH F343",
+    "CS F211",
+    "CS F241",
+    "CS F212"
+   ],
+   "4-1": [
+    "CS F351",
+    "CS F372",
+    "CS F301",
+    "CS F342"
+   ],
+   "4-2": [
+    "CS F363",
+    "CS F364",
+    "CS F303"
+   ]
+  },
+  "B4A8": {
+   "2-1": [
+    "MATH F211",
+    "MATH F212",
+    "MATH F213",
+    "MATH F214",
+    "MATH F215",
+    "BITS F225"
+   ],
+   "2-2": [
+    "MATH F241",
+    "MATH F242",
+    "MATH F243",
+    "MATH F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "MATH F311",
+    "MATH F312",
+    "MATH F313",
+    "INSTR F211",
+    "INSTR F212",
+    "INSTR F215",
+    "INSTR F214"
+   ],
+   "3-2": [
+    "MATH F341",
+    "MATH F342",
+    "MATH F343",
+    "INSTR F241",
+    "INSTR F242",
+    "INSTR F243",
+    "INSTR F244"
+   ],
+   "4-1": [
+    "INSTR F311",
+    "INSTR F312",
+    "INSTR F313"
+   ],
+   "4-2": [
+    "INSTR F341",
+    "INSTR F342",
+    "INSTR F343"
+   ]
+  },
+  "B4AA": {
+   "2-1": [
+    "MATH F211",
+    "MATH F212",
+    "MATH F213",
+    "MATH F214",
+    "MATH F215",
+    "BITS F225"
+   ],
+   "2-2": [
+    "MATH F241",
+    "MATH F242",
+    "MATH F243",
+    "MATH F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "MATH F311",
+    "MATH F312",
+    "MATH F313",
+    "ECE F211",
+    "ECE F212",
+    "ECE F215",
+    "ECE F214"
+   ],
+   "3-2": [
+    "MATH F341",
+    "MATH F342",
+    "MATH F343",
+    "ECE F241",
+    "ECE F242",
+    "ECE F243",
+    "ECE F244"
+   ],
+   "4-1": [
+    "ECE F311",
+    "ECE F331",
+    "ECE F434"
+   ],
+   "4-2": [
+    "ECE F341",
+    "ECE F343",
+    "ECE F344"
+   ]
+  },
+  "B4AD": {
+   "2-1": [
+    "MATH F211",
+    "MATH F212",
+    "MATH F213",
+    "MATH F214",
+    "MATH F215",
+    "BITS F225"
+   ],
+   "2-2": [
+    "MATH F241",
+    "MATH F242",
+    "MATH F243",
+    "MATH F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "MATH F311",
+    "MATH F312",
+    "MATH F313",
+    "MAC F211",
+    "MAC F212"
+   ],
+   "3-2": [
+    "MATH F341",
+    "MATH F342",
+    "MATH F343",
+    "MAC F242",
+    "MAC F243",
+    "MAC F244",
+    "MAC F245"
+   ],
+   "4-1": [
+    "MAC F312",
+    "MAC F313",
+    "MAC F314"
+   ],
+   "4-2": [
+    "MAC F341",
+    "MAC F342"
+   ]
+  },
+  "B5": {
+   "2-1": [
+    "MATH F211",
+    "PHY F211",
+    "PHY F212",
+    "PHY F213",
+    "PHY F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "PHY F241",
+    "PHY F242",
+    "PHY F243",
+    "PHY F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "PHY F311",
+    "PHY F312",
+    "PHY F313"
+   ],
+   "3-2": [
+    "PHY F341",
+    "PHY F342",
+    "PHY F343",
+    "PHY F344"
+   ]
+  },
+  "B5A1": {
+   "2-1": [
+    "MATH F211",
+    "PHY F211",
+    "PHY F212",
+    "PHY F213",
+    "PHY F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "PHY F241",
+    "PHY F242",
+    "PHY F243",
+    "PHY F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "PHY F311",
+    "PHY F312",
+    "PHY F313",
+    "CHE F211",
+    "CHE F212",
+    "CHE F213",
+    "CHE F214"
+   ],
+   "3-2": [
+    "PHY F341",
+    "PHY F342",
+    "PHY F343",
+    "PHY F344",
+    "CHE F241",
+    "CHE F242",
+    "CHE F243",
+    "CHE F244"
+   ],
+   "4-1": [
+    "CHE F311",
+    "CHE F312",
+    "CHE F313",
+    "CHE F314"
+   ],
+   "4-2": [
+    "CHE F341",
+    "CHE F342",
+    "CHE F343"
+   ]
+  },
+  "B5A2": {
+   "2-1": [
+    "MATH F211",
+    "PHY F211",
+    "PHY F212",
+    "PHY F213",
+    "PHY F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "PHY F241",
+    "PHY F242",
+    "PHY F243",
+    "PHY F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "PHY F311",
+    "PHY F312",
+    "PHY F313",
+    "CE F211",
+    "CE F231",
+    "CE F213",
+    "CE F230"
+   ],
+   "3-2": [
+    "PHY F341",
+    "PHY F342",
+    "PHY F343",
+    "CE F241",
+    "CE F242",
+    "CE F243",
+    "CE F244"
+   ],
+   "4-1": [
+    "CE F320",
+    "CE F312",
+    "CE F313"
+   ],
+   "4-2": [
+    "CE F342",
+    "CE F321",
+    "CE F343",
+    "PHY F344"
+   ]
+  },
+  "B5A3": {
+   "2-1": [
+    "MATH F211",
+    "PHY F211",
+    "PHY F212",
+    "PHY F213",
+    "PHY F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "PHY F241",
+    "PHY F242",
+    "PHY F243",
+    "PHY F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "PHY F311",
+    "PHY F312",
+    "PHY F313",
+    "EEE F211",
+    "EEE F215",
+    "EEE F214"
+   ],
+   "3-2": [
+    "PHY F341",
+    "PHY F342",
+    "PHY F343",
+    "EEE F241",
+    "EEE F242",
+    "EEE F243",
+    "EEE F244"
+   ],
+   "4-1": [
+    "EEE F311",
+    "MATH F212",
+    "EEE F313"
+   ],
+   "4-2": [
+    "EEE F341",
+    "EEE F342",
+    "EEE F312",
+    "PHY F344"
+   ]
+  },
+  "B5A4": {
+   "2-1": [
+    "MATH F211",
+    "PHY F211",
+    "PHY F212",
+    "PHY F213",
+    "PHY F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "PHY F241",
+    "PHY F242",
+    "PHY F243",
+    "PHY F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "PHY F311",
+    "PHY F312",
+    "PHY F313",
+    "ME F211",
+    "ME F212",
+    "ME F216",
+    "ME F217"
+   ],
+   "3-2": [
+    "PHY F341",
+    "PHY F342",
+    "PHY F343",
+    "PHY F344",
+    "ME F218",
+    "ME F219",
+    "ME F220",
+    "ME F221"
+   ],
+   "4-1": [
+    "ME F314",
+    "ME F315",
+    "ME F316",
+    "ME F317"
+   ],
+   "4-2": [
+    "ME F318",
+    "ME F319",
+    "ME F320",
+    "ME F341"
+   ]
+  },
+  "B5A7": {
+   "2-1": [
+    "MATH F211",
+    "PHY F211",
+    "PHY F212",
+    "PHY F213",
+    "PHY F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "PHY F241",
+    "PHY F242",
+    "PHY F243",
+    "PHY F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "PHY F311",
+    "PHY F312",
+    "PHY F313",
+    "CS F214",
+    "CS F222",
+    "CS F213",
+    "CS F215"
+   ],
+   "3-2": [
+    "PHY F341",
+    "PHY F342",
+    "PHY F343",
+    "PHY F344",
+    "CS F211",
+    "CS F241",
+    "CS F212"
+   ],
+   "4-1": [
+    "CS F351",
+    "CS F372",
+    "CS F301",
+    "CS F342"
+   ],
+   "4-2": [
+    "CS F363",
+    "CS F364",
+    "CS F303"
+   ]
+  },
+  "B5A8": {
+   "2-1": [
+    "MATH F211",
+    "PHY F211",
+    "PHY F212",
+    "PHY F213",
+    "PHY F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "PHY F241",
+    "PHY F242",
+    "PHY F243",
+    "PHY F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "PHY F311",
+    "PHY F312",
+    "PHY F313",
+    "INSTR F211",
+    "INSTR F215",
+    "INSTR F214"
+   ],
+   "3-2": [
+    "PHY F341",
+    "PHY F342",
+    "PHY F343",
+    "INSTR F241",
+    "INSTR F242",
+    "INSTR F243",
+    "INSTR F244"
+   ],
+   "4-1": [
+    "INSTR F311",
+    "INSTR F312",
+    "INSTR F313"
+   ],
+   "4-2": [
+    "INSTR F341",
+    "INSTR F342",
+    "INSTR F343",
+    "PHY F344"
+   ]
+  },
+  "B5AA": {
+   "2-1": [
+    "MATH F211",
+    "PHY F211",
+    "PHY F212",
+    "PHY F213",
+    "PHY F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "PHY F241",
+    "PHY F242",
+    "PHY F243",
+    "PHY F244",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "PHY F311",
+    "PHY F312",
+    "PHY F313",
+    "ECE F211",
+    "ECE F215",
+    "ECE F214"
+   ],
+   "3-2": [
+    "PHY F341",
+    "PHY F342",
+    "PHY F343",
+    "ECE F241",
+    "ECE F242",
+    "ECE F243",
+    "ECE F244"
+   ],
+   "4-1": [
+    "ECE F311",
+    "ECE F331",
+    "ECE F434"
+   ],
+   "4-2": [
+    "ECE F341",
+    "ECE F343",
+    "ECE F344",
+    "PHY F344"
+   ]
+  },
+  "B5AD": {
+   "2-1": [
+    "MATH F211",
+    "PHY F211",
+    "PHY F212",
+    "PHY F213",
+    "PHY F214",
+    "BITS F225"
+   ],
+   "2-2": [
+    "ECON/MGTS F211/F211",
+    "PHY F241",
+    "PHY F242",
+    "PHY F243",
+    "PHY F244"
+   ],
+   "3-1": [
+    "PHY F311",
+    "PHY F312",
+    "PHY F313",
+    "MAC F211",
+    "MAC F212",
+    "MAC F213",
+    "MAC F214"
+   ],
+   "3-2": [
+    "PHY F341",
+    "PHY F342",
+    "PHY F343",
+    "PHY F344",
+    "MAC F242",
+    "MAC F243",
+    "MAC F244",
+    "MAC F245"
+   ],
+   "4-1": [
+    "MAC F311",
+    "MAC F312",
+    "MAC F313",
+    "MAC F314"
+   ],
+   "4-2": [
+    "MAC F341",
+    "MAC F342"
+   ]
+  },
+  "B7": {
+   "2-2": [
+    "SNS F212",
+    "SNS F213",
+    "SNS F243",
+    "SNS F244"
+   ]
+  },
+  "AB": {
+   "2-1": [
+    "MATH F211",
+    "MF F211",
+    "MF F216",
+    "MF F217",
+    "MF F218"
+   ],
+   "2-2": [
+    "MF F219",
+    "MF F220",
+    "MF F221",
+    "MF F222",
+    "BITS F225",
+    "ECON/MGTS F211/F211"
+   ],
+   "3-1": [
+    "MF F314",
+    "MF F315",
+    "MF F316"
+   ],
+   "3-2": [
+    "MF F317",
+    "MF F318",
+    "MF F319",
+    "MF F320"
+   ]
+  }
+ },
+ "del": {
+  "A9": [
+   "BIOT F242",
+   "BIOT F345",
+   "BIOT F346",
+   "BIOT F347",
+   "BIOT F352",
+   "BIOT F413",
+   "BIOT F416",
+   "BIOT F417",
+   "BIOT F420",
+   "BIOT F422",
+   "BIOT F423",
+   "BIOT F424",
+   "BITS F467"
+  ],
+  "A1": [
+   "BIO G671",
+   "BIOT F245",
+   "BIOT F344",
+   "BITS F415",
+   "BITS F416",
+   "BITS F417",
+   "BITS F418",
+   "BITS F429",
+   "CHE F411",
+   "CHE F412",
+   "CHE F413",
+   "CHE F414",
+   "CHE F415",
+   "CHE F416",
+   "CHE F417",
+   "CHE F418",
+   "CHE F419",
+   "CHE F421",
+   "CHE F422",
+   "CHE F423",
+   "CHE F424",
+   "CHE F433",
+   "CHE F471",
+   "CHE F497",
+   "CHE F498",
+   "CHE G511",
+   "CHE G512",
+   "CHE G513",
+   "CHE G522",
+   "CHE G523",
+   "CHE G524",
+   "CHE G526",
+   "CHE G527",
+   "CHE G528",
+   "CHE G529",
+   "CHE G532",
+   "CHE G533",
+   "CHE G551",
+   "CHE G552",
+   "CHE G554",
+   "CHE G556",
+   "CHE G557",
+   "CHE G558",
+   "CHE G568",
+   "CHE G613",
+   "CHE G614",
+   "CHE G616",
+   "CHE G617",
+   "CHE G618",
+   "CHE G619",
+   "CHE G620",
+   "CHE G622",
+   "CHE G641",
+   "CHEM F325",
+   "ME F323",
+   "MST G521"
+  ],
+  "A2": [
+   "BITS F313",
+   "CE F323",
+   "CE F324",
+   "CE F325",
+   "CE F345",
+   "CE F411",
+   "CE F412",
+   "CE F413",
+   "CE F415",
+   "CE F416",
+   "CE F417",
+   "CE F419",
+   "CE F420",
+   "CE F421",
+   "CE F422",
+   "CE F423",
+   "CE F425",
+   "CE F426",
+   "CE F427",
+   "CE F428",
+   "CE F429",
+   "CE F430",
+   "CE F431",
+   "CE F432",
+   "CE F433",
+   "CE F434",
+   "CE F435"
+  ],
+  "A7": [
+   "BITS F311",
+   "BITS F312",
+   "BITS F343",
+   "BITS F364",
+   "BITS F386",
+   "BITS F452",
+   "BITS F453",
+   "BITS F454",
+   "BITS F463",
+   "BITS F464",
+   "BITS F465",
+   "BITS F466",
+   "CS F314",
+   "CS F315",
+   "CS F316",
+   "CS F317",
+   "CS F320",
+   "CS F401",
+   "CS F402",
+   "CS F407",
+   "CS F413",
+   "CS F415",
+   "CS F422",
+   "CS F424",
+   "CS F425",
+   "CS F426",
+   "CS F427",
+   "CS F428",
+   "CS F429",
+   "CS F430",
+   "CS F431",
+   "CS F432",
+   "CS F433",
+   "CS F441",
+   "CS F444",
+   "CS F446",
+   "CS F468",
+   "CS F469",
+   "CS G513",
+   "CS G519",
+   "CS G520",
+   "CS G527",
+   "IS F311",
+   "IS F341",
+   "IS F462",
+   "MATH F231",
+   "MATH F421",
+   "MATH F441"
+  ],
+  "A3": [
+   "BITS F312",
+   "BITS F415",
+   "CS F213",
+   "CS F342",
+   "CS F372",
+   "CS F451",
+   "CS G553",
+   "ECE F312",
+   "ECE F343",
+   "EEE F216",
+   "EEE F245",
+   "EEE F246",
+   "EEE F312",
+   "EEE F345",
+   "EEE F346",
+   "EEE F348",
+   "EEE F411",
+   "EEE F414",
+   "EEE F416",
+   "EEE F417",
+   "EEE F418",
+   "EEE F419",
+   "EEE F420",
+   "EEE F422",
+   "EEE F424",
+   "EEE F425",
+   "EEE F426",
+   "EEE F427",
+   "EEE F428",
+   "EEE F429",
+   "EEE F430",
+   "EEE F431",
+   "EEE F432",
+   "EEE F433",
+   "EEE F434",
+   "EEE F435",
+   "EEE F436",
+   "EEE F462",
+   "EEE F472",
+   "EEE F473",
+   "EEE F474",
+   "EEE F475",
+   "EEE F476",
+   "EEE F477",
+   "EEE F478",
+   "EEE G512",
+   "EEE G626"
+  ],
+  "AA": [
+   "BITS F415",
+   "BITS F463",
+   "CS F213",
+   "CS F342",
+   "CS F372",
+   "CS F451",
+   "CS G553",
+   "ECE F216",
+   "ECE F312",
+   "ECE F414",
+   "ECE F416",
+   "ECE F418",
+   "ECE F424",
+   "ECE F428",
+   "ECE F429",
+   "ECE F430",
+   "ECE F431",
+   "ECE F472",
+   "EEE F245",
+   "EEE F246",
+   "EEE F313",
+   "EEE F345",
+   "EEE F346",
+   "EEE F348",
+   "EEE F411",
+   "EEE F417",
+   "EEE F419",
+   "EEE F420",
+   "EEE F422",
+   "EEE F426",
+   "EEE F429",
+   "EEE F430",
+   "EEE F432",
+   "EEE F435",
+   "EEE F436",
+   "EEE F474",
+   "EEE F475",
+   "EEE F476",
+   "EEE F477",
+   "EEE F478",
+   "EEE G512",
+   "EEE G626",
+   "INSTR F412"
+  ],
+  "A8": [
+   "BITS F312",
+   "BITS F415",
+   "CS F213",
+   "CS F342",
+   "CS F372",
+   "CS F451",
+   "CS G553",
+   "ECE F312",
+   "ECE F314",
+   "EEE F245",
+   "EEE F246",
+   "EEE F311",
+   "EEE F345",
+   "EEE F346",
+   "EEE F348",
+   "EEE F411",
+   "EEE F417",
+   "EEE F419",
+   "EEE F420",
+   "EEE F422",
+   "EEE F426",
+   "EEE F427",
+   "EEE F429",
+   "EEE F430",
+   "EEE F431",
+   "EEE F433",
+   "EEE F434",
+   "EEE F435",
+   "EEE F436",
+   "EEE F472",
+   "EEE F474",
+   "EEE F475",
+   "EEE F476",
+   "EEE F477",
+   "EEE F478",
+   "EEE G512",
+   "EEE G626",
+   "INSTR F216",
+   "INSTR F413",
+   "INSTR F414",
+   "INSTR F415",
+   "INSTR F419",
+   "INSTR F420",
+   "INSTR F422",
+   "INSTR F424",
+   "INSTR F428",
+   "INSTR F429",
+   "INSTR F430",
+   "INSTR F432",
+   "INSTR F473"
+  ],
+  "AB": [
+   "BITS F415",
+   "ECON F411",
+   "ME F321",
+   "ME F323",
+   "ME F340",
+   "ME F416",
+   "ME F417",
+   "ME F419",
+   "ME F424",
+   "ME F425",
+   "ME F426",
+   "ME F428",
+   "ME F432",
+   "ME F443",
+   "ME F484",
+   "MF F321",
+   "MF F411",
+   "MF F412",
+   "MF F413",
+   "MF F414",
+   "MF F418",
+   "MF F422",
+   "MF F442",
+   "MF F453",
+   "MF F463",
+   "MF F471",
+   "MF F472",
+   "MF F473",
+   "MF F474",
+   "MF F485"
+  ],
+  "A4": [
+   "AN F311",
+   "AN F312",
+   "AN F313",
+   "AN F314",
+   "AN F315",
+   "BITS F327",
+   "BITS F415",
+   "DE G513",
+   "DE G514",
+   "DE G531",
+   "ECE F242",
+   "ECON F411",
+   "EEE F242",
+   "INSTR F242",
+   "MATH F313",
+   "ME F321",
+   "ME F323",
+   "ME F340",
+   "ME F411",
+   "ME F413",
+   "ME F414",
+   "ME F415",
+   "ME F416",
+   "ME F417",
+   "ME F418",
+   "ME F419",
+   "ME F420",
+   "ME F423",
+   "ME F424",
+   "ME F425",
+   "ME F426",
+   "ME F427",
+   "ME F428",
+   "ME F429",
+   "ME F432",
+   "ME F433",
+   "ME F441",
+   "ME F443",
+   "ME F451",
+   "ME F452",
+   "ME F461",
+   "ME F472",
+   "ME F482",
+   "ME F483",
+   "ME F484",
+   "ME F485",
+   "ME G511",
+   "ME G512",
+   "ME G514",
+   "ME G515",
+   "ME G533",
+   "ME G534",
+   "MF F311",
+   "MF F321",
+   "MF F418",
+   "MF F421",
+   "MF F422",
+   "MF F485",
+   "MST G522"
+  ],
+  "A5": [
+   "BITS F467",
+   "MATH F212",
+   "PHA F316",
+   "PHA F317",
+   "PHA F413",
+   "PHA F414",
+   "PHA F415",
+   "PHA F416",
+   "PHA F417",
+   "PHA F418",
+   "PHA F419",
+   "PHA F422",
+   "PHA F432",
+   "PHA F441",
+   "PHA F442",
+   "PHA F461",
+   "PHA G546"
+  ],
+  "B1": [
+   "BIO F216",
+   "BIO F217",
+   "BIO F231",
+   "BIO F314",
+   "BIO F315",
+   "BIO F352",
+   "BIO F411",
+   "BIO F413",
+   "BIO F417",
+   "BIO F418",
+   "BIO F419",
+   "BIO F421",
+   "BIO F431",
+   "BIO F441",
+   "BIO F451",
+   "BIO G512",
+   "BIO G513",
+   "BIO G515",
+   "BIO G522",
+   "BIO G523",
+   "BIO G524",
+   "BIO G525",
+   "BIO G526",
+   "BIO G544",
+   "BIO G545",
+   "BIO G561",
+   "BIO G570",
+   "BIO G612",
+   "BIO G631",
+   "BIO G632",
+   "BIO G642",
+   "BIO G643",
+   "BIO G651",
+   "BIO G661",
+   "BIO G671",
+   "BIOT F345",
+   "BIOT F346",
+   "BIOT F347",
+   "BIOT F416",
+   "BIOT F422",
+   "BIOT F424",
+   "BITS F418",
+   "BITS F467",
+   "CHEM F213",
+   "MATH F212"
+  ],
+  "B2": [
+   "CHEM F223",
+   "CHEM F320",
+   "CHEM F323",
+   "CHEM F324",
+   "CHEM F325",
+   "CHEM F326",
+   "CHEM F327",
+   "CHEM F329",
+   "CHEM F330",
+   "CHEM F333",
+   "CHEM F334",
+   "CHEM F335",
+   "CHEM F336",
+   "CHEM F337",
+   "CHEM F412",
+   "CHEM F413",
+   "CHEM F414",
+   "CHEM F415",
+   "CHEM F422",
+   "CHEM F423",
+   "CHEM F430",
+   "CHEM F431",
+   "CHEM G521"
+  ],
+  "B3": [
+   "BITS F314",
+   "ECON F215",
+   "ECON F314",
+   "ECON F315",
+   "ECON F345",
+   "ECON F351",
+   "ECON F352",
+   "ECON F353",
+   "ECON F354",
+   "ECON F355",
+   "ECON F356",
+   "ECON F357",
+   "ECON F411",
+   "ECON F412",
+   "ECON F413",
+   "ECON F414",
+   "ECON F415",
+   "ECON F417",
+   "ECON F418",
+   "ECON F419",
+   "ECON F422",
+   "ECON F434",
+   "ECON F435",
+   "ECON F471",
+   "FIN F314",
+   "FIN F414",
+   "MATH F212",
+   "MATH F242",
+   "MATH F424"
+  ],
+  "B4": [
+   "BITS F314",
+   "BITS F343",
+   "BITS F463",
+   "CS F211",
+   "CS F364",
+   "MATH F231",
+   "MATH F314",
+   "MATH F353",
+   "MATH F354",
+   "MATH F378",
+   "MATH F420",
+   "MATH F421",
+   "MATH F422",
+   "MATH F423",
+   "MATH F424",
+   "MATH F425",
+   "MATH F426",
+   "MATH F431",
+   "MATH F432",
+   "MATH F441",
+   "MATH F444",
+   "MATH F445",
+   "MATH F456",
+   "MATH F471",
+   "MATH F481",
+   "MATH F492"
+  ],
+  "B5": [
+   "BIO F215",
+   "BITS F316",
+   "BITS F317",
+   "BITS F386",
+   "BITS F416",
+   "BITS F417",
+   "BITS F446",
+   "EEE F426",
+   "MATH F424",
+   "MATH F456",
+   "PHY F215",
+   "PHY F315",
+   "PHY F316",
+   "PHY F317",
+   "PHY F346",
+   "PHY F378",
+   "PHY F379",
+   "PHY F412",
+   "PHY F413",
+   "PHY F414",
+   "PHY F415",
+   "PHY F416",
+   "PHY F417",
+   "PHY F418",
+   "PHY F419",
+   "PHY F420",
+   "PHY F421",
+   "PHY F422",
+   "PHY F423",
+   "PHY F424",
+   "PHY F425",
+   "PHY F426",
+   "PHY F427",
+   "PHY F428",
+   "PHY F431",
+   "PHY F432",
+   "PHY F433",
+   "PHY G512"
+  ]
+ },
+ "huel": [
+  "BITS F214",
+  "BITS F226",
+  "BITS F385",
+  "BITS F399",
+  "BITS F419",
+  "GS F211",
+  "GS F212",
+  "GS F213",
+  "GS F221",
+  "GS F222",
+  "GS F223",
+  "GS F224",
+  "GS F231",
+  "GS F232",
+  "GS F233",
+  "GS F234",
+  "GS F241",
+  "GS F242",
+  "GS F243",
+  "GS F244",
+  "GS F245",
+  "GS F311",
+  "GS F312",
+  "GS F313",
+  "GS F321",
+  "GS F322",
+  "GS F325",
+  "GS F326",
+  "GS F327",
+  "GS F331",
+  "GS F332",
+  "GS F333",
+  "GS F343",
+  "GS F344",
+  "HSS F211",
+  "HSS F221",
+  "HSS F222",
+  "HSS F223",
+  "HSS F224",
+  "HSS F226",
+  "HSS F227",
+  "HSS F228",
+  "HSS F229",
+  "HSS F232",
+  "HSS F233",
+  "HSS F234",
+  "HSS F235",
+  "HSS F236",
+  "HSS F237",
+  "HSS F238",
+  "HSS F244",
+  "HSS F245",
+  "HSS F246",
+  "HSS F247",
+  "HSS F248",
+  "HSS F249",
+  "HSS F250",
+  "HSS F251",
+  "HSS F252",
+  "HSS F266",
+  "HSS F311",
+  "HSS F313",
+  "HSS F315",
+  "HSS F316",
+  "HSS F317",
+  "HSS F318",
+  "HSS F319",
+  "HSS F323",
+  "HSS F325",
+  "HSS F326",
+  "HSS F327",
+  "HSS F328",
+  "HSS F329",
+  "HSS F330",
+  "HSS F331",
+  "HSS F332",
+  "HSS F333",
+  "HSS F334",
+  "HSS F335",
+  "HSS F336",
+  "HSS F337",
+  "HSS F338",
+  "HSS F339",
+  "HSS F340",
+  "HSS F341",
+  "HSS F342",
+  "HSS F343",
+  "HSS F344",
+  "HSS F345",
+  "HSS F346",
+  "HSS F347",
+  "HSS F348",
+  "HSS F349",
+  "HSS F350",
+  "HSS F351",
+  "HSS F352",
+  "HSS F353",
+  "HSS F354",
+  "HSS F355",
+  "HSS F356",
+  "HSS F364",
+  "HSS F365",
+  "HSS F368",
+  "HSS F369",
+  "HSS F371",
+  "HSS F372",
+  "HSS F373",
+  "HSS F374",
+  "HSS F375",
+  "HSS F399",
+  "SANS F111"
+ ],
+ "titles": {
+  "BIOT F211": "Biological Chemistry",
+  "BIOT F212": "Microbiology",
+  "BIOT F213": "Cell biology",
+  "BIOT F215": "Biophysics",
+  "BIOT F241": "Genetic Engineering Techniques",
+  "BIOT F243": "Genetics",
+  "BIOT F244": "Instrumental Methods of Analysis",
+  "BIOT F245": "Intro to Environmental Biotechnology",
+  "BIOT F311": "Recombinant DNA Technology",
+  "BIOT F314": "Industrial Microbiology and Bioprocess Engineering",
+  "BIOT F342": "Immunology",
+  "BIOT F343": "Experiments in Biotechnology",
+  "BIOT F344": "Downstream Processing",
+  "BIOT F242": "Introduction to Bioinformatics",
+  "BIOT F345": "Proteomics",
+  "BIOT F346": "Genomics",
+  "BIOT F347": "Immunotechnology",
+  "BIOT F352": "Cell and Tissue Culture Technology",
+  "BIOT F413": "Molecular Biology of the Cell",
+  "BIOT F416": "Introduction to Pharmaceutical Biotechnology",
+  "BIOT F417": "Biomolecular Modeling",
+  "BIOT F420": "Introduction to Plant Biotechnology",
+  "BIOT F422": "Nanobiotechnology",
+  "BIOT F423": "Drug design and delivery",
+  "BIOT F424": "Food Biotechnology",
+  "BITS F467": "Bioethics and Biosafety",
+  "CHE F211": "Chemical Process Calculations",
+  "CHE F212": "Fluid Mechanics",
+  "CHE F213": "Chemical Engineering Thermodynamics",
+  "CHE F214": "Engineering Chemistry",
+  "CHE F241": "Heat Transfer",
+  "CHE F242": "Numerical Methods for Chemical Engineers",
+  "CHE F243": "Material Science and Engg.",
+  "CHE F244": "Separation Processes I",
+  "CHE F311": "Kinetics and Reactor Design",
+  "CHE F312": "Chemical Engineering Lab I",
+  "CHE F313": "Separation Processes II",
+  "CHE F314": "Process Design Principles I",
+  "CHE F341": "Chemical Engineering Lab II",
+  "CHE F342": "Process Dynamics and Control",
+  "CHE F343": "Process Design Principles II",
+  "BIO G671": "Bioconversion Technology",
+  "BITS F415": "Introduction to MEMS",
+  "BITS F416": "Introduction to Nanoscience",
+  "BITS F417": "Microfluidics and its application",
+  "BITS F418": "Introduction to Biomedical Engineering",
+  "BITS F429": "Nanotechnology for Renewable Energy and Environment",
+  "CHE F411": "Environmental Pollution",
+  "CHE F412": "Process Equipment Design",
+  "CHE F413": "Process Plant Safety",
+  "CHE F414": "Transport Phenomena",
+  "CHE F415": "Molecular and Statistical Thermodynamics",
+  "CHE F416": "Process Plant Design Project I - -",
+  "CHE F417": "Process Plant Design Project II - -",
+  "CHE F418": "Modelling and Simulation in Chemical Engineering",
+  "CHE F419": "Chemical Process Technology",
+  "CHE F421": "Bio-chemical Engineering",
+  "CHE F422": "Petroleum Refining Technology",
+  "CHE F423": "Membrane Science and Engineering",
+  "CHE F424": "Rheology of Complex Fluids",
+  "CHE F433": "Corrosion Engineering",
+  "CHE F471": "Advanced Process Control",
+  "CHE F497": "Atomic and Molecular Simulations",
+  "CHE F498": "Colloids and Interface Engineering",
+  "CHE G511": "Fluidization Engineering",
+  "CHE G512": "Petroleum Refining and Petrochemicals",
+  "CHE G513": "Environmental Management Systems",
+  "CHE G522": "Polymer Technology",
+  "CHE G523": "Mathematical Methods in Chemical Engineering",
+  "CHE G524": "Introduction to Multiphase flow",
+  "CHE G526": "Nuclear Engineering",
+  "CHE G527": "Energy Conservation and Management",
+  "CHE G528": "Introduction to Nanoscience & Technology",
+  "CHE G529": "Pulp & Paper Technology",
+  "CHE G532": "Alternate Energy Resources",
+  "CHE G533": "Petroleum Product Characterization",
+  "CHE G551": "Advanced Separation Technology",
+  "CHE G552": "Advanced Transport Phenomena",
+  "CHE G554": "Computational Fluid Dynamics",
+  "CHE G556": "Electrochemical",
+  "CHE G557": "Energy Systems Engineering",
+  "CHE G558": "Chemical Process Optimization",
+  "CHE G568": "Modeling and Simulation in Petroleum Refining",
+  "CHE G613": "Advanced Mass Transfer",
+  "CHE G614": "Advanced Heat Transfer",
+  "CHE G616": "Petroleum Reservoir Engineering",
+  "CHE G617": "Petroleum Refinery Engg.",
+  "CHE G618": "Petroleum Downstream Processing",
+  "CHE G619": "Process Intensification",
+  "CHE G620": "Energy Integration Analysis",
+  "CHE G622": "Advanced Chemical Engineering Thermodynamics",
+  "CHE G641": "Reaction Engineering",
+  "CHEM F325": "Polymer Chemistry",
+  "ME F323": "Energy Storage Technologies",
+  "MST G521": "Material Characterization Techniques",
+  "CE F211": "Mechanics of Solids",
+  "CE F213": "Surveying",
+  "CE F230": "Civil Engineering Materials",
+  "CE F231": "Fluid Mechanics",
+  "CE F241": "Analysis of Structures",
+  "CE F242": "Construction Planning and Technology",
+  "CE F243": "Soil Mechanics",
+  "CE F244": "Highway Engineering",
+  "CE F312": "Hydraulics Engineering",
+  "CE F313": "Foundation Engineering",
+  "CE F320": "Design of Reinforced Concrete Structures",
+  "CE F321": "Engineering Hydrology",
+  "CE F342": "Water & Waste Water Treatment",
+  "CE F343": "Design of Steel Structures",
+  "BITS F313": "Multicriterion Decision Making in Engg. and Management",
+  "CE F323": "Introduction to Environmental Engineering",
+  "CE F324": "Numerical Analysis",
+  "CE F325": "Fundamentals of Rock Mechanics",
+  "CE F345": "Computational Geomechanics",
+  "CE F411": "Operation Research for Engineers",
+  "CE F412": "Disaster Management",
+  "CE F413": "Advanced Structural Design",
+  "CE F415": "Design of Prestressed Concrete Structure",
+  "CE F416": "Computer Applications in Civil Engineering",
+  "CE F417": "Applications of Artificial Intelligence in Civil Engg.",
+  "CE F419": "Geotechnical Earthquake Engg. and Machine Foundation",
+  "CE F420": "Introduction to Bridge Engineering",
+  "CE F421": "Analysis and Design of FRP Reinforced Concrete Structures",
+  "CE F422": "Urban Hydrology",
+  "CE F423": "Green Buildings and Energy Conservation",
+  "CE F425": "Airport, Railways and Waterways",
+  "CE F426": "Geosynthetics and Reinforced Soil Structure",
+  "CE F427": "System Modeling and Analysis",
+  "CE F428": "Earthquake Resistant Design and Construction",
+  "CE F429": "Design of Foundation Systems",
+  "CE F430": "Design of Advanced Concrete Structures",
+  "CE F431": "Principles of Geographical Information Systems",
+  "CE F432": "Structural Dynamics",
+  "CE F433": "Remote Sensing and Image Processing",
+  "CE F434": "Environmental Impact Assessment",
+  "CE F435": "Introduction to Finite Element Methods",
+  "CS F211": "Data Structures & Algorithms",
+  "CS F212": "Database Systems",
+  "CS F213": "Object Oriented Programming",
+  "CS F214": "Logic in Computer Science",
+  "CS F215": "Digital Design",
+  "CS F222": "Discrete Structures for Computer Science",
+  "CS F241": "Microprocessors & Interfacing",
+  "CS F301": "Principles of Programming Languages",
+  "CS F303": "Computer Networks",
+  "CS F342": "Computer Architecture",
+  "CS F351": "Theory of Computation",
+  "CS F363": "Compiler Construction",
+  "CS F364": "Design & Analysis of Algorithms",
+  "CS F372": "Operating Systems",
+  "BITS F311": "Image Processing",
+  "BITS F312": "Neural Networks and Fuzzy Logic",
+  "BITS F343": "Fuzzy Logic and Applications",
+  "BITS F364": "Human – Computer Interaction",
+  "BITS F386": "Quantum Information and Computation",
+  "BITS F452": "Blockchain Technology",
+  "BITS F453": "Computational Learning Theory",
+  "BITS F454": "Bio-Inspired Intelligence: Algorithms and Applications",
+  "BITS F463": "Cryptography",
+  "BITS F464": "Machine Learning",
+  "BITS F465": "Enterprise Computing",
+  "BITS F466": "Service Oriented Computing",
+  "CS F314": "Software Development for Portable Devices",
+  "CS F315": "Information and Communication Technologies and Development",
+  "CS F316": "Quantum Architecture and Programming",
+  "CS F317": "Reinforcement Learning",
+  "CS F320": "Foundations of Data Science",
+  "CS F401": "Multimedia Computing",
+  "CS F402": "Computational Geometry",
+  "CS F407": "Artificial Intelligence",
+  "CS F413": "Internetworking Technologies",
+  "CS F415": "Data Mining",
+  "CS F422": "Parallel Computing",
+  "CS F424": "Software for Embedded Systems",
+  "CS F425": "Deep Learning",
+  "CS F426": "Graph Mining",
+  "CS F427": "Performance Analysis of Computer Networks",
+  "CS F428": "Special topic in Computer Science",
+  "CS F429": "Natural Language Processing",
+  "CS F430": "Approximation Algorithms",
+  "CS F431": "Combinatorial Optimization",
+  "CS F432": "Brain-inspired Deep Learning",
+  "CS F433": "Computational Neuroscience",
+  "CS F441": "Selected Topics from Computer Science - -",
+  "CS F444": "Real Time Systems",
+  "CS F446": "Data Storage Technologies and Networks",
+  "CS F468": "Information Security Project",
+  "CS F469": "Information Retrieval",
+  "CS G513": "Network Security",
+  "CS G519": "Social Media Analytics",
+  "CS G520": "Advanced Data Mining",
+  "CS G527": "Cloud Computing",
+  "IS F311": "Computer Graphics",
+  "IS F341": "Software Engineering",
+  "IS F462": "Network Programming",
+  "MATH F231": "Number Theory",
+  "MATH F421": "Combinatorial Mathematics",
+  "MATH F441": "Discrete Mathematical Structures",
+  "EEE F211": "Electrical Machines",
+  "EEE F212": "Electromagnetic Theory",
+  "EEE F214": "Electronic Devices",
+  "EEE F215": "Digital Design",
+  "EEE F241": "Microprocessors and interfacing",
+  "EEE F242": "Control Systems",
+  "EEE F243": "Signals & Systems",
+  "EEE F244": "Microelectronic Circuits",
+  "EEE F311": "Communication Systems",
+  "EEE F312": "Power Systems",
+  "EEE F313": "Analog & Digital VLSI Design",
+  "EEE F341": "Analog Electronics",
+  "EEE F342": "Power Electronics",
+  "CS F451": "Combinatorial Mathematics",
+  "CS G553": "Reconfigurable Computing",
+  "ECE F312": "EM Fields and Microwave Engineering Laboratory",
+  "ECE F343": "Communication Networks",
+  "EEE F216": "Electronic Devices Simulation Laboratory",
+  "EEE F245": "Control System Laboratory",
+  "EEE F246": "Electrical and Electronic Circuits Laboratory",
+  "EEE F345": "Power Apparatus & Networks",
+  "EEE F346": "Data Communication Networks",
+  "EEE F348": "FPGA Based System Design Laboratory",
+  "EEE F411": "Internet of Things",
+  "EEE F414": "Telecommunication Switching Systems & Networks",
+  "EEE F416": "Digital Communication",
+  "EEE F417": "Computer Based Control System",
+  "EEE F418": "Modern Communication Technologies",
+  "EEE F419": "Flexible and Stretchable Electronics",
+  "EEE F420": "Biomedical Signal Processing",
+  "EEE F422": "Modern Control Systems",
+  "EEE F424": "Smart Grid for Sustainable",
+  "EEE F425": "Power System Analysis and control",
+  "EEE F426": "Fiber Optics & Optoelectronics",
+  "EEE F427": "Electric Power Utilization and Illumination",
+  "EEE F428": "Energy Storage Systems",
+  "EEE F429": "Smart Materials and Applications",
+  "EEE F430": "Green Communications and Networks",
+  "EEE F431": "Mobile Telecommunication Networks",
+  "EEE F432": "Medical Instrumentation",
+  "EEE F433": "Electromagnetic Fields & Waves",
+  "EEE F434": "Digital Signal Processing",
+  "EEE F435": "Digital Image Processing",
+  "EEE F436": "Electromagnetic Compatibility",
+  "EEE F462": "Advanced Power Systems",
+  "EEE F472": "Satellite Communication",
+  "EEE F473": "Wind Electrical Systems",
+  "EEE F474": "Antenna Theory and Design",
+  "EEE F475": "Special Electrical Machines",
+  "EEE F476": "Switchgear and Protection",
+  "EEE F477": "Modelling of Field-Effect NanoDevices",
+  "EEE F478": "Power Systems Laboratory",
+  "EEE G512": "Embedded System Design",
+  "EEE G626": "Hardware Software Co- Design",
+  "ECE F211": "Electrical Machines",
+  "ECE F212": "Electromagnetic Theory",
+  "ECE F214": "Electronic Devices",
+  "ECE F215": "Digital Design",
+  "ECE F241": "Microprocessors and interfacing",
+  "ECE F242": "Control Systems",
+  "ECE F243": "Signals & Systems",
+  "ECE F244": "Microelectronic Circuits",
+  "ECE F311": "Communication Systems",
+  "ECE F314": "Electromagnetic Fields & Microwave Engineering",
+  "ECE F341": "Analog Electronics",
+  "ECE F344": "Information Theory &",
+  "ECE F434": "Digital Signal Processing",
+  "ECE F216": "Electronic Devices Simulation Laboratory",
+  "ECE F414": "Telecommunication Switching Systems & Networks",
+  "ECE F416": "Digital Communication",
+  "ECE F418": "Modern Communication Technologies",
+  "ECE F424": "Smart Grid for Sustainable Energy",
+  "ECE F428": "Energy Storage Systems",
+  "ECE F429": "Smart Materials and Applications",
+  "ECE F430": "Green Communications and Networks",
+  "ECE F431": "Mobile Telecommunication Networks",
+  "ECE F472": "Satellite Communication",
+  "INSTR F412": "Analysis Instrumentation",
+  "INSTR F211": "Electrical Machines",
+  "INSTR F212": "Electromagnetic Theory",
+  "INSTR F214": "Electronic Devices",
+  "INSTR F215": "Digital Design",
+  "INSTR F241": "Microprocessors and interfacing",
+  "INSTR F242": "Control Systems",
+  "INSTR F243": "Signals & Systems",
+  "INSTR F244": "Microelectronic Circuits",
+  "INSTR F311": "Electronic Instrumentation & Instrumentation Technology",
+  "INSTR F312": "Transducers and Measurement Systems",
+  "INSTR F313": "Analog & Digital VLSI Design",
+  "INSTR F341": "Analog Electronics",
+  "INSTR F342": "Power Electronics",
+  "INSTR F343": "Industrial Instrumentation & Control",
+  "INSTR F216": "Electronic Devices Simulation Laboratory",
+  "INSTR F413": "Advanced Process Control",
+  "INSTR F414": "Telecommunication Switching Systems & Networks",
+  "INSTR F415": "Digital Control",
+  "INSTR F419": "Virtual Instrumentation",
+  "INSTR F420": "Design of Instrumentation Systems",
+  "INSTR F422": "Instrumentation for Petrochemical Industry",
+  "INSTR F424": "Smart Grid for Sustainable Energy",
+  "INSTR F428": "Energy Storage Systems",
+  "INSTR F429": "Smart Materials and Applications",
+  "INSTR F430": "Green Communications and Networks",
+  "INSTR F432": "Medical Instrumentation",
+  "INSTR F473": "Wind Electrical Systems",
+  "MF F211": "Mechanics of Solids",
+  "MF F216": "Materials Science and Engineering",
+  "MF F217": "Machine Drawing",
+  "MF F218": "Transport Phenomena in Manufacturing",
+  "MF F219": "Operations Management",
+  "MF F220": "Metrology and Quality Assurance",
+  "MF F221": "Mechanisms and Machines",
+  "MF F222": "Casting, Forming and Welding",
+  "MF F314": "Design of Machine Elements",
+  "MF F315": "Automation and Control",
+  "MF F316": "Machining and Machine Tools",
+  "MF F317": "Computer Aided Design and Manufacturing",
+  "MF F318": "Non Traditional Manufacturing Processes",
+  "MF F319": "Supply Chain Management",
+  "MF F320": "Engineering Optimization",
+  "ECON F411": "Project Appraisal",
+  "ME F321": "Data Mining in Mechanical Sciences",
+  "ME F340": "Introduction to Sports Engg.",
+  "ME F416": "Reverse Engineering and Rapid Prototyping",
+  "ME F417": "Advanced Metal Forming",
+  "ME F419": "Total Product Integration Engineering",
+  "ME F424": "Energy Management",
+  "ME F425": "Additive Manufacturing",
+  "ME F426": "Industry",
+  "ME F428": "Smart Materials",
+  "ME F432": "Computer Aided Manufacturing",
+  "ME F443": "Quality Control Assurance and Reliability",
+  "ME F484": "Automotive Technology",
+  "MF F321": "Procurement Management",
+  "MF F411": "Fluid Power Systems",
+  "MF F412": "Automotive Systems",
+  "MF F413": "Mechanical Vibrations and Acoustics",
+  "MF F414": "Manufacturing Excellence",
+  "MF F418": "Lean Manufacturing",
+  "MF F422": "Supply Chain Modelling and Empirical Analysis",
+  "MF F442": "Advances in Materials Science",
+  "MF F453": "Industrial Relations",
+  "MF F463": "Maintenance and Safety",
+  "MF F471": "Instrumentation and Control",
+  "MF F472": "Precision Engineering",
+  "MF F473": "Product Design and Development",
+  "MF F474": "Product Design and Development Projects",
+  "MF F485": "Sustainable Manufacturing",
+  "ME F211": "Mechanics of Solids",
+  "ME F212": "Fluid Mechanics",
+  "ME F216": "Materials Science and Engineering",
+  "ME F217": "Applied Thermodynamics",
+  "ME F218": "Advanced Mechanics of Solids",
+  "ME F219": "Manufacturing Processes",
+  "ME F220": "Heat Transfer",
+  "ME F221": "Mechanisms and Machines",
+  "ME F314": "Design of Machine Elements",
+  "ME F315": "Advanced Manufacturing Processes",
+  "ME F316": "Manufacturing Management",
+  "ME F317": "Engines, Motors, and Mobility",
+  "ME F318": "Computer-Aided Design",
+  "ME F319": "Vibrations and Control",
+  "ME F320": "Engineering Optimization",
+  "ME F341": "Prime Movers & Fluid Machines",
+  "AN F311": "Principles of Aerodynamics",
+  "AN F312": "Aircraft Propulsion",
+  "AN F313": "Flight Mechanics and Controls",
+  "AN F314": "Introduction to Flight",
+  "AN F315": "Aircraft Structures",
+  "BITS F327": "Artificial Intelligence for Robotics",
+  "DE G513": "Tribology",
+  "DE G514": "Fracture Mechanics",
+  "DE G531": "Product Design",
+  "MATH F313": "Numerical Analysis",
+  "ME F411": "Fluid Power Systems",
+  "ME F413": "Nonlinear Vibrations",
+  "ME F414": "Fuel Cell Science and Technology",
+  "ME F415": "Gas Dynamics",
+  "ME F418": "Rocket and Spacecraft Propulsion",
+  "ME F420": "Power Plant Engineering",
+  "ME F423": "Microfluidics and Applications",
+  "ME F427": "Continuum Mechanics",
+  "ME F429": "Micro-Nanoscale Heat Transport",
+  "ME F433": "Solar Thermal Process Engineering",
+  "ME F441": "Automotive Vehicles",
+  "ME F451": "Mechanical Equipment Design",
+  "ME F452": "Composite Materials & Design",
+  "ME F461": "Refrigeration and Air conditioning",
+  "ME F472": "Precision Engineering",
+  "ME F482": "Combustion",
+  "ME F483": "Wind Energy",
+  "ME F485": "Numerical Techniques for Fluid Flow and Heat Transfer",
+  "ME G511": "Mechanism and Robotics",
+  "ME G512": "Finite Element Methods",
+  "ME G514": "Turbomachinery",
+  "ME G515": "Computational Fluid Dynamics",
+  "ME G533": "Conduction and Radiation Heat Transfer",
+  "ME G534": "Convective Heat and Mass Transfer",
+  "MF F311": "Mechatronics and Automation",
+  "MF F421": "Supply chain management",
+  "MST G522": "Advanced Composites",
+  "BITS F219": "Process Engineering",
+  "PHA F211": "Pharmaceutical Analysis",
+  "PHA F214": "Anatomy, Physiology & Hygiene",
+  "PHA F216": "Pharmaceutical Formulations I",
+  "PHA F217": "Pharmaceutical Microbiology",
+  "PHA F241": "Pharmaceutical Chemistry",
+  "PHA F242": "Biological Chemistry",
+  "PHA F243": "Industrial Pharmacy",
+  "PHA F244": "Physical Pharmacy",
+  "PHA F311": "Pharmacology I",
+  "PHA F312": "Medicinal Chemistry I",
+  "PHA F313": "Instrumental Methods of Analysis",
+  "PHA F315": "Pharmaceutical Formulations II",
+  "PHA F341": "Pharmacology II",
+  "PHA F342": "Medicinal Chemistry II",
+  "PHA F343": "Forensic Pharmacy",
+  "PHA F344": "Natural Drugs",
+  "MATH F212": "Optimization",
+  "PHA F316": "Pharmaceutical Regulatory Science",
+  "PHA F317": "Safety Pharmacology and Toxicology",
+  "PHA F413": "Pharmaceutical Management and Quality",
+  "PHA F414": "Biopharmaceutics",
+  "PHA F415": "Pathophysiology",
+  "PHA F416": "Chemistry of Synthetic Drugs",
+  "PHA F417": "Pharmacoeconomics",
+  "PHA F418": "Biopharmaceutics and Pharmacokinetics",
+  "PHA F419": "Herbal Drug Technology",
+  "PHA F422": "Cosmetic Science",
+  "PHA F432": "Hospital Pharmacy",
+  "PHA F441": "Biochemical Engineering",
+  "PHA F442": "Applied Pharmaceutical Chemistry",
+  "PHA F461": "Phytochemistry",
+  "PHA G546": "Pharmaceutical Biostatistics",
+  "BIO F211": "Biological Chemistry",
+  "BIO F212": "Microbiology",
+  "BIO F213": "Cell Biology",
+  "BIO F214": "Integrated Biology",
+  "BIO F215": "Biophysics",
+  "BIO F241": "Ecology & Environmental Science",
+  "BIO F242": "Introduction to Bioinformatics",
+  "BIO F243": "Genetics",
+  "BIO F244": "Instrumental Methods of Analysis",
+  "BIO F311": "Recombinant DNA Technology",
+  "BIO F312": "Plant Physiology",
+  "BIO F313": "Animal Physiology",
+  "BIO F341": "Developmental Biology",
+  "BIO F342": "Immunology",
+  "BIO F216": "Water, Sanitation and Solid Waste Management",
+  "BIO F217": "Laboratory for Water, Sanitation and Solid waste Management",
+  "BIO F231": "Biology Project Laboratory",
+  "BIO F314": "Conservation Biology",
+  "BIO F315": "Applied Nutrition and Nutraceuticals",
+  "BIO F352": "Cell and Tissue Culture Technology",
+  "BIO F411": "Laboratory",
+  "BIO F413": "Molecular Biology of Cell",
+  "BIO F417": "Biomolecular Modelling",
+  "BIO F418": "Genetic Engineering Techniques",
+  "BIO F419": "Molecular Evolution",
+  "BIO F421": "Enzymology",
+  "BIO F431": "Reproductive Physiology",
+  "BIO F441": "Biochemical Engineering",
+  "BIO F451": "Bioprocess Technology",
+  "BIO G512": "Molecular Mechanism of Gene Expression",
+  "BIO G513": "Microbial and Fermentation Technology",
+  "BIO G515": "Stem Cell and Regenerative Biology",
+  "BIO G522": "Interferon Technology",
+  "BIO G523": "Advanced and Applied Microbiology",
+  "BIO G524": "Animal Cell Technology",
+  "BIO G525": "Environmental Biotechnology & Waste Mgnt",
+  "BIO G526": "Cancer Biology",
+  "BIO G544": "Bioremediation and biometallurgy",
+  "BIO G545": "Molecular Parasitology and Vector Biology",
+  "BIO G561": "Advances in Recombinant DNA Technology",
+  "BIO G570": "Recent Developments in Biology",
+  "BIO G612": "Human Genetics",
+  "BIO G631": "Membrane and Liposome Technology",
+  "BIO G632": "Transgenic Technology",
+  "BIO G642": "Experimental Techniques",
+  "BIO G643": "Plant Biotechnology",
+  "BIO G651": "Protein and Enzyme Bioengineering",
+  "BIO G661": "Gene Toxicology",
+  "CHEM F213": "Physical Chemistry II",
+  "CHEM F211": "Physical Chemistry I",
+  "CHEM F212": "Organic Chemistry I",
+  "CHEM F214": "Inorganic Chemistry I",
+  "CHEM F241": "Inorganic Chemistry II",
+  "CHEM F242": "Chemical Experimentation I",
+  "CHEM F243": "Organic Chemistry II",
+  "CHEM F244": "Physical Chemistry III",
+  "CHEM F311": "Organic Chemistry III",
+  "CHEM F312": "Physical Chemistry IV",
+  "CHEM F313": "Instrumental Methods of Analysis",
+  "CHEM F341": "Chemical Experimentation II",
+  "CHEM F342": "Organic Chemistry IV",
+  "CHEM F343": "Inorganic Chemistry III",
+  "PHY F212": "Electromagnetic Theory I",
+  "CHEM F223": "Colloid and Surface Chemistry",
+  "CHEM F320": "Introductory Computational Chemistry Laboratory",
+  "CHEM F323": "Biophysical Chemistry",
+  "CHEM F324": "Numerical Methods in Chemistry",
+  "CHEM F326": "Solid State Chemistry",
+  "CHEM F327": "Electrochemistry: Fundamentals and Applications",
+  "CHEM F329": "Analytical Chemistry",
+  "CHEM F330": "Photophysical Chemistry",
+  "CHEM F333": "Chemistry of Materials",
+  "CHEM F334": "Magnetic Resonance",
+  "CHEM F335": "Organic Chemistry and Drug Design",
+  "CHEM F336": "Nanochemistry",
+  "CHEM F337": "Green Chemistry and Catalysis",
+  "CHEM F412": "Photochemistry and Laser Spectroscopy",
+  "CHEM F413": "Electron Correlation In Atoms And Molecules",
+  "CHEM F414": "Bio and Chemical Sensors",
+  "CHEM F415": "Frontiers in Organic Synthesis",
+  "CHEM F422": "Statistical Thermodynamics",
+  "CHEM F423": "Astrochemistry",
+  "CHEM F430": "Atmospheric Chemistry",
+  "CHEM F431": "Sustainable Chemistry using Renewables",
+  "CHEM G521": "Environmental Chemistry",
+  "ECON F211": "Principles of Economics",
+  "ECON F212": "Fundamentals of Finance and Accounts",
+  "ECON F213": "Mathematical and Statistical Methods",
+  "ECON F214": "Economic Environment of Business",
+  "ECON F241": "Econometric Methods",
+  "ECON F242": "Microeconomics",
+  "ECON F243": "Macroeconomics",
+  "ECON F244": "Economics of Growth and Development",
+  "ECON F311": "International Economics",
+  "ECON F312": "Money, Banking and Financial Markets",
+  "ECON F313": "Issues in Economic Development",
+  "ECON F341": "Public Finance Theory and Policy",
+  "ECON F342": "Applied Econometrics",
+  "ECON F343": "Economic Analysis of Public Policy",
+  "ECON F215": "Computational Methods for Economics",
+  "BITS F314": "Game Theory and It’s Applications",
+  "ECON F315": "Financial Management",
+  "ECON F314": "Industrial Economics",
+  "ECON F345": "Behavioral Economics",
+  "ECON F351": "Indian Economic Development",
+  "ECON F352": "Management of Banks and Financial Institutions",
+  "ECON F353": "Energy Economics and Policy",
+  "ECON F354": "Derivatives and Risk Management",
+  "ECON F355": "Business Analysis and Valuation",
+  "ECON F356": "Strategic Financial Management",
+  "ECON F357": "Management Control System",
+  "ECON F412": "Security Analysis and Portfolio Management",
+  "ECON F413": "Financial Engineering",
+  "ECON F414": "Creating and Leading Entrepreneurial Organizations",
+  "ECON F415": "New Venture Creation",
+  "ECON F417": "Risk Management and Insurance",
+  "ECON F418": "Quantitative Analysis of International Trade",
+  "ECON F419": "Advanced Microeconomics",
+  "ECON F422": "Functions and Working of Stock Exchanges",
+  "ECON F434": "International Business",
+  "ECON F435": "Marketing Research",
+  "ECON F471": "Resources and Environmental Economics",
+  "FIN F314": "Investment Banking and Financial Services",
+  "FIN F414": "Financial Risk Analytics and Management",
+  "MATH F242": "Operations Research",
+  "MATH F424": "Applied Stochastic Process",
+  "MATH F213": "Discrete Mathematics",
+  "MATH F214": "Elementary Real Analysis",
+  "MATH F215": "Algebra I",
+  "MATH F241": "Mathematical Methods",
+  "MATH F243": "Graphs and Networks",
+  "MATH F244": "Measure & Integration",
+  "MATH F311": "Introduction to Topology",
+  "MATH F312": "Ordinary Differential Equations",
+  "MATH F341": "Introduction to Functional Analysis",
+  "MATH F342": "Differential Geometry",
+  "MATH F343": "Partial Differential Equations",
+  "MATH F314": "Algebra II",
+  "MATH F353": "Statistical Inference and Applications",
+  "MATH F354": "Complex Analysis",
+  "MATH F378": "Advanced Probability Theory",
+  "MATH F420": "Mathematical Modeling",
+  "MATH F422": "Numerical Methodology for Partial Differential Equations",
+  "MATH F423": "Introduction to Algebraic Topology",
+  "MATH F425": "Numerical Linear Algebra",
+  "MATH F426": "Mathematical Theory of Finite Element Methods",
+  "MATH F431": "Distribution Theory",
+  "MATH F432": "Applied Statistical Methods",
+  "MATH F444": "Numerical Solutions of Ordinary Differential Equations",
+  "MATH F445": "Mathematical Fluid Dynamics",
+  "MATH F456": "Cosmology",
+  "MATH F471": "Nonlinear Optimization",
+  "MATH F481": "Commutative Algebra",
+  "MATH F492": "Wavelet analysis and applications",
+  "PHY F211": "Classical Mechanics",
+  "PHY F213": "Optics",
+  "PHY F214": "Electricity, Magnetism & Optics Laboratory",
+  "PHY F241": "Electromagnetic Theory II",
+  "PHY F242": "Quantum Mechanics I",
+  "PHY F243": "Mathematical Methods of Physics",
+  "PHY F244": "Modern Physics Laboratory",
+  "PHY F311": "Quantum Mechanics II",
+  "PHY F312": "Statistical Mechanics",
+  "PHY F313": "Computational Physics",
+  "PHY F341": "Solid State Physics",
+  "PHY F342": "Atomic & Molecular Physics",
+  "PHY F343": "Nuclear & Particle Physics",
+  "PHY F344": "Advanced Physics Laboratory",
+  "BITS F316": "Nonlinear Dynamics and Chaos",
+  "BITS F317": "Theoretical Neuroscience",
+  "PHY F346": "Laser Science and Technology",
+  "BITS F446": "Pattern Recognition",
+  "PHY F215": "Introduction to Astronomy & Astrophysics",
+  "PHY F315": "Theory of Relativity",
+  "PHY F316": "Musical Acoustics",
+  "PHY F317": "Introduction to Radio Astronomy",
+  "PHY F378": "Plasma Physics and its Applications",
+  "PHY F379": "Thin Film Technology",
+  "PHY F412": "Introduction To Quantum Field Theory",
+  "PHY F413": "Particle Physics",
+  "PHY F414": "Physics of Advanced Materials",
+  "PHY F415": "General Theory of Relativity and Cosmology",
+  "PHY F416": "Soft Condensed Matter Physics",
+  "PHY F417": "Experimental Methods of Physics",
+  "PHY F418": "Lasers and Applications",
+  "PHY F419": "Advanced Solid State Physics",
+  "PHY F420": "Quantum Optics",
+  "PHY F421": "Advanced Quantum Mechanics",
+  "PHY F422": "Group Theory and Applications",
+  "PHY F423": "Special Topics in Statistical Mechanics",
+  "PHY F424": "Advanced Electrodynamics",
+  "PHY F425": "Advanced Mathematical Methods of Physics",
+  "PHY F426": "Physics of Semiconductor Devices",
+  "PHY F427": "Atmospheric Physics",
+  "PHY F428": "Quantum Information Theory",
+  "PHY F431": "Geometrical Methods in Physics",
+  "PHY F432": "Classical Theory of Fields: A Symmetry Perspective",
+  "PHY F433": "Topics in Nonlinear Optics",
+  "PHY G512": "Advanced Quantum Field Theory",
+  "GS F221": "Business Communication",
+  "GS F222": "Language Lab Practice",
+  "GS F223": "Introduction to Mass Communication",
+  "GS F224": "Print and Audio Visual Advertising",
+  "GS F241": "Creative Writing",
+  "GS F243": "Current Affairs",
+  "GS F244": "Reporting and Writing for Media",
+  "GS F245": "Effective Public Speaking",
+  "GS F321": "Mass Media Content and Design",
+  "GS F322": "Critical Analysis of Literature and Cinema",
+  "GS F342": "Computer Mediated Communication",
+  "GS F343": "Short Film and Video",
+  "BITS F385": "Introduction to Gender Studies",
+  "GS F211": "Modern Political Concepts",
+  "GS F212": "Environment, Development & Climate Change",
+  "GS F231": "Dynamics of Social Change",
+  "GS F232": "Introductory Psychology",
+  "GS F242": "Cultural Studies",
+  "GS F311": "Introduction to Conflict Management",
+  "GS F325": "Journalism",
+  "GS F326": "Creative Thinking",
+  "GS F327": "Selected Reading",
+  "GS F333": "Public Administration",
+  "GS F334": "Global Business Technology & Knowledge Sharing",
+  "GS F344": "Copywriting",
+  "HSS F227": "Cross Cultural Skills",
+  "HSS F232": "Introduction to Development Studies",
+  "HSS F315": "Society, Business, and Politics",
+  "HSS F317": "Introduction to Globalization",
+  "HSS F319": "Lighting for Theatre and Films",
+  "HSS F323": "Organizational Psychology",
+  "HSS F328": "Human Resource Development",
+  "HSS F341": "Performance Design",
+  "HSS F343": "Professional Ethics",
+  "HSS F346": "International Relations",
+  "GS F213": "Development Theories",
+  "GS F233": "Public Policy",
+  "GS F234": "Development Economics",
+  "GS F312": "Applied Philosophy",
+  "GS F331": "Techniques in Social",
+  "GS F332": "Contemporary India",
+  "BITS F214": "Science, Technology and Modernity",
+  "BITS F399": "Humanistic Theories of Science and Technology",
+  "HSS F233": "Main Trends in Indian History",
+  "HSS F234": "Main Currents of Modern History",
+  "HSS F235": "Introductory Philosophy",
+  "HSS F236": "Symbolic Logic",
+  "HSS F312": "Bureaucracy",
+  "HSS F344": "Heritage of India",
+  "HSS F345": "Gandhian Thoughts",
+  "XXX F266": "Study Project",
+  "XXX F366": "Laboratory Project",
+  "XXX F367": "Laboratory Project",
+  "XXX F376": "Design Project",
+  "XXX F377": "Design Project",
+  "XXX F491": "Special Project",
+  "CHE F266": "Study Project is intended for a student of B.E. Chemical Engineering.",
+  "BITS F226": "Soft Skills for Professionals",
+  "BITS F419": "Management of Cross Cultural Engineering Teams",
+  "GS F313": "Marxian Thoughts",
+  "HSS F211": "Introduction to Arabic",
+  "HSS F221": "Readings from Drama",
+  "HSS F222": "Linguistics",
+  "HSS F223": "Appreciation of Indian Music",
+  "HSS F224": "English Skills for Academic",
+  "HSS F226": "Postmodernism",
+  "HSS F228": "Phonetics & Spoken English",
+  "HSS F229": "Introduction to Western Music",
+  "HSS F237": "Contemporary Indian English Fiction",
+  "HSS F238": "Sports and Society",
+  "HSS F244": "Crime and New Media",
+  "HSS F245": "Gender, Science and Technology",
+  "HSS F246": "Philosophy of Nāgārjuna",
+  "HSS F247": "Social Informatics",
+  "HSS F248": "Introduction to Disability Studies",
+  "HSS F249": "Politics in India",
+  "HSS F250": "Comics and Visual Culture",
+  "HSS F251": "Introduction to Discourse and Conversational Analysis",
+  "HSS F252": "International Law",
+  "HSS F266": "Study Project",
+  "HSS F311": "Introduction to Videogame Studies",
+  "HSS F313": "Introduction to Contemporary Arts",
+  "HSS F316": "Popular Literature and Culture of South Asia",
+  "HSS F318": "Introduction to Anthropology",
+  "HSS F325": "Cinematic Adaptation",
+  "HSS F326": "Humanities and Design",
+  "HSS F327": "Contemporary Drama",
+  "HSS F329": "Musicology – An – Introduction",
+  "HSS F330": "Appreciation of Art",
+  "HSS F331": "Sankara’s Thoughts",
+  "HSS F332": "Cinematic Art",
+  "HSS F333": "Comparative Religion",
+  "HSS F334": "Srimad Bhagavad Gita",
+  "HSS F335": "Literary Criticism",
+  "HSS F336": "Modern Fiction",
+  "HSS F337": "English Literary Forms and Movements",
+  "HSS F338": "Comparative Indian Literature",
+  "HSS F339": "Theatre Art Acting and Production",
+  "HSS F340": "Post Colonial Literatures",
+  "HSS F342": "Advanced Communicative English",
+  "HSS F347": "Introduction to Carnatic Music",
+  "HSS F348": "Introduction to Hindustani Music",
+  "HSS F349": "Ecocriticism",
+  "HSS F350": "Human Rights: History, Theory & Practice",
+  "HSS F351": "Social and Political Ecology",
+  "HSS F352": "Technology, Work and Society",
+  "HSS F353": "Philosophy of Aesthetics",
+  "HSS F354": "Introduction to Islamic Economy",
+  "HSS F355": "Dictatorship, Democracy & Development",
+  "HSS F356": "Social Movements and",
+  "HSS F364": "Political Economy of Gulf Cooperation Council States",
+  "HSS F365": "Science of Sustainable Happiness",
+  "HSS F368": "Asian Cinemas and Cultures",
+  "HSS F369": "Caste and Gender in India",
+  "HSS F371": "Cities-Life, Issues and Conflicts",
+  "HSS F372": "Introduction to Social Psychology",
+  "HSS F373": "Shakespeare and Popular Culture",
+  "HSS F374": "Urban Modernity and the Renewal of Paris",
+  "HSS F399": "Introduction to American Literature",
+  "SANS F111": "Sanskrit",
+  "BITS F211": "Introduction to IPR",
+  "BITS F212": "Introduction to Human Rights",
+  "BITS F213": "Introduction to Environmental studies",
+  "BITS F215": "Applications of Bio-Medical Instrumentation Techniques in Healthcare",
+  "BITS F217": "Environment, Development and Climate Change",
+  "BITS F225": "Environmental Studies",
+  "BITS F319": "Negotiation Skills and Techniques",
+  "BITS F320": "Managerial Skills",
+  "BITS F321": "Legal and Economic",
+  "BITS F333": "Project on Organisational Aspects",
+  "BITS F334": "Project on Organisational Aspects",
+  "BITS F372": "Data Communications and Networks",
+  "BITS F381": "TIC Projects",
+  "BITS F383": "TIC Projects",
+  "BITS F398": "Creative Multimedia",
+  "BITS F414": "Introduction to Bioinformatics",
+  "BITS F428": "Essentials of Strategic Management",
+  "BITS F431": "Flexible Manufacturing Systems",
+  "BITS F441": "Robotics",
+  "BITS F442": "Remote Sensing and Image Processing",
+  "BITS F444": "Artificial Intelligence",
+  "BITS F445": "Neural Networks and Applications",
+  "BITS F447": "Multimedia Computing",
+  "BITS F448": "Retail Management Systems",
+  "BITS F449": "Financial Engineering",
+  "BITS F461": "Software Engineering",
+  "BITS F462": "Renewable Energy",
+  "BITS F468": "New Venture Creation",
+  "BITS F469": "Financing Infrastructure Projects",
+  "BITS F488": "Services Management Systems",
+  "BITS F490": "Project Management",
+  "BITS F493": "Business Analysis and Valuation",
+  "BITS F494": "Environmental Impact Assessment",
+  "BITS G516": "Introduction to Business Sustainability",
+  "BITS G517": "Cross Cultural Management",
+  "MGTS F351": "Organisational Behaviour",
+  "PHY F221": "Modern Physics",
+  "PHY F345": "Quantum Mechanics for Engineers"
+ }
+}
