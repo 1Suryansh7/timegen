@@ -29,6 +29,9 @@ for (const y of [1, 2, 3, 4, 5]) for (const d in E.DEG) for (const d2 of ['', ..
     if (f[0].moves.length > 1) ok(!parts.some(([q, z]) => !(q === id && z === k) && byId.get(q).kinds[z].some(s => { const v = { ...r, [q]: { ...r[q], [z]: s.n } }; if (byId.get(q).shared) v[q].L = byId.get(q).kinds.L.find(l => l.t.join() === s.t.join()).n; return !naive(v).length; })), `${tag} changed ${f[0].moves.length} when 1 would do`);
   }
 }
+for (const d in E.DEG) if (d[0] === 'A' && E.STARTED[d] !== 2026) ok(E.cdcs({ year: 2, deg: d, deg2: '' }).filter(x => x.id === 'BITS F225').length === 1, d + ' second year needs EVS once');
+const al = E.cdcs({ year: 1, deg: 'AL', deg2: '' }).map(x => x.id); ok(al.length === 8 && al.every(i => byId.has(i)) && al.includes('CHE U140'), 'AL first-year set');
+ok(Object.keys(E.UNSURE).every(d => E.DEG[d] && E.FIRST[d]), 'note for an unknown branch');
 console.log('repairs:', fixed, 'solved,', none, 'proven impossible, slowest', slow, 'ms');
 const st = { year: 2, deg: 'AA', deg2: '' }, ids = E.cdcs(st).map(x => x.id || x.any[0]); let t0 = Date.now(); const tally = {}, half = Object.fromEntries(ids.slice(0, 3).map(i => [i, { L: 'L1' }]));
 for (const c of TT.courses) if (E.catalogue(st)[c.id].cat && !ids.includes(c.id)) { const r = E.probe(c.id, ids, half); tally[r.is] = (tally[r.is] || 0) + 1; ok(r.is === 'fits' || r.with, 'probe without a reason ' + c.id); } console.log('probing every course:', tally, Date.now() - t0, 'ms');

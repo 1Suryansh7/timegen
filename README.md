@@ -21,7 +21,7 @@ When BITS publishes a new timetable PDF (needs `pip install pymupdf`):
     python tools/build_data.py "path/to/Timetable.pdf"
     node tools/test_engine.js
 
-Also change the date in the note under the course list (`app.js`, search for "tentative timetable of"). First-year sets are at the top of `engine.js` (`COMMON` and `FIRST`).
+Also change the date in the note under the course list (`app.js`, search for "tentative timetable of"). First-year sets are at the top of `engine.js` (`COMMON` and `FIRST`). When a branch's own course is confirmed (AL is a guess for now), fix it in `FIRST` and delete its line from `UNSURE`.
 
 ## Where the lists come from
 - Courses, sections, times, rooms, exams: tentative timetable PDF, 23 December 2026.
