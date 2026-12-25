@@ -6,17 +6,19 @@ const KIND = { L: 'Lecture', T: 'Tutorial', P: 'Practical' };
 const DEG = {
   A1: 'B.E. Chemical', A2: 'B.E. Civil', A3: 'B.E. Electrical and Electronics', A4: 'B.E. Mechanical', A5: 'B.Pharm.', A7: 'B.E. Computer Science', A8: 'B.E. Electronics and Instrumentation',
   AA: 'B.E. Electronics and Communication', AB: 'B.E. Manufacturing', AD: 'B.E. Mathematics and Computing', AJ: 'B.E. Environmental and Sustainability', AL: 'B.E. Pharmaceutical',
-  B1: 'M.Sc. Biological Sciences', B2: 'M.Sc. Chemistry', B3: 'M.Sc. Economics', B4: 'M.Sc. Mathematics', B5: 'M.Sc. Physics', B7: 'M.Sc. Semiconductor and Nanoscience' };
-const PREFIX = { A1: ['CHE'], A2: ['CE'], A3: ['EEE'], A4: ['ME'], A5: ['PHA'], A7: ['CS'], A8: ['INSTR'], AA: ['ECE', 'EEE'], AB: ['MF'], AD: ['MAC'], AJ: ['ENVS'], AL: ['PHA'], B1: ['BIO'], B2: ['CHEM'], B3: ['ECON', 'FIN'], B4: ['MATH'], B5: ['PHY'], B7: ['SNS'] };
+  B1: 'M.Sc. Biological Sciences', B2: 'M.Sc. Chemistry', B3: 'M.Sc. Economics', B4: 'M.Sc. Mathematics', B5: 'M.Sc. Physics', B7: 'M.Sc. Semiconductor and Nanoscience',
+  D2C: 'M.Sc. General Studies, Communication and Media', D2D: 'M.Sc. General Studies, Development Studies' };
+const CODE = d => d.slice(0, 2);                             // D2's two streams have different CDCs but share one branch code
+const PREFIX = { A1: ['CHE'], A2: ['CE'], A3: ['EEE'], A4: ['ME'], A5: ['PHA'], A7: ['CS'], A8: ['INSTR'], AA: ['ECE', 'EEE'], AB: ['MF'], AD: ['MAC'], AJ: ['ENVS'], AL: ['PHA'], B1: ['BIO'], B2: ['CHEM'], B3: ['ECON', 'FIN'], B4: ['MATH'], B5: ['PHY'], B7: ['SNS'], D2C: ['GS'], D2D: ['GS'] };
 const STARTED = { AL: 2026, AJ: 2025, B7: 2025, AD: 2023 };           // first admission year: no seniors before that
 
 /* First-years (2026 batch). BITS published the semester I packages; semester II is the other half of the same set
    plus the one course each branch adds. No official semester II list was public when this was made. */
 const COMMON = { phy: ['MATH U102', 'MATH U113', 'PHY U101', 'PHY U110', 'CHEM U101', 'CHEM U110', 'BIO U101'], eng: ['MATH U102', 'MATH U113', 'BITS U103', 'BITS U104', 'EEE U111', 'MGTS U102'] };
-const FIRST = { A3: ['phy', 'EEE U141'], A8: ['phy', 'EEE U141'], AA: ['phy', 'EEE U141'], A4: ['phy', 'ME U141'], A7: ['phy', 'CS U141'], AD: ['phy', 'MATH U141'], AJ: ['phy', 'CHE U140'], AL: ['phy', 'CHE U140'], A5: ['phy', 'PHA U214', 'PHA U216'],
+const FIRST = { A3: ['phy', 'EEE U141'], A8: ['phy', 'EEE U141'], AA: ['phy', 'EEE U141'], A4: ['phy', 'ME U141'], A7: ['phy', 'CS U141'], AD: ['phy', 'MATH U141'], AJ: ['phy', 'CHE U140'], AL: ['phy', 'BITS U219'], A5: ['phy', 'PHA U214', 'PHA U216'],
   A1: ['eng', 'CHE U141'], A2: ['eng', 'CE U141'], AB: ['eng', 'ME U141'], B1: ['eng', 'BIO U141'], B2: ['eng', 'CHEM U141'], B3: ['eng', 'EF U211'], B4: ['eng', 'MATH U140'], B5: ['eng', 'PHY U141'], B7: ['eng', 'PHY U140'] };
 /* branches whose own first-year course is still a guess: shown as a note on the Classes page */
-const UNSURE = { AL: 'Your branch’s CDC isn’t confirmed yet. It will most probably be CHE U140, and we’ll update it as soon as we know.' };
+const UNSURE = {};
 const EVS = 'BITS F225', EVS_NOTE = 'BITS’s chart doesn’t list this for your branch this semester. Remove it if you have already cleared it.';
 const charted = (d, y) => (TT.degrees[d]?.cdc[y] || []).includes(EVS);
 const INSTITUTE = ['ECON F211', 'MGTS F211', 'BITS F225'], EARLY = ['BITS F111', 'BITS F114', 'MATH F113', 'ME F112'];
@@ -59,10 +61,10 @@ function cdcs(st) {                                          // [{id}|{any:[ids]
   if (!two) list = one[y] || [];
   else list = TT.degrees[st.deg + st.deg2]?.cdc[y] || (st.year === 2 ? one[2] : st.year === 3 ? [...(one[3] || []), ...(two[2] || []).filter(x => !INSTITUTE.includes(x) && !x.includes('/') && !EARLY.includes(x))] : st.year === 4 ? two[3] : []) || [];
   if (st.year === 2 && st.deg[0] === 'A' && !list.includes(EVS)) list = [...list, EVS];   // every second-year B.E./B.Pharm. gets EVS
-  if (st.year === 2 && st.deg !== 'B3' && !list.some(x => x.includes('/'))) list = [...list, 'ECON/MGTS F211/F211'];   // POE or POM; M.Sc. Economics has its own fixed ones
+  if (st.year === 2 && !list.some(x => x.includes('/') || x === 'MGTS F211' || x === 'ECON F211')) list = [...list, 'ECON/MGTS F211/F211'];   // POE or POM; M.Sc. Economics and Development Studies have a fixed one
   return list.map(x => x.includes('/') ? { any: ['ECON F211', 'MGTS F211'] } : { id: x }).filter(x => x.any || byId.has(x.id));
 }
-const missing = st => st.year === 1 ? [] : [st.deg, st.deg2].filter(Boolean).flatMap(d => (TT.degrees[d]?.missing || []).filter(() => (st.year === 2) === (d === st.deg)));
+const missing = st => st.year === 1 ? [] : st.deg[0] === 'D' ? TT.degrees[st.deg].missing.filter(x => +x.split(' ')[1][1] === st.year) : [st.deg, st.deg2].filter(Boolean).flatMap(d => (TT.degrees[d]?.missing || []).filter(() => (st.year === 2) === (d === st.deg)));
 /* -> {cat, note} or {no: reason}. Cats: CDC, HUEL, ELEC (OPELs and DELs together), REPEAT */
 function classify(c, st) {
   const [pre, num] = c.id.split(' '), newer = c.cod >= 5000, list = cdcs(st), ids = list.flatMap(x => x.any || [x.id]);
@@ -85,8 +87,9 @@ function classify(c, st) {
     return later ? { no: 'This is your own CDC in a later year.' } : { cat: 'REPEAT', note: own === c.id ? 'Your own CDC from another semester. Take it only as a repeat.' : `Same course as your CDC ${own}.` };
   }
   const mine = degs.some(d => PREFIX[d].includes(pre)), listed = degs.some(d => (TT.del[d] || []).includes(c.id));
+  if (listed && st.deg[0] === 'D') return { cat: 'ELEC', own: true, note: TT.huel.includes(c.id) ? 'One of your DELs. It’s in the HUEL list too, but it can count only once.' : undefined };
   if (TT.huel.includes(c.id) && !mine) return { cat: 'HUEL' };
-  if ((pre === 'HSS' || pre === 'GS') && num[0] === 'F') return { cat: 'HUEL', note: HUEL_NOTE };
+  if ((pre === 'HSS' || pre === 'GS') && num[0] === 'F' && !mine) return { cat: 'HUEL', note: HUEL_NOTE };
   const anyCore = Object.entries(TT.degrees).find(([k, v]) => k.length === 2 && v.core.includes(c.id) && !INSTITUTE.includes(c.id));
   if (listed) return { cat: 'ELEC', own: true };
   if (mine && (+num[1] >= 3 || num[0] === 'G')) return { cat: 'ELEC', own: true, note: DEL_NOTE };
@@ -231,5 +234,5 @@ function fixes(courses, picks, must = {}, n = 6, want = {}) {
 }
 const noLunch = picks => { const m = chosen(picks).reduce((m, x) => or(m, x.s.m), [0, 0, 0]); return LONG.filter((_, d) => (dayBits(m, d) & 56) === 56); };
 
-root.Engine = { TT, byId, DEG, FIRST, UNSURE, COMMON, STARTED, KIND, DAYS, LONG, INSTITUTE, sec, at, span, exam, hourText, same, cdcs, missing, classify, catalogue, first, arrange, cost, chosen, clashes, examClashes, probe, suggest, fixes, noLunch, dayBits };
+root.Engine = { TT, byId, DEG, CODE, FIRST, UNSURE, COMMON, STARTED, KIND, DAYS, LONG, INSTITUTE, sec, at, span, exam, hourText, same, cdcs, missing, classify, catalogue, first, arrange, cost, chosen, clashes, examClashes, probe, suggest, fixes, noLunch, dayBits };
 })(typeof window === 'undefined' ? globalThis : window);

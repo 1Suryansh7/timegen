@@ -31,6 +31,14 @@ deg['AJ'] = {'2-2': ['ENVS F221', 'ENVS F222', 'ENVS F223', 'ENVS F224']}
 deg['B7'] = {'2-2': ['SNS F212', 'SNS F213', 'SNS F243', 'SNS F244']}
 # Pharmacy: programme document p.17, plus PHA F217 which this timetable runs alongside them.
 deg['A5']['2-2'] = ['PHA F241', 'PHA F215', 'PHA F244', 'PHA F217', 'MATH F113']
+# General Studies (D2): programme document p.23-24 for the pattern, p.80-81 for the electives. D2C is Communication and Media, D2D is Development Studies.
+deg['D2C'] = {'2-1': ['MATH F211', 'GS F221', 'GS F222', 'GS F223', 'GS F224', 'BITS F225'], '2-2': ['GS F241', 'GS F243', 'GS F244', 'GS F245', 'ECON/MGTS F211/F211'],
+              '3-1': ['GS F321', 'GS F322'], '3-2': ['GS F342', 'GS F343']}
+deg['D2D'] = {'2-1': ['MATH F211', 'GS F211', 'GS F212', 'GS F213', 'ECON F211', 'BITS F225'], '2-2': ['MGTS F211', 'GS F231', 'GS F232', 'GS F233', 'GS F234'],
+              '3-1': ['GS F311', 'GS F312'], '3-2': ['GS F331', 'GS F332', 'GS F333', 'GS F334']}
+dels['D2C'] = ['BITS F385', 'GS F211', 'GS F212', 'GS F231', 'GS F232', 'GS F242', 'GS F311', 'GS F325', 'GS F326', 'GS F327', 'GS F333', 'GS F334', 'GS F344', 'HSS F227', 'HSS F232',
+               'HSS F315', 'HSS F317', 'HSS F319', 'HSS F323', 'HSS F328', 'HSS F341', 'HSS F343', 'HSS F346']
+dels['D2D'] = ['BITS F214', 'BITS F385', 'BITS F399', 'GS F212', 'GS F213', 'HSS F233', 'HSS F234', 'HSS F235', 'HSS F236', 'HSS F312', 'HSS F315', 'HSS F343', 'HSS F344', 'HSS F345', 'HSS F346']
 json.dump({'cdc': deg, 'del': dels, 'huel': codes(t[hstart:hend]), 'titles': titles},
           open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'curriculum.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 print(len(deg), 'degrees', {k: len(v) for k, v in dels.items()}, 'huel', len(codes(t[hstart:hend])), 'titles', len(titles))

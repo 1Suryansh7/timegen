@@ -9,6 +9,7 @@ const random = ids => Object.fromEntries(ids.map(id => { const c = byId.get(id),
 ok(TT.courses.length === 392, 'course count'); ok(TT.courses.filter(c => c.shared).map(c => c.id).join() === 'MGTS U102', 'only MGTS U102 shares its hour');
 let fixed = 0, none = 0, slow = 0;
 for (const y of [1, 2, 3, 4, 5]) for (const d in E.DEG) for (const d2 of ['', ...(d[0] === 'B' && y > 1 ? Object.keys(E.DEG).filter(x => x[0] === 'A') : [])]) {
+  if (y === 1 && !E.FIRST[d]) continue;
   if (E.STARTED[d] > 2027 - y || (d2 && E.STARTED[d2] > 2027 - y)) continue;
   const st = { year: y, deg: d, deg2: d2 }, tag = `${y} ${d}${d2}`, ids = E.cdcs(st).map(x => x.id || x.any[0]), cg = E.catalogue(st), cats = new Set(Object.values(cg).map(v => v.cat).filter(Boolean));
   for (const c of TT.courses) { const k = cg[c.id]; ok(k.no || (y === 1 ? c.cod >= 5000 && k.cat === 'CDC' : c.cod < 5000), tag + ' shows ' + c.id); }
@@ -30,9 +31,11 @@ for (const y of [1, 2, 3, 4, 5]) for (const d in E.DEG) for (const d2 of ['', ..
   }
 }
 for (const d in E.DEG) if (d[0] === 'A' && E.STARTED[d] !== 2026) ok(E.cdcs({ year: 2, deg: d, deg2: '' }).filter(x => x.id === 'BITS F225').length === 1, d + ' second year needs EVS once');
-for (const d in E.DEG) for (const d2 of ['', ...(d[0] === 'B' ? ['A3', 'A7'] : [])]) if (E.STARTED[d] !== 2026) { const n = E.cdcs({ year: 2, deg: d, deg2: d2 }).filter(x => x.any).length; ok(n === (d === 'B3' ? 0 : 1), d + d2 + ' POE or POM choice'); }
+for (const d in E.DEG) for (const d2 of ['', ...(d[0] === 'B' ? ['A3', 'A7'] : [])]) if (E.STARTED[d] !== 2026) { const n = E.cdcs({ year: 2, deg: d, deg2: d2 }).filter(x => x.any).length; ok(n === (d === 'B3' || d === 'D2D' ? 0 : 1), d + d2 + ' POE or POM choice'); }
 for (const y of [1, 3, 4, 5]) for (const d in E.DEG) ok(!E.cdcs({ year: y, deg: d, deg2: '' }).some(x => x.any), `${y} ${d} should not get POE or POM`);
-const al = E.cdcs({ year: 1, deg: 'AL', deg2: '' }).map(x => x.id); ok(al.length === 8 && al.every(i => byId.has(i)) && al.includes('CHE U140'), 'AL first-year set');
+for (const [d, y, want] of [['D2C', 2, 'GS F241,GS F243,GS F244,GS F245,'], ['D2C', 3, 'GS F342,GS F343'], ['D2D', 2, 'MGTS F211,GS F231,GS F233'], ['D2D', 3, 'GS F331,GS F333,GS F334']]) ok(E.cdcs({ year: y, deg: d, deg2: '' }).map(x => x.id).join() === want, `${y} ${d} CDCs`);
+ok(E.missing({ year: 2, deg: 'D2D', deg2: '' }).join() === 'GS F232,GS F234' && E.missing({ year: 3, deg: 'D2D', deg2: '' }).join() === 'GS F332', 'D2D courses not offered');
+const al = E.cdcs({ year: 1, deg: 'AL', deg2: '' }).map(x => x.id); ok(al.length === 8 && al.every(i => byId.has(i)) && al.includes('BITS U219'), 'AL first-year set');
 ok(Object.keys(E.UNSURE).every(d => E.DEG[d] && E.FIRST[d]), 'note for an unknown branch');
 console.log('repairs:', fixed, 'solved,', none, 'proven impossible, slowest', slow, 'ms');
 const st = { year: 2, deg: 'AA', deg2: '' }, ids = E.cdcs(st).map(x => x.id || x.any[0]); let t0 = Date.now(); const tally = {}, half = Object.fromEntries(ids.slice(0, 3).map(i => [i, { L: 'L1' }]));
