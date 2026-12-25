@@ -30,6 +30,8 @@ for (const y of [1, 2, 3, 4, 5]) for (const d in E.DEG) for (const d2 of ['', ..
   }
 }
 for (const d in E.DEG) if (d[0] === 'A' && E.STARTED[d] !== 2026) ok(E.cdcs({ year: 2, deg: d, deg2: '' }).filter(x => x.id === 'BITS F225').length === 1, d + ' second year needs EVS once');
+for (const d in E.DEG) for (const d2 of ['', ...(d[0] === 'B' ? ['A3', 'A7'] : [])]) if (E.STARTED[d] !== 2026) { const n = E.cdcs({ year: 2, deg: d, deg2: d2 }).filter(x => x.any).length; ok(n === (d === 'B3' ? 0 : 1), d + d2 + ' POE or POM choice'); }
+for (const y of [1, 3, 4, 5]) for (const d in E.DEG) ok(!E.cdcs({ year: y, deg: d, deg2: '' }).some(x => x.any), `${y} ${d} should not get POE or POM`);
 const al = E.cdcs({ year: 1, deg: 'AL', deg2: '' }).map(x => x.id); ok(al.length === 8 && al.every(i => byId.has(i)) && al.includes('CHE U140'), 'AL first-year set');
 ok(Object.keys(E.UNSURE).every(d => E.DEG[d] && E.FIRST[d]), 'note for an unknown branch');
 console.log('repairs:', fixed, 'solved,', none, 'proven impossible, slowest', slow, 'ms');

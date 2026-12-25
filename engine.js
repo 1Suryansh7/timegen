@@ -59,6 +59,7 @@ function cdcs(st) {                                          // [{id}|{any:[ids]
   if (!two) list = one[y] || [];
   else list = TT.degrees[st.deg + st.deg2]?.cdc[y] || (st.year === 2 ? one[2] : st.year === 3 ? [...(one[3] || []), ...(two[2] || []).filter(x => !INSTITUTE.includes(x) && !x.includes('/') && !EARLY.includes(x))] : st.year === 4 ? two[3] : []) || [];
   if (st.year === 2 && st.deg[0] === 'A' && !list.includes(EVS)) list = [...list, EVS];   // every second-year B.E./B.Pharm. gets EVS
+  if (st.year === 2 && st.deg !== 'B3' && !list.some(x => x.includes('/'))) list = [...list, 'ECON/MGTS F211/F211'];   // POE or POM; M.Sc. Economics has its own fixed ones
   return list.map(x => x.includes('/') ? { any: ['ECON F211', 'MGTS F211'] } : { id: x }).filter(x => x.any || byId.has(x.id));
 }
 const missing = st => st.year === 1 ? [] : [st.deg, st.deg2].filter(Boolean).flatMap(d => (TT.degrees[d]?.missing || []).filter(() => (st.year === 2) === (d === st.deg)));
