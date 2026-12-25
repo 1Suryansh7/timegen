@@ -6,7 +6,7 @@ const YEARS = ['First', 'Second', 'Third', 'Fourth', 'Fifth'];
 const WANT = { late: 'No 8 am classes', sat: 'Saturday free', lunch: 'Time for lunch', tight: 'Fewer gaps', early: 'Done by 4 pm' };
 const GROUP = { HUEL: ['HUELs', 'Humanities electives. You need 8 creds over your degree.'], ELEC: ['OPELs/DELs', 'Your branch’s own electives come first, then everything open to you.'], REPEAT: ['Repeats', 'Compulsory courses you may still have to clear.'] };
 const VIEWS = { build: 'Classes', week: 'My week', exams: 'Exams' };
-const HUE = [248, 45, 168, 300, 20, 215, 140, 335, 75, 275], KEY = 'timetable-v1';
+const HUE = [248, 58, 168, 300, 105, 215, 335, 140, 80, 275], KEY = 'timetable-v1';
 let focus = '', prefs = false, S = { year: 0, deg: '', deg2: '', plans: {}, want: { lunch: true } }, undo = null, spin = null, q = '', dq = '', group = 'HUEL', onlyFit = true;
 
 /* ---------- state: courses on the list, sections chosen, and which of those the student chose personally ---------- */
@@ -236,10 +236,18 @@ function ask(html, acts) {
 
 /* ---------- other views ---------- */
 const empty = t => `<div class="void"><p>${t}</p><a class="btn main" href="#build">Pick classes</a></div>`;
+/* the whole week on one screen, made to be screenshotted: the grid, then every course with its sections */
+function sheet(days) {
+  const all = days.flat(), from = Math.min(...all.map(b => b.s)), to = Math.max(...all.map(b => b.s + b.n)), use = days[5].length ? 6 : 5, at = (c, r, n) => `grid-area:${r}/${c}/span ${n}`;
+  return `<div class="sheet" style="--d:${use};--r:${to - from}">${days.slice(0, use).map((_, d) => `<h2 style="${at(d + 2, 1, 1)}"><span>${E.LONG[d]}</span><span>${E.DAYS[d]}</span></h2>`).join('')}${Array.from({ length: to - from }, (_, i) => `<time style="${at(1, i + 2, 1)}">${(i + from + 6) % 12 + 1}<span>${i + from < 5 ? ' am' : ' pm'}</span></time><hr style="grid-area:${i + 2}/2/auto/-1">`).join('')}${days.slice(0, use).flatMap((l, d) => l.map(b => `<div class="cell ${look(b.id, b.k)}${b.bad ? ' bad' : ''}" style="${tone(b.id)};${at(d + 2, b.s - from + 2, b.n)};width:calc(${100 / b.w}% - 4px);margin-left:calc(${100 / b.w * b.l}% + 2px)"><div><b>${esc(byId.get(b.id).t)}</b><i>${esc(b.id)}</i><span>${b.ns.join(' + ')}${b.sec.r ? `, ${esc(b.sec.r)}` : ''}</span><small>${esc(team(b.sec))}</small></div></div>`)).join('')}</div>`;
+}
+const chosen = id => kinds(id).map(k => plan().picks[id]?.[k]).filter(Boolean).join(' ');
+const lead = id => { const k = kinds(id).find(k => plan().picks[id]?.[k]); return k ? team(E.sec(id, plan().picks[id][k])) : ''; };
 function week() {
   const p = plan(), days = blocks(p.picks), n = progress(); if (!n.got) return `<div class="page">${shot('storm', 'banner')}<h1>My week</h1><div class="big">${empty('You haven’t picked any classes yet.')}</div></div>`;
-  return `<div class="page">${shot('storm', 'banner')}<h1>My week</h1><p>${n.got < n.all ? `${n.all - n.got} classes still to choose, so this isn’t your full week yet.` : 'Every class you chose, day by day.'}</p><button class="btn noprint" data-print="1" style="margin-top:14px">Print</button><div class="big"><div class="days">${days.map((l, d) => { let at = 0, out = ''; for (const b of l) { if (at && b.s > at) out += `<li class="free"><time>${E.span(at, b.s - 1)}</time><span>Free</span></li>`;
-    out += `<li style="${tone(b.id)}"><time>${E.span(b.s, b.s + b.n - 1)}</time><div><b>${esc(byId.get(b.id).t)}</b><span>${b.bad ? 'Clash. ' : ''}${esc(b.id)} ${b.ns.join(' + ')}, ${part(b.id, b.k).toLowerCase()}${b.sec.r ? `, room ${esc(b.sec.r)}` : ''}</span><span>${esc(team(b.sec))}</span></div></li>`; at = Math.max(at, b.s + b.n); } return `<section><h2>${E.LONG[d]}</h2><ul>${out || '<li class="free"><span>No classes</span></li>'}</ul></section>`; }).join('')}</div></div></div>`;
+  return `<div class="page wk"><header>${shot('storm', 'sky')}<div><h1>My week</h1><p>${E.clashes(p.picks).length ? 'Classes outlined in red clash' : n.got < n.all ? `${n.all - n.got} classes still to choose` : `${YEARS[S.year - 1]} year ${S.deg}${S.deg2 ? ` + ${S.deg2}` : ''}, semester II 2026–27`}</p></div><button class="btn noprint" data-print="1">Print</button></header>
+  ${sheet(days)}<ul class="secs${p.courses.length > 6 ? ' many' : ''}">${p.courses.map(id => `<li style="${tone(id)}"><b>${esc(byId.get(id).t)}</b><span>${esc(id)}</span><i>${chosen(id) || 'Not chosen'}</i>${lead(id) ? `<small>${esc(lead(id))}</small>` : ''}</li>`).join('')}</ul></div>
+  <div class="page daily noprint"><h2>Day by day</h2><div class="days">${days.map((l, d) => l.length ? `<section><h2>${E.LONG[d]}</h2><ul>${l.map(b => `<li style="${tone(b.id)}"><time>${E.span(b.s, b.s + b.n - 1)}</time><div><b>${esc(byId.get(b.id).t)}</b><span>${b.bad ? 'Clash. ' : ''}${esc(b.id)} ${b.ns.join(' + ')}, ${part(b.id, b.k).toLowerCase()}${b.sec.r ? `, room ${esc(b.sec.r)}` : ''}</span><span>${esc(team(b.sec))}</span></div></li>`).join('')}</ul></section>` : '').join('')}</div></div>`;
 }
 function exams() {
   const ids = plan().courses; if (!ids.length) return `<div class="page">${shot('dusk', 'banner')}<h1>Exams</h1><div class="big">${empty('Add courses to see their exams.')}</div></div>`;
