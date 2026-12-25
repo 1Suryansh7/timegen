@@ -40,13 +40,14 @@ const progress = () => { const p = plan(), all = p.courses.flatMap(id => asks(id
 let G = { year: 0, deg: '', deg2: null };
 const starts = (d, y) => !(E.STARTED[d] > 2027 - y), short = d => DEG[d].replace('B.E. ', '').replace('Environmental and Sustainability', 'Environmental').replace('Semiconductor and Nanoscience', 'Semiconductor');
 function gate() {
+  const by = `<p class="maker">Made by ${$('by').innerHTML}</p>`;
   const y = G.year, dual = y > 1 && G.deg[0] === 'B', step = !y ? 1 : !G.deg ? 2 : 3, open = t => Object.keys(DEG).filter(d => d[0] === t && starts(d, y)).sort((a, b) => (a === 'A5') - (b === 'A5')),   // B.Pharm. goes last
     pill = (l, at) => l.map(d => `<button data-${at}="${d}"><i>${d}</i><span>${DEG[d].replace(/^(B\.E\.|M\.Sc\.) /, '')}</span></button>`).join('');
   $('gate').className = `gate s${step}`;
-  $('gate').innerHTML = `${shot(step > 1 ? 'flowers' : root.dataset.theme === 'dark' ? 'night' : 'day', 'shot')}<div class="core">${step === 1 ? `<img class="crest" src="img/bits-logo.png" alt="BITS Pilani" width="92" height="92"><h1>Which year are you in?</h1><p class="lead">BITS Pilani, second semester 2026–27</p><div class="years">${YEARS.map((n, i) => `<button data-year="${i + 1}" aria-label="${n} year">${n}</button>`).join('')}</div>`
-    : step === 2 ? `<button class="back" data-back="1">${YEARS[y - 1]} year</button><h1>${y === 5 ? 'Your M.Sc.?' : 'Your branch?'}</h1>${y === 5 ? `<div class="brs">${pill(open('B'), 'deg')}</div>` : `<div class="cols"><section><h2>B.E.</h2>${pill(open('A'), 'deg')}</section><section><h2>M.Sc.</h2>${pill(open('B'), 'deg')}</section></div>`}`
-    : `<button class="back" data-back="2">${G.deg} ${short(G.deg)}</button><h1>${y === 5 ? 'Your B.E.?' : 'Doing a dual degree?'}</h1><div class="brs">${y < 5 ? '<button class="wide" data-deg2="">No, just this one</button>' : ''}${pill(open('A'), 'deg2')}</div>`}
-<p class="fine">Made by a student. Not run by or endorsed by BITS Pilani. <button data-credits="1">Photo credits</button></p></div>`;
+  $('gate').innerHTML = `${shot(step > 1 ? 'flowers' : root.dataset.theme === 'dark' ? 'night' : 'day', 'shot')}<div class="core">${step === 1 ? `<img class="crest" src="img/bits-logo.png" alt="BITS Pilani" width="92" height="92"><h1>Which year are you in?</h1><p class="lead">BITS Pilani, second semester 2026–27</p>${by}<div class="years">${YEARS.map((n, i) => `<button data-year="${i + 1}" aria-label="${n} year">${n}</button>`).join('')}</div>`
+    : step === 2 ? `<button class="back" data-back="1">${YEARS[y - 1]} year</button><h1>${y === 5 ? 'Your M.Sc.?' : 'Your branch?'}</h1>${by}${y === 5 ? `<div class="brs">${pill(open('B'), 'deg')}</div>` : `<div class="cols"><section><h2>B.E.</h2>${pill(open('A'), 'deg')}</section><section><h2>M.Sc.</h2>${pill(open('B'), 'deg')}</section></div>`}`
+    : `<button class="back" data-back="2">${G.deg} ${short(G.deg)}</button><h1>${y === 5 ? 'Your B.E.?' : 'Doing a dual degree?'}</h1>${by}<div class="brs">${y < 5 ? '<button class="wide" data-deg2="">No, just this one</button>' : ''}${pill(open('A'), 'deg2')}</div>`}
+<p class="fine">Not run by or endorsed by BITS Pilani. <button data-credits="1">Photo credits</button></p></div>`;
   pose(); if (step === 3 && !dual) enter();
 }
 const credits = () => ask(`<h2>Photo credits</h2><p>From Wikimedia Commons, cropped to fit.</p><ul class="moves">${Object.values(SHOTS).map(([by, lic, file, what]) => `<li>${what}<span>by <a href="https://commons.wikimedia.org/wiki/File:${file}" target="_blank" rel="noopener">${by}</a>, <a href="https://creativecommons.org/licenses/by-sa/${lic.slice(-3)}/" target="_blank" rel="noopener">${lic}</a></span></li>`).join('')}</ul>`, [['Close', null, 'quiet']]);
