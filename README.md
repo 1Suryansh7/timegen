@@ -12,6 +12,7 @@ Run it: `python -m http.server 8152 --directory TimeGen`, then open http://local
 | `lines.js` | The slow background lines |
 | `engine.js` | Who can take what, clash checks, clash fixes, filling in from preferences, suggestions |
 | `data.js` | Every course and section. Made by the tool below, don't edit by hand |
+| `ABROAD` in `engine.js` | The 2+2 programmes at Pilani campus: second-year CDCs and first-year sets |
 | `tools/curriculum.json` | CDC, DEL and HUEL lists. Correct mistakes here, then rebuild |
 | `tools/build_data.py` | Reads the timetable PDF and writes `data.js` |
 | `tools/test_engine.js` | Checks every degree and year |
@@ -28,5 +29,6 @@ Also change the date in the note under the course list (`app.js`, search for "te
 - CDCs: BITS semester charts and ChronoFactorem's public list (MIT licence, crux-bphc/chronofactorem-rewrite).
 - DELs and HUELs: BITS "Details of Programmes" PDF, 2022. Newer courses are placed by department and marked in the app.
 - First-year sets: worked out from the semester I 2026-27 registration package. BITS had not published a semester II one.
+- 2+2 programmes: second-year courses from BITS's equivalency mapping PDFs (Buffalo, RPI, Iowa State, CentraleSupelec) and bitsrmit.in (RMIT). First-year sets are what is left after the official 2+2 semester I packages of 31 July 2026; replace them when BITS publishes the semester II ones.
 - Photos: Wikimedia Commons, cropped and resized. `day.jpg` by JRDkg, `night.jpg` by Gorlapraveen123, `flowers.jpg` by Sankhyac, `storm.jpg` by Sanyam.wikime (all CC BY-SA 4.0), `dusk.jpg` by Vinwe (CC BY-SA 3.0). Keep the "Photo credits" link on the first page; the licences require it.
 - Logo: from the cover of the timetable PDF. It is a BITS Pilani trademark, so keep the "Not run by or endorsed by BITS Pilani" line next to it.

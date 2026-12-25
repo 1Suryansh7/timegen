@@ -11,6 +11,7 @@ let fixed = 0, none = 0, slow = 0;
 for (const y of [1, 2, 3, 4, 5]) for (const d in E.DEG) for (const d2 of ['', ...(d[0] === 'B' && y > 1 ? Object.keys(E.DEG).filter(x => x[0] === 'A') : [])]) {
   if (y === 1 && !E.FIRST[d]) continue;
   if (E.STARTED[d] > 2027 - y || (d2 && E.STARTED[d2] > 2027 - y)) continue;
+  if (E.ABROAD[d2] || (E.ABROAD[d] && y > 2)) continue;       // 2+2 students are abroad from third year
   const st = { year: y, deg: d, deg2: d2 }, tag = `${y} ${d}${d2}`, ids = E.cdcs(st).map(x => x.id || x.any[0]), cg = E.catalogue(st), cats = new Set(Object.values(cg).map(v => v.cat).filter(Boolean));
   for (const c of TT.courses) { const k = cg[c.id]; ok(k.no || (y === 1 ? c.cod >= 5000 && k.cat === 'CDC' : c.cod < 5000), tag + ' shows ' + c.id); }
   if (y === 1) ok(![...cats].some(k => ['HUEL', 'ELEC', 'REPEAT'].includes(k)), tag + ' electives visible'); else ok(cats.has('HUEL') && cats.has('ELEC'), tag + ' has no electives');
@@ -31,10 +32,21 @@ for (const y of [1, 2, 3, 4, 5]) for (const d in E.DEG) for (const d2 of ['', ..
   }
 }
 for (const d in E.DEG) if (d[0] === 'A' && E.STARTED[d] !== 2026) ok(E.cdcs({ year: 2, deg: d, deg2: '' }).filter(x => x.id === 'BITS F225').length === 1, d + ' second year needs EVS once');
-for (const d in E.DEG) for (const d2 of ['', ...(d[0] === 'B' ? ['A3', 'A7'] : [])]) if (E.STARTED[d] !== 2026) { const n = E.cdcs({ year: 2, deg: d, deg2: d2 }).filter(x => x.any).length; ok(n === (d === 'B3' || d === 'D2D' ? 0 : 1), d + d2 + ' POE or POM choice'); }
+for (const d in E.DEG) for (const d2 of ['', ...(d[0] === 'B' ? ['A3', 'A7'] : [])]) if (E.STARTED[d] !== 2026) { const n = E.cdcs({ year: 2, deg: d, deg2: d2 }).filter(x => x.any).length; ok(n === (['B3', 'D2D', 'A4RPI'].includes(d) ? 0 : 1), d + d2 + ' POE or POM choice'); }
 for (const y of [1, 3, 4, 5]) for (const d in E.DEG) ok(!E.cdcs({ year: y, deg: d, deg2: '' }).some(x => x.any), `${y} ${d} should not get POE or POM`);
 for (const [d, y, want] of [['D2C', 2, 'GS F241,GS F243,GS F244,GS F245,'], ['D2C', 3, 'GS F342,GS F343'], ['D2D', 2, 'MGTS F211,GS F231,GS F233'], ['D2D', 3, 'GS F331,GS F333,GS F334']]) ok(E.cdcs({ year: y, deg: d, deg2: '' }).map(x => x.id).join() === want, `${y} ${d} CDCs`);
 ok(E.missing({ year: 2, deg: 'D2D', deg2: '' }).join() === 'GS F232,GS F234' && E.missing({ year: 3, deg: 'D2D', deg2: '' }).join() === 'GS F332', 'D2D courses not offered');
+// 2+2: the official semester I packages of 31 July 2026 plus our semester II set must make up the whole first-year set, with nothing twice
+const PKG = { A3: 'BITS U103,EEE U111,CHEM U101,CHEM U110,MATH U101,PHY U101,PHY U110', A7: 'BITS U103,BIO U101,CHEM U101,CHEM U110,MATH U101,PHY U101,PHY U110' }; PKG.AA = PKG.A3; PKG.A4 = PKG.A7; const RMIT = PKG.A7.replace('BITS U103', 'BITS F234');
+const REG = ['CS U111', 'MATH U101', 'BITS U103', 'MGTS U102', 'BITS U104', 'EEE U111'];   // what regular A-branches took in semester I
+for (const d in E.ABROAD) {
+  const a = E.ABROAD[d], got = (a.at === 'RMIT' ? RMIT : PKG[a.base]).split(','), now = E.cdcs({ year: 1, deg: d, deg2: '' }).map(x => x.id), reg = E.cdcs({ year: 1, deg: a.base, deg2: '' }).map(x => x.id);
+  const full = [...new Set([...REG, ...reg, 'PHY U101', 'PHY U110', 'CHEM U101', 'CHEM U110', 'BIO U101', 'BITS U103', 'CS U111', 'BITS U104', 'MGTS U102', 'EEE U111', 'MATH U101'])].sort().join();
+  ok(now.every(i => byId.has(i)) && !now.some(i => got.includes(i)) && [...got, ...now].map(i => i === 'BITS F234' ? 'BITS U103' : i).sort().join() === full, d + ' first-year set');
+  const two = E.cdcs({ year: 2, deg: d, deg2: '' }).flatMap(x => x.any || [x.id]), cr = two.reduce((n, i) => n + byId.get(i).u, 0) - (two.includes('MGTS F211') ? 3 : 0);
+  ok(a.two.every(i => i.includes('/') || two.includes(i)) && two.includes('BITS F225') && cr <= 25, d + ' second-year set');
+}
+const far = (d, id) => E.catalogue({ year: 2, deg: d, deg2: '' })[id]; ok(far('A7UB', 'CS F241').no && far('A3RPI', 'EEE F243').no && far('AAISU', 'ECE F341').no && far('A3RPI', 'EEE F244').cat === 'REPEAT' && far('A3RPI', 'EEE F341').cat === 'CDC', '2+2 courses done elsewhere');
 const al = E.cdcs({ year: 1, deg: 'AL', deg2: '' }).map(x => x.id); ok(al.length === 8 && al.every(i => byId.has(i)) && al.includes('BITS U219'), 'AL first-year set');
 ok(Object.keys(E.UNSURE).every(d => E.DEG[d] && E.FIRST[d]), 'note for an unknown branch');
 console.log('repairs:', fixed, 'solved,', none, 'proven impossible, slowest', slow, 'ms');

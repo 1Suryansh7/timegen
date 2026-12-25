@@ -19,7 +19,30 @@ const FIRST = { A3: ['phy', 'EEE U141'], A8: ['phy', 'EEE U141'], AA: ['phy', 'E
   A1: ['eng', 'CHE U141'], A2: ['eng', 'CE U141'], AB: ['eng', 'ME U141'], B1: ['eng', 'BIO U141'], B2: ['eng', 'CHEM U141'], B3: ['eng', 'EF U211'], B4: ['eng', 'MATH U140'], B5: ['eng', 'PHY U141'], B7: ['eng', 'PHY U140'] };
 /* branches whose own first-year course is still a guess: shown as a note on the Classes page */
 const UNSURE = {};
+/* B.E. 2+2 programmes at Pilani campus: years 1 and 2 here, 3 and 4 at the partner. Everything branch-like comes from `base`.
+   two  = second-year semester II CDCs in BITS's published 2+2 plans (admissions.bits-pilani.ac.in, equivalency mappings; bitsrmit.in for RMIT)
+   done = semester II CDCs of the base branch that this plan already did in semester I
+   also = what else the plan has this semester
+   first = what is left of the 2026 first-year set after the official 2+2 semester I package of 31 July 2026.
+   Buffalo's two Computer Science options (B.S. Computer Engineering, B.S. Computer Science) share both lists, so they are one entry. */
+const DID_BIO = ['CS U111', 'EEE U111', 'MATH U102', 'MATH U113', 'BITS U104', 'MGTS U102'], DID_EEE = ['CS U111', 'BIO U101', 'MATH U102', 'MATH U113', 'BITS U104', 'MGTS U102'], POEM = 'ECON/MGTS F211/F211';
+const ABROAD = {
+  A2RMIT: { base: 'A2', at: 'RMIT', two: ['CE F241', 'CE F242', 'CE F243', 'CE F244', POEM], first: [...DID_BIO, 'CE U141'], also: 'a HUEL, plus RMIT’s Systems Engineering Principles, which isn’t in this timetable' },
+  A3UB: { base: 'A3', at: 'Buffalo', two: ['EEE F241', 'EEE F242', 'EEE F243', 'EEE F244', POEM], first: [...DID_EEE, 'EEE U141'], also: 'a Thematic Pathway course from Buffalo, which isn’t in this timetable' },
+  A3RPI: { base: 'A3', at: 'RPI', two: ['EEE F241', 'EEE F242', 'EEE F341', POEM], first: [...DID_EEE, 'EEE U141'], done: ['EEE F244'], also: 'an OPEL' },
+  A4RMIT: { base: 'A4', at: 'RMIT', two: ['ME F218', 'ME F219', 'ME F220', 'ME F221', POEM], first: [...DID_BIO, 'ME U141'], also: 'an OPEL, plus RMIT’s Systems Engineering Principles, which isn’t in this timetable' },
+  A4RPI: { base: 'A4', at: 'RPI', two: ['ME F218', 'ME F219', 'ME F220', 'ME F221', 'ME F318', 'ECON F211'], first: [...DID_BIO, 'ME U141'] },
+  A7UB: { base: 'A7', at: 'Buffalo', two: ['CS F211', 'CS F212', 'CS F351', POEM], first: [...DID_BIO, 'CS U141'], also: 'a Thematic Pathway course from Buffalo, which isn’t in this timetable' },
+  A7CSP: { base: 'A7', at: 'CentraleSupélec', two: ['CS F211', 'CS F212', 'CS F241', POEM], first: [...DID_BIO, 'CS U141'], also: 'a French course, which isn’t in this timetable' },
+  AAISU: { base: 'AA', at: 'Iowa State', two: ['ECE F241', 'ECE F242', 'ECE F243', 'ECE F244', POEM], first: [...DID_EEE, 'EEE U141'], also: 'a HUEL' } };
 const EVS = 'BITS F225', EVS_NOTE = 'BITS’s chart doesn’t list this for your branch this semester. Remove it if you have already cleared it.';
+for (const k in ABROAD) {
+  const a = ABROAD[k], b = TT.degrees[a.base];
+  DEG[k] = `${DEG[a.base]}, 2+2 with ${a.at}`; PREFIX[k] = PREFIX[a.base]; STARTED[k] = 2025; TT.del[k] = TT.del[a.base];
+  TT.degrees[k] = { cdc: { 2: [...a.two, EVS] }, core: [...new Set([...b.core, ...a.two.filter(x => x !== POEM)])], missing: [] };
+  COMMON[k] = a.first; FIRST[k] = [k];
+  UNSURE[k] = `BITS hasn’t published the 2+2 list for this semester. This is what’s left after your official semester I package, so match it with yours.${a.at === 'RMIT' ? ' BITS U103 is left out because you took BITS F234.' : ''}`;
+}
 const charted = (d, y) => (TT.degrees[d]?.cdc[y] || []).includes(EVS);
 const INSTITUTE = ['ECON F211', 'MGTS F211', 'BITS F225'], EARLY = ['BITS F111', 'BITS F114', 'MATH F113', 'ME F112'];
 const HUEL_NOTE = 'Not in the 2022 humanities list this site uses, so confirm it counts as a HUEL.';
@@ -82,6 +105,8 @@ function classify(c, st) {
   if (EARLY.includes(c.id)) return { cat: 'REPEAT', note: 'A first-year course. Take it only as a repeat.' };
   if (INSTITUTE.includes(c.id)) return { cat: 'REPEAT', note: 'Compulsory once. Skip it if you have already cleared it.' };
   const own = core.find(x => same(x, c.id));
+  const away = ABROAD[st.deg];
+  if (own && away && !(away.done || []).includes(own) && Object.values(TT.degrees[away.base].cdc).flat().includes(own)) return { no: `In your 2+2 plan this comes later, in the summer term or at ${away.at}.` };
   if (own) {
     const later = [2, 3, 4].some(y => y > st.year && cdcs({ ...st, year: y }).some(x => same(x.id, c.id)));
     return later ? { no: 'This is your own CDC in a later year.' } : { cat: 'REPEAT', note: own === c.id ? 'Your own CDC from another semester. Take it only as a repeat.' : `Same course as your CDC ${own}.` };
@@ -90,7 +115,7 @@ function classify(c, st) {
   if (listed && st.deg[0] === 'D') return { cat: 'ELEC', own: true, note: TT.huel.includes(c.id) ? 'One of your DELs. It’s in the HUEL list too, but it can count only once.' : undefined };
   if (TT.huel.includes(c.id) && !mine) return { cat: 'HUEL' };
   if ((pre === 'HSS' || pre === 'GS') && num[0] === 'F' && !mine) return { cat: 'HUEL', note: HUEL_NOTE };
-  const anyCore = Object.entries(TT.degrees).find(([k, v]) => k.length === 2 && v.core.includes(c.id) && !INSTITUTE.includes(c.id));
+  const anyCore = Object.entries(TT.degrees).find(([k, v]) => k.length === 2 && k !== away?.base && v.core.includes(c.id) && !INSTITUTE.includes(c.id));
   if (listed) return { cat: 'ELEC', own: true };
   if (mine && (+num[1] >= 3 || num[0] === 'G')) return { cat: 'ELEC', own: true, note: DEL_NOTE };
   if (anyCore) return { cat: 'ELEC', note: `A CDC of ${DEG[anyCore[0]]}. You must have cleared the courses it builds on.`, heavy: true };
@@ -234,5 +259,5 @@ function fixes(courses, picks, must = {}, n = 6, want = {}) {
 }
 const noLunch = picks => { const m = chosen(picks).reduce((m, x) => or(m, x.s.m), [0, 0, 0]); return LONG.filter((_, d) => (dayBits(m, d) & 56) === 56); };
 
-root.Engine = { TT, byId, DEG, CODE, FIRST, UNSURE, COMMON, STARTED, KIND, DAYS, LONG, INSTITUTE, sec, at, span, exam, hourText, same, cdcs, missing, classify, catalogue, first, arrange, cost, chosen, clashes, examClashes, probe, suggest, fixes, noLunch, dayBits };
+root.Engine = { TT, byId, DEG, CODE, ABROAD, FIRST, UNSURE, COMMON, STARTED, KIND, DAYS, LONG, INSTITUTE, sec, at, span, exam, hourText, same, cdcs, missing, classify, catalogue, first, arrange, cost, chosen, clashes, examClashes, probe, suggest, fixes, noLunch, dayBits };
 })(typeof window === 'undefined' ? globalThis : window);
