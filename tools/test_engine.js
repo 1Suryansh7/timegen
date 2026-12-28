@@ -6,7 +6,7 @@ const naive = picks => { const seen = {}, out = []; for (const id in picks) { co
 const whole = (picks, ids) => ids.every(id => Object.keys(byId.get(id).kinds).every(k => picks[id]?.[k]));
 let seed = 11; const rnd = n => (seed = seed * 16807 % 2147483647) % n;
 const random = ids => Object.fromEntries(ids.map(id => { const c = byId.get(id), p = {}; for (const k in c.kinds) p[k] = c.kinds[k][rnd(c.kinds[k].length)].n; if (c.shared) p.L = c.kinds.L.find(l => l.t.join() === E.sec(id, p.T).t.join()).n; return [id, p]; }));
-ok(TT.courses.length === 392, 'course count'); ok(TT.courses.filter(c => c.shared).map(c => c.id).join() === 'MGTS U102', 'only MGTS U102 shares its hour');
+ok(TT.courses.length === 393, 'course count'); ok(TT.courses.filter(c => c.shared).map(c => c.id).join() === 'MGTS U102', 'only MGTS U102 shares its hour');
 let fixed = 0, none = 0, slow = 0;
 for (const y of [1, 2, 3, 4, 5]) for (const d in E.DEG) for (const d2 of ['', ...(d[0] === 'B' && y > 1 ? Object.keys(E.DEG).filter(x => x[0] === 'A') : [])]) {
   if (y === 1 && !E.FIRST[d]) continue;
@@ -48,6 +48,8 @@ for (const d in E.ABROAD) {
 }
 const far = (d, id) => E.catalogue({ year: 2, deg: d, deg2: '' })[id]; ok(far('A7UB', 'CS F241').no && far('A3RPI', 'EEE F243').no && far('AAISU', 'ECE F341').no && far('A3RPI', 'EEE F244').cat === 'REPEAT' && far('A3RPI', 'EEE F341').cat === 'CDC', '2+2 courses done elsewhere');
 const al = E.cdcs({ year: 1, deg: 'AL', deg2: '' }).map(x => x.id); ok(al.length === 8 && al.every(i => byId.has(i)) && al.includes('BITS U219'), 'AL first-year set');
+ok(byId.get('CS U111').kinds.P.length === 5 && byId.get('ECE F241').kinds.T.length === 10, 'rows at the foot of a full page');
+for (const y of [1, 2, 3, 4, 5]) for (const d of y === 1 ? ['A7', 'AA', 'A7UB'] : y === 5 ? ['B3A7'] : y === 2 ? ['A7', 'AA', 'B3', 'A7UB', 'A2RMIT'] : ['A7', 'AA', 'B3']) { const x = E.catalogue({ year: y, deg: d.slice(0, 2) === 'B3' ? 'B3' : d, deg2: d.slice(2, 4) === 'A7' ? 'A7' : '' }), cp = x['CS F111']; ok(y === 1 ? cp.no : cp.cat === 'REPEAT' && cp.note && x['CS U111'].no, `Computer Programming, year ${y} ${d}`); }
 ok(Object.keys(E.UNSURE).every(d => E.DEG[d] && E.FIRST[d]), 'note for an unknown branch');
 console.log('repairs:', fixed, 'solved,', none, 'proven impossible, slowest', slow, 'ms');
 const st = { year: 2, deg: 'AA', deg2: '' }, ids = E.cdcs(st).map(x => x.id || x.any[0]); let t0 = Date.now(); const tally = {}, half = Object.fromEntries(ids.slice(0, 3).map(i => [i, { L: 'L1' }]));

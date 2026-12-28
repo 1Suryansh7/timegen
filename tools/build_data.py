@@ -19,7 +19,9 @@ def rows():
         if 'COURSEWISE TIMETABLE' not in p.get_text() or 'INSTRUCTOR-IN-CHARGE' not in p.get_text(): continue
         spans = sorted({(round(r.y0, 1), round(r.y1, 1)) for r in (x['rect'] for x in p.get_drawings())
                         if r.width < 1 and 5 < r.height < 100 and abs(r.x0 - 396) < 2 and r.y0 > 139})
-        words = [w for w in p.get_text('words') if (w[1] + w[3]) / 2 >= 139 and w[1] < 505]
+        every = [w for w in p.get_text('words') if (w[1] + w[3]) / 2 >= 139]
+        foot = [w[1] for w in every if w[4].startswith('Note:')]     # full pages run lower than others, so find the footer note instead of cutting at a fixed height
+        words = [w for w in every if not any(abs(w[1] - y) < 3 for y in foot)]
         used = 0
         for y0, y1 in spans:
             r = sorted((w for w in words if y0 - .2 <= (w[1] + w[3]) / 2 < y1 + .05), key=lambda w: (round(w[1] / 5), w[0]))

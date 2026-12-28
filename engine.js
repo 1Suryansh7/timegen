@@ -1,6 +1,9 @@
 /* Rules and solving for the timetable planner. No page code in here, so it can be tested with node. */
 (function (root) {
 const TT = root.TT, DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], LONG = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+/* Computer Programming has no classes of its own in this PDF, so repeaters see those of CS U111, its new version, at the old 4 creds. Skipped if BITS lists CS F111 again. */
+const NEWCP = TT.courses.find(c => c.id === 'CS U111');
+if (NEWCP && !TT.courses.some(c => c.id === 'CS F111')) TT.courses.push({ ...NEWCP, id: 'CS F111', cod: 0, t: 'Computer Programming', u: 4, stand: 'CS U111', sec: NEWCP.sec.map(s => ({ ...s })) });
 const byId = new Map(TT.courses.map(c => [c.id, c]));
 const KIND = { L: 'Lecture', T: 'Tutorial', P: 'Practical' };
 const DEG = {
@@ -44,7 +47,8 @@ for (const k in ABROAD) {
   UNSURE[k] = `BITS hasn’t published the 2+2 list for this semester. This is what’s left after your official semester I package, so match it with yours.${a.at === 'RMIT' ? ' BITS U103 is left out because you took BITS F234.' : ''}`;
 }
 const charted = (d, y) => (TT.degrees[d]?.cdc[y] || []).includes(EVS);
-const INSTITUTE = ['ECON F211', 'MGTS F211', 'BITS F225'], EARLY = ['BITS F111', 'BITS F114', 'MATH F113', 'ME F112'];
+const INSTITUTE = ['ECON F211', 'MGTS F211', 'BITS F225'], EARLY = ['BITS F111', 'BITS F114', 'MATH F113', 'ME F112', 'CS F111'];
+const CP_NOTE = 'BITS hasn’t listed CS F111 this semester. These are the classes of its new version, CS U111, which BITS marks as only for the 2026 batch. Ask AUGSD before you count on it.';
 const HUEL_NOTE = 'Not in the 2022 humanities list this site uses, so confirm it counts as a HUEL.';
 const DEL_NOTE = 'Not in the 2022 DEL list this site uses, so confirm it counts as a DEL.';
 
@@ -102,6 +106,7 @@ function classify(c, st) {
   if (ids.includes(c.id)) return { cat: 'CDC', note: c.id === EVS && !charted(st.deg, st.year) ? EVS_NOTE : undefined };
   const twin = ids.find(x => same(x, c.id)); if (twin) return { no: `This is the same course as your CDC, ${twin}.` };
   const degs = [st.deg, st.deg2].filter(Boolean), core = degs.flatMap(d => TT.degrees[d]?.core || []);
+  if (c.stand) return { cat: 'REPEAT', note: CP_NOTE };
   if (EARLY.includes(c.id)) return { cat: 'REPEAT', note: 'A first-year course. Take it only as a repeat.' };
   if (INSTITUTE.includes(c.id)) return { cat: 'REPEAT', note: 'Compulsory once. Skip it if you have already cleared it.' };
   const own = core.find(x => same(x, c.id));

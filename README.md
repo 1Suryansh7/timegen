@@ -12,6 +12,7 @@ Run it: `python -m http.server 8152 --directory TimeGen`, then open http://local
 | `lines.js` | The slow background lines |
 | `engine.js` | Who can take what, clash checks, clash fixes, filling in from preferences, suggestions |
 | `data.js` | Every course and section. Made by the tool below, don't edit by hand |
+| `NEWCP` in `engine.js` | Computer Programming (CS F111) for repeaters. BITS's PDF doesn't list it, so it borrows the classes of CS U111. It switches itself off if a later PDF lists CS F111 |
 | `ABROAD` in `engine.js` | The 2+2 programmes at Pilani campus: second-year CDCs and first-year sets |
 | `tools/curriculum.json` | CDC, DEL and HUEL lists. Correct mistakes here, then rebuild |
 | `tools/build_data.py` | Reads the timetable PDF and writes `data.js` |
