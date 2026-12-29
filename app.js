@@ -17,11 +17,13 @@ const MATHS = ['MATH U102', 'MATH U112', 'MATH U113', 'MATH U114'], look = (id, 
 const NAME = { L: 'Lecture', T: 'Tutorial', P: 'Lab' }, part = (id, k) => byId.get(id).shared ? 'Class' : NAME[look(id, k)];
 const without = (o, ids) => Object.fromEntries(Object.entries(o).filter(([k]) => !ids.includes(k)));
 const own = p => { const o = {}; for (const id in p.mine) for (const k in p.mine[id]) if (p.picks[id]?.[k]) (o[id] ||= {})[k] = p.picks[id][k]; return o; };
-const start = () => ({ courses: E.cdcs(who()).filter(x => x.id).map(x => x.id), picks: {}, mine: {} });
+const start = () => ({ courses: E.cdcs(who()).filter(x => x.id).map(x => x.id), picks: {}, mine: {}, v: 1 });
+/* Lists saved before 29 December 2026 had the wrong course for M.Sc. Biology and Chemistry. Put them right once. */
+const mend = p => { const l = p.courses || [], to = (a, b) => l.includes(b) ? l : l.map(x => x === a ? b : x); return p.v ? l : S.deg === 'B1' ? S.year === 2 ? to('BIO F242', 'BIO F215') : S.year === 3 ? to('BIO F215', 'BIO F242') : l : S.deg === 'B2' && S.year === 2 && l.length ? [...l, 'CHEM F211'] : l; };
 function tidy(p) {                                            // drop anything this timetable no longer has
-  const courses = [...new Set(p.courses || [])].filter(id => byId.has(id) && cat(id)?.cat), picks = {}, mine = {};
+  const courses = [...new Set(mend(p))].filter(id => byId.has(id) && cat(id)?.cat), picks = {}, mine = {};
   for (const id of courses) for (const k in p.picks?.[id] || {}) if (byId.get(id).kinds[k]?.some(s => s.n === p.picks[id][k])) { (picks[id] ||= {})[k] = p.picks[id][k]; if (p.mine?.[id]?.[k]) (mine[id] ||= {})[k] = 1; }
-  return { courses, picks, mine, off: p.off };
+  return { courses, picks, mine, off: p.off, v: 1 };
 }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 function set(next, msg) { undo = { k: key(), old: plan() }; S.plans[key()] = { ...plan(), ...next }; spin = null; draw(); if (msg) toast(msg, true); }

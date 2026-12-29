@@ -268,7 +268,7 @@
    ],
    "2-2": [
     "BIO F241",
-    "BIO F242",
+    "BIO F215",
     "BIO F243",
     "BIO F244",
     "BITS F225"
@@ -281,7 +281,7 @@
    "3-2": [
     "BIO F341",
     "BIO F342",
-    "BIO F215"
+    "BIO F242"
    ]
   },
   "B1A1": {
@@ -295,7 +295,7 @@
    ],
    "2-2": [
     "BIO F241",
-    "BIO F242",
+    "BIO F215",
     "BIO F243",
     "BIO F244",
     "BITS F225"
@@ -312,7 +312,7 @@
    "3-2": [
     "BIO F341",
     "BIO F342",
-    "BIO F215",
+    "BIO F242",
     "CHE F241",
     "CHE F242",
     "CHE F243",
@@ -341,7 +341,7 @@
    ],
    "2-2": [
     "BIO F241",
-    "BIO F242",
+    "BIO F215",
     "BIO F243",
     "BIO F244",
     "BITS F225"
@@ -358,7 +358,7 @@
    "3-2": [
     "BIO F341",
     "BIO F342",
-    "BIO F215",
+    "BIO F242",
     "CE F241",
     "CE F242",
     "CE F243",
@@ -386,7 +386,7 @@
    ],
    "2-2": [
     "BIO F241",
-    "BIO F242",
+    "BIO F215",
     "BIO F243",
     "BIO F244",
     "BITS F225"
@@ -403,7 +403,7 @@
    "3-2": [
     "BIO F341",
     "BIO F342",
-    "BIO F215",
+    "BIO F242",
     "EEE F241",
     "EEE F242",
     "EEE F243",
@@ -431,7 +431,7 @@
    ],
    "2-2": [
     "BIO F241",
-    "BIO F242",
+    "BIO F215",
     "BIO F243",
     "BIO F244",
     "BITS F225"
@@ -448,7 +448,7 @@
    "3-2": [
     "BIO F341",
     "BIO F342",
-    "BIO F215",
+    "BIO F242",
     "ME F218",
     "ME F219",
     "ME F220",
@@ -478,7 +478,7 @@
    ],
    "2-2": [
     "BIO F241",
-    "BIO F242",
+    "BIO F215",
     "BIO F243",
     "BIO F244",
     "BITS F225"
@@ -495,7 +495,7 @@
    "3-2": [
     "BIO F341",
     "BIO F342",
-    "BIO F215",
+    "BIO F242",
     "CS F211",
     "CS F241",
     "CS F212"
@@ -523,7 +523,7 @@
    ],
    "2-2": [
     "BIO F241",
-    "BIO F242",
+    "BIO F215",
     "BIO F243",
     "BIO F244",
     "BITS F225"
@@ -540,7 +540,7 @@
    "3-2": [
     "BIO F341",
     "BIO F342",
-    "BIO F215",
+    "BIO F242",
     "INSTR F241",
     "INSTR F242",
     "INSTR F243",
@@ -568,7 +568,7 @@
    ],
    "2-2": [
     "BIO F241",
-    "BIO F242",
+    "BIO F215",
     "BIO F243",
     "BIO F244",
     "BITS F225"
@@ -585,7 +585,7 @@
    "3-2": [
     "BIO F341",
     "BIO F342",
-    "BIO F215",
+    "BIO F242",
     "ECE F241",
     "ECE F242",
     "ECE F243",
@@ -613,7 +613,7 @@
    ],
    "2-2": [
     "BIO F241",
-    "BIO F242",
+    "BIO F215",
     "BIO F243",
     "BIO F244",
     "BITS F225"
@@ -630,7 +630,7 @@
    "3-2": [
     "BIO F341",
     "BIO F342",
-    "BIO F215",
+    "BIO F242",
     "MAC F241",
     "MAC F242",
     "MAC F243",
@@ -651,7 +651,7 @@
   "B2": {
    "2-1": [
     "MATH F211",
-    "CHEM F211",
+    "CHEM F242",
     "CHEM F212",
     "CHEM F213",
     "CHEM F214",
@@ -660,7 +660,7 @@
    ],
    "2-2": [
     "CHEM F241",
-    "CHEM F242",
+    "CHEM F211",
     "CHEM F243",
     "CHEM F244",
     "BITS F225"
@@ -679,7 +679,7 @@
   "B2A1": {
    "2-1": [
     "MATH F211",
-    "CHEM F211",
+    "CHEM F242",
     "CHEM F212",
     "CHEM F213",
     "CHEM F214",
@@ -688,7 +688,7 @@
    ],
    "2-2": [
     "CHEM F241",
-    "CHEM F242",
+    "CHEM F211",
     "CHEM F243",
     "CHEM F244",
     "BITS F225"
@@ -725,7 +725,7 @@
   "B2A2": {
    "2-1": [
     "MATH F211",
-    "CHEM F211",
+    "CHEM F242",
     "CHEM F212",
     "CHEM F213",
     "CHEM F214",
@@ -734,7 +734,7 @@
    ],
    "2-2": [
     "CHEM F241",
-    "CHEM F242",
+    "CHEM F211",
     "CHEM F243",
     "CHEM F244",
     "BITS F225"
@@ -771,7 +771,7 @@
   "B2A3": {
    "2-1": [
     "MATH F211",
-    "CHEM F211",
+    "CHEM F242",
     "CHEM F212",
     "CHEM F213",
     "CHEM F214",
@@ -780,7 +780,7 @@
    ],
    "2-2": [
     "CHEM F241",
-    "CHEM F242",
+    "CHEM F211",
     "CHEM F243",
     "CHEM F244",
     "BITS F225"
@@ -817,7 +817,7 @@
   "B2A4": {
    "2-1": [
     "MATH F211",
-    "CHEM F211",
+    "CHEM F242",
     "CHEM F212",
     "CHEM F213",
     "CHEM F214",
@@ -826,7 +826,7 @@
    ],
    "2-2": [
     "CHEM F241",
-    "CHEM F242",
+    "CHEM F211",
     "CHEM F243",
     "CHEM F244",
     "BITS F225"
@@ -865,7 +865,7 @@
   "B2A7": {
    "2-1": [
     "MATH F211",
-    "CHEM F211",
+    "CHEM F242",
     "CHEM F212",
     "CHEM F213",
     "CHEM F214",
@@ -874,7 +874,7 @@
    ],
    "2-2": [
     "CHEM F241",
-    "CHEM F242",
+    "CHEM F211",
     "CHEM F243",
     "CHEM F244",
     "BITS F225"
@@ -911,7 +911,7 @@
   "B2A8": {
    "2-1": [
     "MATH F211",
-    "CHEM F211",
+    "CHEM F242",
     "CHEM F212",
     "CHEM F213",
     "CHEM F214",
@@ -920,7 +920,7 @@
    ],
    "2-2": [
     "CHEM F241",
-    "CHEM F242",
+    "CHEM F211",
     "CHEM F243",
     "CHEM F244",
     "BITS F225"
@@ -957,7 +957,7 @@
   "B2AA": {
    "2-1": [
     "MATH F211",
-    "CHEM F211",
+    "CHEM F242",
     "CHEM F212",
     "CHEM F213",
     "CHEM F214",
@@ -966,7 +966,7 @@
    ],
    "2-2": [
     "CHEM F241",
-    "CHEM F242",
+    "CHEM F211",
     "CHEM F243",
     "CHEM F244",
     "BITS F225"
@@ -1003,7 +1003,7 @@
   "B2AD": {
    "2-1": [
     "MATH F211",
-    "CHEM F211",
+    "CHEM F242",
     "CHEM F212",
     "CHEM F213",
     "CHEM F214",
@@ -1012,7 +1012,7 @@
    ],
    "2-2": [
     "CHEM F241",
-    "CHEM F242",
+    "CHEM F211",
     "CHEM F243",
     "CHEM F244",
     "BITS F225"
