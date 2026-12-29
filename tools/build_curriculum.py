@@ -36,6 +36,7 @@ deg['A5']['2-2'] = ['PHA F241', 'PHA F215', 'PHA F244', 'PHA F217', 'MATH F113']
 for k in deg:
     for sem, old, new in {'B1': [('2-2', 'BIO F242', 'BIO F215'), ('3-2', 'BIO F215', 'BIO F242')], 'B2': [('2-1', 'CHEM F211', 'CHEM F242'), ('2-2', 'CHEM F242', 'CHEM F211')]}.get(k[:2], []):
         deg[k][sem] = [new if x == old else x for x in deg[k][sem]]
+    if k[:2] == 'B2': deg[k]['2-2'].remove('CHEM F244'); deg[k]['3-1'].append('CHEM F244')   # students take Physical Chemistry I now, not III; which later semester has III is a guess
 # General Studies (D2): programme document p.23-24 for the pattern, p.80-81 for the electives. D2C is Communication and Media, D2D is Development Studies.
 deg['D2C'] = {'2-1': ['MATH F211', 'GS F221', 'GS F222', 'GS F223', 'GS F224', 'BITS F225'], '2-2': ['GS F241', 'GS F243', 'GS F244', 'GS F245', 'ECON/MGTS F211/F211'],
               '3-1': ['GS F321', 'GS F322'], '3-2': ['GS F342', 'GS F343']}
