@@ -662,13 +662,13 @@
     "CHEM F241",
     "CHEM F211",
     "CHEM F243",
+    "CHEM F244",
     "BITS F225"
    ],
    "3-1": [
     "CHEM F311",
     "CHEM F312",
-    "CHEM F313",
-    "CHEM F244"
+    "CHEM F313"
    ],
    "3-2": [
     "CHEM F341",
@@ -690,6 +690,7 @@
     "CHEM F241",
     "CHEM F211",
     "CHEM F243",
+    "CHEM F244",
     "BITS F225"
    ],
    "3-1": [
@@ -698,8 +699,7 @@
     "CHEM F313",
     "CHE F211",
     "CHE F212",
-    "CHE F213",
-    "CHEM F244"
+    "CHE F213"
    ],
    "3-2": [
     "CHEM F341",
@@ -736,6 +736,7 @@
     "CHEM F241",
     "CHEM F211",
     "CHEM F243",
+    "CHEM F244",
     "BITS F225"
    ],
    "3-1": [
@@ -745,8 +746,7 @@
     "CE F211",
     "CE F231",
     "CE F213",
-    "CE F230",
-    "CHEM F244"
+    "CE F230"
    ],
    "3-2": [
     "CHEM F341",
@@ -782,6 +782,7 @@
     "CHEM F241",
     "CHEM F211",
     "CHEM F243",
+    "CHEM F244",
     "BITS F225"
    ],
    "3-1": [
@@ -791,8 +792,7 @@
     "EEE F211",
     "EEE F212",
     "EEE F215",
-    "EEE F214",
-    "CHEM F244"
+    "EEE F214"
    ],
    "3-2": [
     "CHEM F341",
@@ -828,6 +828,7 @@
     "CHEM F241",
     "CHEM F211",
     "CHEM F243",
+    "CHEM F244",
     "BITS F225"
    ],
    "3-1": [
@@ -837,8 +838,7 @@
     "ME F211",
     "ME F212",
     "ME F216",
-    "ME F217",
-    "CHEM F244"
+    "ME F217"
    ],
    "3-2": [
     "CHEM F341",
@@ -876,6 +876,7 @@
     "CHEM F241",
     "CHEM F211",
     "CHEM F243",
+    "CHEM F244",
     "BITS F225"
    ],
    "3-1": [
@@ -885,8 +886,7 @@
     "CS F214",
     "CS F222",
     "CS F213",
-    "CS F215",
-    "CHEM F244"
+    "CS F215"
    ],
    "3-2": [
     "CHEM F341",
@@ -922,6 +922,7 @@
     "CHEM F241",
     "CHEM F211",
     "CHEM F243",
+    "CHEM F244",
     "BITS F225"
    ],
    "3-1": [
@@ -931,8 +932,7 @@
     "INSTR F211",
     "INSTR F212",
     "INSTR F215",
-    "INSTR F214",
-    "CHEM F244"
+    "INSTR F214"
    ],
    "3-2": [
     "CHEM F341",
@@ -968,6 +968,7 @@
     "CHEM F241",
     "CHEM F211",
     "CHEM F243",
+    "CHEM F244",
     "BITS F225"
    ],
    "3-1": [
@@ -977,8 +978,7 @@
     "ECE F211",
     "ECE F212",
     "ECE F215",
-    "ECE F214",
-    "CHEM F244"
+    "ECE F214"
    ],
    "3-2": [
     "CHEM F341",
@@ -1014,6 +1014,7 @@
     "CHEM F241",
     "CHEM F211",
     "CHEM F243",
+    "CHEM F244",
     "BITS F225"
    ],
    "3-1": [
@@ -1023,8 +1024,7 @@
     "MAC F211",
     "MAC F212",
     "MAC F213",
-    "MAC F214",
-    "CHEM F244"
+    "MAC F214"
    ],
    "3-2": [
     "CHEM F341",

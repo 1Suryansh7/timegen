@@ -48,6 +48,7 @@ for (const d in E.ABROAD) {
 }
 const far = (d, id) => E.catalogue({ year: 2, deg: d, deg2: '' })[id]; ok(far('A7UB', 'CS F241').no && far('A3RPI', 'EEE F243').no && far('AAISU', 'ECE F341').no && far('A3RPI', 'EEE F244').cat === 'REPEAT' && far('A3RPI', 'EEE F341').cat === 'CDC', '2+2 courses done elsewhere');
 const al = E.cdcs({ year: 1, deg: 'AL', deg2: '' }).map(x => x.id); ok(al.length === 8 && al.every(i => byId.has(i)) && al.includes('BITS U219'), 'AL first-year set');
+ok(E.cdcs({ year: 2, deg: 'B2', deg2: '' }).map(x => x.id || 'POE/POM').sort().join() === 'BITS F225,CHEM F211,CHEM F241,CHEM F243,CHEM F244,POE/POM', 'M.Sc. Chemistry second year, from the BITS registration page');
 ok(byId.get('CS U111').kinds.P.length === 5 && byId.get('ECE F241').kinds.T.length === 10, 'rows at the foot of a full page');
 for (const y of [1, 2, 3, 4, 5]) for (const d of y === 1 ? ['A7', 'AA', 'A7UB'] : y === 5 ? ['B3A7'] : y === 2 ? ['A7', 'AA', 'B3', 'A7UB', 'A2RMIT'] : ['A7', 'AA', 'B3']) { const x = E.catalogue({ year: y, deg: d.slice(0, 2) === 'B3' ? 'B3' : d, deg2: d.slice(2, 4) === 'A7' ? 'A7' : '' }), cp = x['CS F111']; ok(y === 1 ? cp.no : cp.cat === 'REPEAT' && cp.note && x['CS U111'].no, `Computer Programming, year ${y} ${d}`); }
 ok(Object.keys(E.UNSURE).every(d => E.DEG[d] && E.FIRST[d]), 'note for an unknown branch');
