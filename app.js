@@ -17,13 +17,19 @@ const MATHS = ['MATH U102', 'MATH U112', 'MATH U113', 'MATH U114'], look = (id, 
 const NAME = { L: 'Lecture', T: 'Tutorial', P: 'Lab' }, part = (id, k) => byId.get(id).shared ? 'Class' : cat(id)?.last ? 'Section' : NAME[look(id, k)];
 const without = (o, ids) => Object.fromEntries(Object.entries(o).filter(([k]) => !ids.includes(k)));
 const own = p => { const o = {}; for (const id in p.mine) for (const k in p.mine[id]) if (p.picks[id]?.[k]) (o[id] ||= {})[k] = p.picks[id][k]; return o; };
-const start = () => ({ courses: E.cdcs(who()).filter(x => x.id).map(x => x.id), picks: {}, mine: {}, v: 3, d: TT.date });
-/* Lists saved before 30 December 2026 had a wrong or missing course for M.Sc. Biology and Chemistry. Put them right once. */
-const mend = p => { const l = p.courses || [], to = (a, b) => l.includes(b) ? l : l.map(x => x === a ? b : x); return p.v > 2 ? l : S.deg === 'B2' && S.year === 2 && l.length ? [...l, ...(p.v === 2 ? ['CHEM F244'] : p.v ? [] : ['CHEM F211'])] : p.v ? l : S.deg === 'B1' ? S.year === 2 ? to('BIO F242', 'BIO F215') : S.year === 3 ? to('BIO F215', 'BIO F242') : l : l; };
+const start = () => ({ courses: E.cdcs(who()).filter(x => x.id).map(x => x.id), picks: {}, mine: {}, v: 4, d: TT.date });
+/* Lists saved before 31 December 2026 had a wrong or missing course for M.Sc. Biology and Chemistry. Put them right once. */
+const mend = p => {
+  const v = p.v || 0, to = (l, a, b) => l.includes(b) ? l : l.map(x => x === a ? b : x), bio = S.deg === 'B1', two = S.year === 2; let l = p.courses || [];
+  if (v < 1 && bio) l = two ? to(l, 'BIO F242', 'BIO F215') : S.year === 3 ? to(l, 'BIO F215', 'BIO F242') : l;
+  if (v < 3 && v !== 1 && S.deg === 'B2' && two && l.length) l = [...l, v ? 'CHEM F244' : 'CHEM F211'];
+  if (v < 4 && bio && two) l = l.filter(x => x !== 'BITS F225');
+  return l;
+};
 function tidy(p) {                                            // drop anything this timetable no longer has
   const courses = [...new Set(mend(p))].filter(id => byId.has(id) && cat(id)?.cat), picks = {}, mine = {};
   for (const id of courses) for (const k in p.picks?.[id] || {}) if (byId.get(id).kinds[k]?.some(s => s.n === p.picks[id][k])) { (picks[id] ||= {})[k] = p.picks[id][k]; if (p.mine?.[id]?.[k]) (mine[id] ||= {})[k] = 1; }
-  return { courses, picks, mine, off: p.off, v: 3, d: TT.date };
+  return { courses, picks, mine, off: p.off, v: 4, d: TT.date };
 }
 /* A new timetable came out since this student last chose: say which of their classes moved. */
 const stale = {}, freshen = () => { const k = key(), p = S.plans[k]; if (p.d !== TT.date && Object.keys(p.picks || {}).length) stale[k] = p; S.plans[k] = tidy(p); };
@@ -264,9 +270,9 @@ function week() {
 const DATES = [['Wed 6 Jan', 'Registration'], ['Thu 7 Jan', 'Classes begin'], ['Sat 23 Jan', 'Last date to substitute courses'], ['Thu 25 Feb', 'Last date to withdraw from courses (tentative)'], ['8–15 Mar', 'Midsems'], ['Thu 29 Apr', 'Last day of classes'], ['3–18 May', 'Compres']];
 function exams() {
   const ids = plan().courses; if (!ids.length) return `<div class="page">${shot('dusk', 'banner')}<h1>Exams</h1><div class="big">${empty('Add courses to see their exams.')}</div></div>`;
-  const at = v => { const [d, s] = v.split(' '); return d + (s[0] === 'F' ? 0 : 1) + (s[2] || 0); }, odd = ids.filter(i => { const { mid, cmp } = byId.get(i); return mid && (mid < '03-08' || mid > '03-16') || cmp && (cmp < '05-03' || cmp > '05-19'); });
+  const at = v => { const [d, s] = v.split(' '); return d + (s[0] === 'F' ? 0 : 1) + (s[2] || 0); }, odd = ids.filter(i => { const { mid, cmp } = byId.get(i); return mid && (mid < '03-08' || mid > '03-16') || cmp > '05-19'; });
   const one = k => { const v = i => byId.get(i)[k], l = ids.filter(v).sort((a, b) => at(v(a)) < at(v(b)) ? -1 : 1), none = ids.filter(i => !v(i)); return `<section><h2>${k === 'mid' ? 'Midsems' : 'Compres'}</h2><ul>${l.map(i => { const e = E.exam(v(i), k), bad = l.filter(j => j !== i && v(j) === v(i)), two = l.some(j => j !== i && v(j).slice(0, 5) === v(i).slice(0, 5)); return `<li class="${bad.length ? 'bad' : ''}" style="${tone(i)}"><b>${e.day}</b><div>${esc(byId.get(i).t)}<span>${esc(i)}, ${e.time}</span>${bad.length ? `<span class="hit">Same slot as ${esc(bad.join(', '))}</span>` : two ? '<span>Two exams this day</span>' : ''}</div></li>`; }).join('')}</ul>${none.length ? `<p class="note" style="margin-top:8px">No date listed for ${esc(none.join(', '))}. Lab exam dates come from the instructor.</p>` : ''}</section>`; };
-  return `<div class="page">${shot('dusk', 'banner')}<h1>Exams</h1><p>Slots belong to the course, so changing sections won’t move them.</p><div class="big"><div class="exams">${one('mid')}${one('cmp')}<section><h2>Dates to know</h2><ul>${DATES.map(([d, t]) => `<li><b>${d}</b><div>${t}</div></li>`).join('')}</ul></section></div>${odd.length ? `<p class="note" style="margin-top:22px">${esc(odd.join(' and '))} ${odd.length > 1 ? 'have exams' : 'has an exam'} outside BITS’s own exam dates (midsems 8 to 15 March, compres 3 to 18 May). That’s what the timetable says, so watch for a correction.</p>` : ''}</div></div>`;
+  return `<div class="page">${shot('dusk', 'banner')}<h1>Exams</h1><p>Slots belong to the course, so changing sections won’t move them.</p><div class="big"><div class="exams">${one('mid')}${one('cmp')}<section><h2>Dates to know</h2><ul>${DATES.map(([d, t]) => `<li><b>${d}</b><div>${t}</div></li>`).join('')}</ul></section></div>${odd.length ? `<p class="note" style="margin-top:22px">${esc(odd.join(' and '))} ${odd.length > 1 ? 'have exams' : 'has an exam'} outside BITS’s own exam dates (midsems 8 to 15 March, compres up to 18 May). That’s what the timetable says, so watch for a correction.</p>` : ''}</div></div>`;
 }
 /* ---------- drawing ---------- */
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
