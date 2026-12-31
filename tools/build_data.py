@@ -1,5 +1,5 @@
 """Read a BITS Pilani timetable PDF and write ../data.js for the website.
-Usage: python build_data.py "Timetable.pdf"
+Usage: python build_data.py "Timetable.pdf" "31 December 2026"   (the date the site shows for it)
 Needs: pip install pymupdf"""
 import json, os, re, sys
 from collections import Counter
@@ -48,7 +48,7 @@ def slots(text):
 
 SMALL = {'and', 'of', 'to', 'for', 'in', 'on', 'the', 'an', 'a', 'with', 'from'}
 KEEP = {'AI', 'CAD', 'IC', 'DSP', 'FPGA', 'FEM', 'VLSI', 'MEMS', 'IPR', 'FB', 'II', 'III', 'IV', 'I', 'CDC', 'SC', 'CHE'}
-FIX = {'BITS F364': 'Human Computer Interaction', 'ECE F344': 'Information Theory and Coding', 'GS F331': 'Techniques in Social Research', 'HSS F329': 'Musicology: An Introduction', 'GS F343': 'Short Film and Video Production',
+FIX = {'CHE F266': 'Study Project', 'HSS F381': 'Environmental Sustainability Ventures', 'MPBA G523': 'IT Project Management', 'PHA G540': 'Modern Pharmaceutical Analytical Techniques', 'EEE G523': 'Processor Architecture and Design', 'BITS F364': 'Human Computer Interaction', 'ECE F344': 'Information Theory and Coding', 'GS F331': 'Techniques in Social Research', 'HSS F329': 'Musicology: An Introduction', 'GS F343': 'Short Film and Video Production',
        'PHA F215': 'Introduction to Molecular Biology and Immunology', 'CHE F243': 'Material Science and Engineering', 'CHE F421': 'Biochemical Engineering', 'CE F415': 'Design of Prestressed Concrete Structures', 'PHY G514': 'Quantum Theory and Applications', 'PHY G515': 'Condensed Matter Physics I',
        'MAC F242': 'Data Structures and Algorithms', 'MATH F422': 'Numerical Methods for Partial Differential Equations', 'BITS U104': 'Foundations of Measurement and Experimentation', 'CHEM U101': 'Atomic Structure, Bonding and Spectroscopy', 'BITS U103': 'Engineering Design and Prototyping',
        'MATH U102': 'Ordinary Differential Equations and Linear Algebra', 'MATH U112': 'Essential Multivariable Calculus and Differential Equations', 'MATH U114': 'Essential Probability and Statistics',
@@ -102,6 +102,11 @@ for pg, r in rows():
             v = f"{d[3:]}-{d[:2]} {s}"
             if c[k] and c[k] != v: problems.append(f"{c['id']}: two {k} dates")
             c[k] = v
+# A higher degree course can be listed twice: once for the 2025 batch and earlier, once (com code 5000 and up) in the new credit hours for the 2026 batch.
+# This site is for first degree students, so keep the earlier one, under whichever title is spelled out better.
+for c in [c for c in courses if c['cod'] >= 5000]:
+    old = next((x for x in courses if x['id'] == c['id'] and x['cod'] < 5000), None)
+    if old: old['raw'] = max(old['raw'], c['raw'], key=len); courses.remove(c)
 for c in courses:
     c['u'] = int(c['u']) if c['u'] == int(c['u']) else c['u']
     c['t'] = FIX.get(c['id']) or (nice(cur['titles'][c['id']]) if c['id'] in cur['titles'] else nice(c['raw']))
@@ -122,7 +127,7 @@ for p in doc:
                 join(re.findall(r'\b[A-Z]{2,5} [FGU]\d{3}\b', ' | '.join(' '.join((x or '').split()) for x in row)))
 by = {}
 for c in courses:
-    if c['id'].split()[1][0] == 'F': by.setdefault(c['t'].lower(), []).append(c['id'])
+    if c['id'].split()[1][0] == 'F' and any(s['t'] for s in c['sec']): by.setdefault(c['t'].lower(), []).append(c['id'])
 for g in by.values(): join(g)
 
 deg = {}
@@ -130,10 +135,19 @@ for k, v in cur['cdc'].items():
     deg[k] = {'cdc': {y: [x for x in v.get(s, []) if x in ids or '/' in x] for y, s in (('2', '2-2'), ('3', '3-2'), ('4', '4-2')) if v.get(s)},
               'missing': [x for s in ('2-2', '3-2', '4-2') for x in v.get(s, []) if '/' not in x and x not in ids],
               'core': sorted({x for s in v for x in v[s] if x in ids})}
-data = {'source': os.path.basename(sys.argv[1]), 'courses': courses, 'degrees': deg,
+# Which sections moved since the timetable before this one, so the site can tell students who already chose them.
+out = os.path.join(here, '..', 'data.js')
+prev = json.loads(open(out, encoding='utf-8').read().strip()[len('window.TT='):].rstrip(';')) if os.path.exists(out) else {'courses': []}
+moved = prev.get('moved', {})
+if prev.get('source') != os.path.basename(sys.argv[1]):
+    now, moved = {c['id']: {s['n']: s['t'] for s in c['sec']} for c in courses}, {}
+    for c in prev['courses']:
+        l = [s['n'] for s in c['sec'] if now.get(c['id'], {}).get(s['n']) != s['t']]
+        if l: moved[c['id']] = l
+data = {'source': os.path.basename(sys.argv[1]), 'date': sys.argv[2], 'moved': moved, 'courses': courses, 'degrees': deg,
         'del': {k: [x for x in v if x in ids] for k, v in cur['del'].items()}, 'huel': [x for x in cur['huel'] if x in ids],
         'same': {k: sorted(v) for k, v in same.items()}}
-open(os.path.join(here, '..', 'data.js'), 'w', encoding='utf-8').write('window.TT=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
+open(out, 'w', encoding='utf-8').write('window.TT=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
 print(len(courses), 'courses', sum(len(c['sec']) for c in courses), 'sections; problems:', problems or 'none')
 print('no time given:', [(c['id'], s['n']) for c in courses for s in c['sec'] if not s['t']])
 if '-v' in sys.argv:

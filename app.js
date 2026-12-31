@@ -14,16 +14,23 @@ const who = () => ({ year: S.year, deg: S.deg, deg2: S.deg2 }), key = () => [S.y
 const cat = id => E.catalogue(who())[id], kinds = id => ['L', 'T', 'P'].filter(k => byId.get(id).kinds[k]), asks = id => kinds(id).filter(k => !(byId.get(id).shared && k === 'L'));
 /* BITS codes first-year maths tutorials as P ("Practical"). They are problem-solving classes, so call them tutorials but keep the P code. */
 const MATHS = ['MATH U102', 'MATH U112', 'MATH U113', 'MATH U114'], look = (id, k) => k === 'P' && MATHS.includes(id) ? 'T' : k;
-const NAME = { L: 'Lecture', T: 'Tutorial', P: 'Lab' }, part = (id, k) => byId.get(id).shared ? 'Class' : NAME[look(id, k)];
+const NAME = { L: 'Lecture', T: 'Tutorial', P: 'Lab' }, part = (id, k) => byId.get(id).shared ? 'Class' : cat(id)?.last ? 'Section' : NAME[look(id, k)];
 const without = (o, ids) => Object.fromEntries(Object.entries(o).filter(([k]) => !ids.includes(k)));
 const own = p => { const o = {}; for (const id in p.mine) for (const k in p.mine[id]) if (p.picks[id]?.[k]) (o[id] ||= {})[k] = p.picks[id][k]; return o; };
-const start = () => ({ courses: E.cdcs(who()).filter(x => x.id).map(x => x.id), picks: {}, mine: {}, v: 3 });
+const start = () => ({ courses: E.cdcs(who()).filter(x => x.id).map(x => x.id), picks: {}, mine: {}, v: 3, d: TT.date });
 /* Lists saved before 30 December 2026 had a wrong or missing course for M.Sc. Biology and Chemistry. Put them right once. */
 const mend = p => { const l = p.courses || [], to = (a, b) => l.includes(b) ? l : l.map(x => x === a ? b : x); return p.v > 2 ? l : S.deg === 'B2' && S.year === 2 && l.length ? [...l, ...(p.v === 2 ? ['CHEM F244'] : p.v ? [] : ['CHEM F211'])] : p.v ? l : S.deg === 'B1' ? S.year === 2 ? to('BIO F242', 'BIO F215') : S.year === 3 ? to('BIO F215', 'BIO F242') : l : l; };
 function tidy(p) {                                            // drop anything this timetable no longer has
   const courses = [...new Set(mend(p))].filter(id => byId.has(id) && cat(id)?.cat), picks = {}, mine = {};
   for (const id of courses) for (const k in p.picks?.[id] || {}) if (byId.get(id).kinds[k]?.some(s => s.n === p.picks[id][k])) { (picks[id] ||= {})[k] = p.picks[id][k]; if (p.mine?.[id]?.[k]) (mine[id] ||= {})[k] = 1; }
-  return { courses, picks, mine, off: p.off, v: 3 };
+  return { courses, picks, mine, off: p.off, v: 3, d: TT.date };
+}
+/* A new timetable came out since this student last chose: say which of their classes moved. */
+const stale = {}, freshen = () => { const k = key(), p = S.plans[k]; if (p.d !== TT.date && Object.keys(p.picks || {}).length) stale[k] = p; S.plans[k] = tidy(p); };
+function news() {
+  const p = stale[key()]; if (!p) return; delete stale[key()];
+  const l = []; for (const id in p.picks) for (const k in p.picks[id]) { const n = p.picks[id][k]; if (byId.has(id) && TT.moved[id]?.includes(n)) { const s = byId.get(id).sec.find(x => x.n === n); l.push(`<li><b>${esc(byId.get(id).t)}</b><span>${esc(id)} ${n}: ${s ? `now ${E.at(s.t)}` : 'no longer offered, so choose another'}</span></li>`); } }
+  ask(`<h2>BITS changed the timetable</h2><p>This site now uses the one from ${TT.date}. ${l.length ? 'These classes of yours moved:' : 'None of your class times moved.'}</p>${l.length ? `<ul class="moves">${l.join('')}</ul>` : ''}<p>Most midsem slots and rooms are different too, so take a new screenshot of your week and exams.</p>`, [['Got it', null, 'main']]);
 }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 function set(next, msg) { undo = { k: key(), old: plan() }; S.plans[key()] = { ...plan(), ...next }; spin = null; draw(); if (msg) toast(msg, true); }
@@ -54,7 +61,7 @@ function gate() {
   pose(); if (step === 3 && !dual && !G.far) enter();
 }
 const credits = () => ask(`<h2>Photo credits</h2><p>From Wikimedia Commons, cropped to fit.</p><ul class="moves">${Object.values(SHOTS).map(([by, lic, file, what]) => `<li>${what}<span>by <a href="https://commons.wikimedia.org/wiki/File:${file}" target="_blank" rel="noopener">${by}</a>, <a href="https://creativecommons.org/licenses/by-sa/${lic.slice(-3)}/" target="_blank" rel="noopener">${lic}</a></span></li>`).join('')}</ul>`, [['Close', null, 'quiet']]);
-function enter() { Object.assign(S, { year: G.year, deg: G.deg, deg2: G.deg2 || '' }); S.plans[key()] = plan() ? tidy(plan()) : start(); focus = ''; undo = spin = null; q = ''; save(); location.hash = 'build'; }
+function enter() { Object.assign(S, { year: G.year, deg: G.deg, deg2: G.deg2 || '' }); if (plan()) freshen(); else S.plans[key()] = start(); focus = ''; undo = spin = null; q = ''; save(); location.hash = 'build'; }
 $('gate').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.credits) return credits(); Lines.nudge();
   if (d.year) G = { year: +d.year, deg: '', deg2: null }; else if (d.far) G.far = true; else if (d.deg) { G.deg = d.deg; if (G.year < 2 || d.deg[0] !== 'B') return enter(); } else if ('deg2' in d) { G.deg2 = d.deg2; return enter(); } else if (d.back === '1') G.year = 0; else G.deg = '', G.far = false;
@@ -70,7 +77,7 @@ function pose() {
 /* ---------- moving between pages ---------- */
 const view = () => location.hash.slice(1) in VIEWS ? location.hash.slice(1) : '';
 function route(e) {
-  const go = () => { const v = view() && plan(); $('gate').hidden = !!v; $('main').hidden = !v; document.body.classList.remove('peeking'); if (v) draw(); else { $('nav').innerHTML = $('me').innerHTML = ''; $('main').innerHTML = ''; G = { year: 0, deg: '', deg2: null }; gate(); } scrollTo(0, 0); };
+  const go = () => { const v = view() && plan(); $('gate').hidden = !!v; $('main').hidden = !v; document.body.classList.remove('peeking'); if (v) { draw(); news(); } else { $('nav').innerHTML = $('me').innerHTML = ''; $('main').innerHTML = ''; G = { year: 0, deg: '', deg2: null }; gate(); } scrollTo(0, 0); };
   if (e && document.startViewTransition && !calm() && !document.hidden) { const t = document.startViewTransition(go); t.ready.catch(() => {}); t.finished.catch(() => {}); } else go();
 }
 
@@ -85,7 +92,7 @@ const squeezed = (id, k, n) => {
 const complete = id => asks(id).every(k => plan().picks[id]?.[k]);
 /* sections that meet at the same time share a row: pick the time, then the teacher */
 function slots(id, k, list) {
-  const p = plan(), by = new Map(); for (const s of list) { const t = E.at(s.t); by.has(t) ? by.get(t).push(s) : by.set(t, [s]); }
+  const p = plan(), by = new Map(); for (const s of list) { const t = cat(id).last ? 'No class hours' : E.at(s.t); by.has(t) ? by.get(t).push(s) : by.set(t, [s]); }
   return [...by].map(([t, l]) => { const bad = hits(id, k, l[0].n), tight = bad.length || p.picks[id]?.[k] === l[0].n ? [] : squeezed(id, k, l[0].n); return `<div class="slot${bad.length ? ' no' : ''}"><div class="when">${t.split(' and ').map(x => `<b>${x}</b>`).join('')}${bad.length ? `<span>Clashes with ${esc(bad.join(', '))}</span>` : tight.length ? `<span>Leaves no room for ${esc(tight.join(', '))}</span>` : ''}</div><div class="who">${l.map(s => `<button class="tile" data-pick="${s.n}" data-id="${esc(id)}" data-k="${k}"${bad.length ? ' data-no="1"' : ''} aria-pressed="${p.picks[id]?.[k] === s.n}"><i>${s.n}</i><span>${esc(team(s))}${s.r ? `<small>Room ${esc(s.r)}</small>` : ''}</span></button>`).join('')}</div></div>`; }).join('');
 }
 const parts = (id, f) => asks(id).map(k => { let l = byId.get(id).kinds[k]; if (f) l = l.filter(s => s.i.some(t => t.toLowerCase().includes(f))); return l.length ? `<h2>${part(id, k)}${byId.get(id).shared ? '<small>The lecture and tutorial share one hour</small>' : l.length > 1 ? `<small>${l.length} sections${look(id, k) !== k ? ', coded P in the BITS timetable' : ''}</small>` : ''}</h2>${slots(id, k, l)}` : ''; }).join('');
@@ -107,7 +114,7 @@ function rail() {
   const p = plan(), bad = new Set(E.clashes(p.picks).flatMap(x => [x.a.id, x.b.id])), gone = E.cdcs(who()).filter(x => x.id && !p.courses.includes(x.id)).map(x => x.id), miss = E.missing(who());
   return `<input class="find" id="find" type="search" placeholder="Find a teacher" aria-label="Find a teacher or course on your list" autocomplete="off" value="${esc(q)}"><ul>${p.courses.map(id => { const a = asks(id), n = a.filter(k => p.picks[id]?.[k]).length; return `<li class="${bad.has(id) ? 'hit ' : ''}${n === a.length ? 'full' : ''}" style="${tone(id)}"><button data-focus="${esc(id)}"${focus === id && !q ? ' aria-current="true"' : ''}><b>${esc(byId.get(id).t)}</b><small>${bad.has(id) ? 'Clashing' : n === a.length ? 'Done' : n ? `${n} of ${a.length} chosen` : a.map(k => part(id, k)).join(', ')}</small></button></li>`; }).join('')}${pairOf() ? `<li style="--t:var(--soft)"><button data-focus="@pair"${focus === '@pair' ? ' aria-current="true"' : ''}><b>POE or POM</b><small>Choose one</small></button></li>` : ''}</ul>
   <div class="adds">${S.year === 1 ? '' : `${creds()}<button class="plus" data-side="HUEL">Add a HUEL</button><button class="plus" data-side="ELEC">Add an OPEL/DEL</button><button class="plus line" data-side="REPEAT">Repeat a course</button>`}${gone.map(i => `<button class="mini" data-add="${esc(i)}">${i === 'BITS F225' ? 'Add EVS (BITS F225)' : `Add ${esc(i)}`}</button>`).join('')}${miss.length ? `<p>Your chart also lists ${esc(miss.join(', '))}, which isn’t in this timetable.</p>` : ''}
-  <p>${S.year === 1 ? 'The usual set for your branch, worked out from semester I. Match it with your own list.' : `CDCs come from BITS’s ${E.ABROAD[S.deg] ? '2+2 plan' : 'semester charts'}.`} Times are from the tentative timetable of 23 December 2026.</p></div>`;
+  <p>${S.year === 1 ? 'The usual set for your branch, worked out from semester I. Match it with your own list.' : `CDCs come from BITS’s ${E.ABROAD[S.deg] ? '2+2 plan' : 'semester charts'}.`} Times, rooms and exams are from BITS’s timetable of ${TT.date}.</p></div>`;
 }
 
 /* ---------- builder: timetable ---------- */
@@ -139,7 +146,7 @@ function trouble() {
 }
 function side() {
   const p = plan(), n = progress(), t = trouble(), u = p.courses.reduce((s, i) => s + byId.get(i).u, 0), full = n.all && n.got === n.all, soft = [], lunch = E.noLunch(p.picks);
-  if (t.built.length) soft.push(`${t.built.join(', ')} clash in BITS’s own tentative timetable, whichever sections you choose. Raise it with AUGSD.`);
+  if (t.built.length) soft.push(`${t.built.join(', ')} clash in BITS’s own timetable, whichever sections you choose. Raise it with AUGSD.`);
   if (left() < 0) soft.push(`${u} creds is over the limit of ${LIMIT}. Remove a course.`); if (lunch.length) soft.push(`No lunch break on ${lunch.join(' or ')}.`);
   if (full) { const on = f => [...new Set(E.chosen(p.picks).flatMap(x => x.s.t.filter(f).map(y => y[0])))].sort().map(d => E.LONG[d]).join(', '), m = [S.want.late && on(y => y[1] === 1) && `8 am classes on ${on(y => y[1] === 1)}`, S.want.sat && on(y => y[0] === 5) && 'Saturday classes', S.want.early && on(y => y[1] > 8) && `classes after 4 pm on ${on(y => y[1] > 8)}`].filter(Boolean); if (m.length) soft.push(`Still has ${m.join(' and ')}. Try another timetable, or change a pick.`); }
   return `${table(p.picks)}<div class="say${t.li.length ? ' bad' : ''}"><b>${t.li.length ? `${t.li.length} clash${t.li.length > 1 ? 'es' : ''} to sort out` : full ? 'All set. Nothing clashes.' : n.got ? 'No clashes so far' : 'Pick a class to begin'}</b>${n.all ? `<span>${n.got} of ${n.all} classes</span>` : ''}</div>
@@ -214,13 +221,13 @@ function drop(id) { const p = plan(); if (focus === id) focus = ''; set({ course
 function item(id, r) {
   const c = byId.get(id), k = cat(id), l = c.kinds.L || c.sec, t = [...new Set(l.flatMap(s => s.i))].slice(0, 2).join(', ');
   const say = r.is === 'full' ? `Needs ${units(c.u)}, you have ${Math.max(0, left())} left` : r.is === 'fits' ? 'Fits' : r.is === 'move' ? 'Fits if a class moves' : r.is === 'same' ? `Same as ${r.with[0]}` : r.exam?.length && !r.time.length ? `Exam clash with ${r.exam[0]}` : r.with.length ? `Clashes with ${r.with.slice(0, 2).join(' and ')}` : 'Doesn’t fit';
-  return `<button data-add="${esc(id)}"><b>${esc(c.t)}</b><span>${c.u ? units(c.u) : ''}</span><span class="w">${esc(id)}, ${l.length > 1 ? `${l.length} lecture slots` : E.at(l[0].t)}${t ? `, ${esc(t)}` : ''}</span><span class="w st ${r.is}">${esc(say)}</span>${k.note ? `<span class="w">${esc(k.note)}</span>` : ''}</button>`;
+  return `<button data-add="${esc(id)}"><b>${esc(c.t)}</b><span>${c.u ? units(c.u) : ''}</span><span class="w">${esc(id)}, ${l.length > 1 ? `${l.length} lecture slots` : k.last ? 'no class hours' : E.at(l[0].t)}${t ? `, ${esc(t)}` : ''}</span><span class="w st ${r.is}">${esc(say)}</span>${k.note ? `<span class="w">${esc(k.note)}</span>` : ''}</button>`;
 }
 function drawer() {
   const p = plan(), cg = E.catalogue(who()), w = dq.toLowerCase().split(/\s+/).filter(Boolean), rank = { fits: 0, move: 1, full: 2, clash: 3, same: 4 };
   const match = c => { const h = `${c.id} ${c.id.replace(' ', '')} ${c.t} ${c.sec.flatMap(s => s.i).join(' ')}`.toLowerCase(); return w.every(x => h.includes(x)); };
-  const l = TT.courses.filter(c => (w.length ? cg[c.id].cat && cg[c.id].cat !== 'CDC' : cg[c.id].cat === group) && !p.courses.includes(c.id) && match(c)).map(c => ({ c, r: fit(c.id) }));
-  const show = l.filter(x => w.length || !onlyFit || x.r.is === 'fits' || x.r.is === 'move').sort((a, b) => rank[a.r.is] - rank[b.r.is] || (cg[b.c.id].own ? 1 : 0) - (cg[a.c.id].own ? 1 : 0) || (cg[a.c.id].heavy ? 1 : 0) - (cg[b.c.id].heavy ? 1 : 0));
+  const l = TT.courses.filter(c => (w.length ? cg[c.id].cat && cg[c.id].cat !== 'CDC' : cg[c.id].cat === group && (!cg[c.id].last || cg[c.id].own)) && !p.courses.includes(c.id) && match(c)).map(c => ({ c, r: fit(c.id) }));
+  const show = l.filter(x => w.length || !onlyFit || x.r.is === 'fits' || x.r.is === 'move').sort((a, b) => (cg[a.c.id].last ? 1 : 0) - (cg[b.c.id].last ? 1 : 0) || rank[a.r.is] - rank[b.r.is] || (cg[b.c.id].own ? 1 : 0) - (cg[a.c.id].own ? 1 : 0) || (cg[a.c.id].heavy ? 1 : 0) - (cg[b.c.id].heavy ? 1 : 0));
   const no = w.length ? TT.courses.filter(c => cg[c.id].no && match(c)).slice(0, 12) : [];
   $('list').innerHTML = show.map(x => item(x.c.id, x.r)).join('') + no.map(c => `<button aria-disabled="true"><b>${esc(c.t)}</b><span></span><span class="w">${esc(c.id)}. ${esc(cg[c.id].no)}</span></button>`).join('') || `<p class="void">${w.length ? 'Nothing matches that this semester.' : left() < 2 ? 'You’ve used your 25 creds. Remove a course to add another.' : 'Nothing here fits right now. Untick the box above to see everything.'}</p>`;
 }
@@ -253,11 +260,13 @@ function week() {
   ${sheet(days)}<ul class="secs${p.courses.length > 6 ? ' many' : ''}">${p.courses.map(id => `<li style="${tone(id)}"><b>${esc(byId.get(id).t)}</b><span>${esc(id)}</span><i>${chosen(id) || 'Not chosen'}</i>${lead(id) ? `<small>${esc(lead(id))}</small>` : ''}</li>`).join('')}</ul></div>
   <div class="page daily noprint"><h2>Day by day</h2><div class="days">${days.map((l, d) => l.length ? `<section><h2>${E.LONG[d]}</h2><ul>${l.map(b => `<li style="${tone(b.id)}"><time>${E.span(b.s, b.s + b.n - 1)}</time><div><b>${esc(byId.get(b.id).t)}</b><span>${b.bad ? 'Clash. ' : ''}${esc(b.id)} ${b.ns.join(' + ')}, ${part(b.id, b.k).toLowerCase()}${b.sec.r ? `, room ${esc(b.sec.r)}` : ''}</span><span>${esc(team(b.sec))}</span></div></li>`).join('')}</ul></section>` : '').join('')}</div></div>`;
 }
+/* from BITS's academic calendar 2026-27 */
+const DATES = [['Wed 6 Jan', 'Registration'], ['Thu 7 Jan', 'Classes begin'], ['Sat 23 Jan', 'Last date to substitute courses'], ['Thu 25 Feb', 'Last date to withdraw from courses (tentative)'], ['8–15 Mar', 'Midsems'], ['Thu 29 Apr', 'Last day of classes'], ['3–18 May', 'Compres']];
 function exams() {
   const ids = plan().courses; if (!ids.length) return `<div class="page">${shot('dusk', 'banner')}<h1>Exams</h1><div class="big">${empty('Add courses to see their exams.')}</div></div>`;
-  const at = v => { const [d, s] = v.split(' '); return d + (s[0] === 'F' ? 0 : 1) + (s[2] || 0); }, odd = ids.filter(i => byId.get(i).mid?.startsWith('03-07'));
+  const at = v => { const [d, s] = v.split(' '); return d + (s[0] === 'F' ? 0 : 1) + (s[2] || 0); }, odd = ids.filter(i => { const { mid, cmp } = byId.get(i); return mid && (mid < '03-08' || mid > '03-16') || cmp && (cmp < '05-03' || cmp > '05-19'); });
   const one = k => { const v = i => byId.get(i)[k], l = ids.filter(v).sort((a, b) => at(v(a)) < at(v(b)) ? -1 : 1), none = ids.filter(i => !v(i)); return `<section><h2>${k === 'mid' ? 'Midsems' : 'Compres'}</h2><ul>${l.map(i => { const e = E.exam(v(i), k), bad = l.filter(j => j !== i && v(j) === v(i)), two = l.some(j => j !== i && v(j).slice(0, 5) === v(i).slice(0, 5)); return `<li class="${bad.length ? 'bad' : ''}" style="${tone(i)}"><b>${e.day}</b><div>${esc(byId.get(i).t)}<span>${esc(i)}, ${e.time}</span>${bad.length ? `<span class="hit">Same slot as ${esc(bad.join(', '))}</span>` : two ? '<span>Two exams this day</span>' : ''}</div></li>`; }).join('')}</ul>${none.length ? `<p class="note" style="margin-top:8px">No date listed for ${esc(none.join(', '))}. Lab exam dates come from the instructor.</p>` : ''}</section>`; };
-  return `<div class="page">${shot('dusk', 'banner')}<h1>Exams</h1><p>Slots belong to the course, so changing sections won’t move them.</p><div class="big"><div class="exams">${one('mid')}${one('cmp')}</div>${odd.length ? `<p class="note" style="margin-top:22px">The timetable gives ${esc(odd.join(', '))} a midsem on Sunday 7 March, but its own calendar starts midsems on Monday 8 March. Watch for a correction.</p>` : ''}</div></div>`;
+  return `<div class="page">${shot('dusk', 'banner')}<h1>Exams</h1><p>Slots belong to the course, so changing sections won’t move them.</p><div class="big"><div class="exams">${one('mid')}${one('cmp')}<section><h2>Dates to know</h2><ul>${DATES.map(([d, t]) => `<li><b>${d}</b><div>${t}</div></li>`).join('')}</ul></section></div>${odd.length ? `<p class="note" style="margin-top:22px">${esc(odd.join(' and '))} ${odd.length > 1 ? 'have exams' : 'has an exam'} outside BITS’s own exam dates (midsems 8 to 15 March, compres 3 to 18 May). That’s what the timetable says, so watch for a correction.</p>` : ''}</div></div>`;
 }
 /* ---------- drawing ---------- */
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -307,6 +316,6 @@ $('theme').onclick = () => { const t = root.dataset.theme === 'dark' ? 'light' :
 addEventListener('hashchange', route);
 document.querySelector('.logo').addEventListener('click', () => { if (!$('gate').hidden) { G = { year: 0, deg: '', deg2: null }; gate(); } });
 
-try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && DEG[o.deg]) { S = { ...S, ...o }; if (plan()) S.plans[key()] = tidy(plan()); } } catch {}
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && DEG[o.deg]) { S = { ...S, ...o }; if (plan()) freshen(); } } catch {}
 route();
 }

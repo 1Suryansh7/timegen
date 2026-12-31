@@ -12,7 +12,6 @@ Run it: `python -m http.server 8152 --directory TimeGen`, then open http://local
 | `lines.js` | The slow background lines |
 | `engine.js` | Who can take what, clash checks, clash fixes, filling in from preferences, suggestions |
 | `data.js` | Every course and section. Made by the tool below, don't edit by hand |
-| `NEWCP` in `engine.js` | Computer Programming (CS F111) for repeaters. BITS's PDF doesn't list it, so it borrows the classes of CS U111. It switches itself off if a later PDF lists CS F111 |
 | `ABROAD` in `engine.js` | The 2+2 programmes at Pilani campus: second-year CDCs and first-year sets |
 | `tools/curriculum.json` | CDC, DEL and HUEL lists. Correct mistakes here, then rebuild |
 | `tools/build_data.py` | Reads the timetable PDF and writes `data.js` |
@@ -20,13 +19,13 @@ Run it: `python -m http.server 8152 --directory TimeGen`, then open http://local
 
 When BITS publishes a new timetable PDF (needs `pip install pymupdf`):
 
-    python tools/build_data.py "path/to/Timetable.pdf"
+    python tools/build_data.py "path/to/Timetable.pdf" "31 December 2026"
     node tools/test_engine.js
 
-Also change the date in the note under the course list (`app.js`, search for "tentative timetable of"). First-year sets are at the top of `engine.js` (`COMMON` and `FIRST`). If a branch's own course is still a guess, put a line for it in `UNSURE` and the Classes page shows it as a note. D2 (General Studies) has no first-year set yet: add it to `FIRST` as `D2C`/`D2D`.
+The date is the one the site shows. The tool also compares the new PDF with the current `data.js`, and students who already made a timetable see which of their classes moved. The dates on the Exams page come from the academic calendar (`DATES` in `app.js`). First-year sets are at the top of `engine.js` (`COMMON` and `FIRST`). If a branch's own course is still a guess, put a line for it in `UNSURE` and the Classes page shows it as a note. D2 (General Studies) has no first-year set yet: add it to `FIRST` as `D2C`/`D2D`.
 
 ## Where the lists come from
-- Courses, sections, times, rooms, exams: tentative timetable PDF, 23 December 2026.
+- Courses, sections, times, rooms, exams: timetable PDF, 31 December 2026.
 - CDCs: BITS semester charts and ChronoFactorem's public list (MIT licence, crux-bphc/chronofactorem-rewrite).
 - DELs and HUELs: BITS "Details of Programmes" PDF, 2022. Newer courses are placed by department and marked in the app.
 - First-year sets: worked out from the semester I 2026-27 registration package. BITS had not published a semester II one.
