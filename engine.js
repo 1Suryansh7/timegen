@@ -35,7 +35,7 @@ const ABROAD = {
   A7UB: { base: 'A7', at: 'Buffalo', two: ['CS F211', 'CS F212', 'CS F351', POEM], first: [...DID_BIO, 'CS U141'], also: 'a Thematic Pathway course from Buffalo, which isn’t in this timetable' },
   A7CSP: { base: 'A7', at: 'CentraleSupélec', two: ['CS F211', 'CS F212', 'CS F241', POEM], first: [...DID_BIO, 'CS U141'], also: 'a French course, which isn’t in this timetable' },
   AAISU: { base: 'AA', at: 'Iowa State', two: ['ECE F241', 'ECE F242', 'ECE F243', 'ECE F244', POEM], first: [...DID_EEE, 'EEE U141'], also: 'a HUEL' } };
-const EVS = 'BITS F225', EVS_NOTE = 'BITS’s chart doesn’t list this for your branch this semester. Remove it if you have already cleared it.';
+const EVS = 'BITS F225';
 for (const k in ABROAD) {
   const a = ABROAD[k], b = TT.degrees[a.base];
   DEG[k] = `${DEG[a.base]}, 2+2 with ${a.at}`; PREFIX[k] = PREFIX[a.base]; STARTED[k] = 2025; TT.del[k] = TT.del[a.base];
@@ -43,7 +43,6 @@ for (const k in ABROAD) {
   COMMON[k] = a.first; FIRST[k] = [k];
   UNSURE[k] = `BITS hasn’t published the 2+2 list for this semester. This is what’s left after your official semester I package, so match it with yours.${a.at === 'RMIT' ? ' BITS U103 is left out because you took BITS F234.' : ''}`;
 }
-const charted = (d, y) => (TT.degrees[d]?.cdc[y] || []).includes(EVS);
 const INSTITUTE = ['ECON F211', 'MGTS F211', 'BITS F225'], EARLY = ['BITS F111', 'BITS F114', 'MATH F113', 'ME F112', 'CS F111', 'BITS F103'];
 const PROJECT = /^[A-Z]+ F(266|366|367|376|377|491)$|^BITS F382$/, THESIS = /^BITS F42[1-4]T$/;   // on the list, but without class hours
 const HUEL_NOTE = 'Not in the 2022 humanities list this site uses, so confirm it counts as a HUEL.';
@@ -78,15 +77,15 @@ const exam = (v, kind) => { if (!v) return null; const [d, s] = v.split(' '), [m
 
 /* ---------- who may take what ---------- */
 const same = (a, b) => a === b || (TT.same[a] || []).includes(b);
-function cdcs(st) {                                          // [{id}|{any:[ids]}] for this semester
+function cdcs(st) {                                          // [{id}|{any:[ids]}, where any is a choice the student makes] for this semester
   if (st.year === 1) { const f = FIRST[st.deg]; return f ? [...COMMON[f[0]], ...f.slice(1)].map(id => ({ id })) : []; }
   const y = String(st.year), one = TT.degrees[st.deg]?.cdc || {}, two = st.deg2 && TT.degrees[st.deg2]?.cdc;
   let list;
   if (!two) list = one[y] || [];
   else list = TT.degrees[st.deg + st.deg2]?.cdc[y] || (st.year === 2 ? one[2] : st.year === 3 ? [...(one[3] || []), ...(two[2] || []).filter(x => !INSTITUTE.includes(x) && !x.includes('/') && !EARLY.includes(x))] : st.year === 4 ? two[3] : []) || [];
-  if (st.year === 2 && st.deg[0] === 'A' && !list.includes(EVS)) list = [...list, EVS];   // every second-year B.E./B.Pharm. gets EVS
   if (st.year === 2 && !list.some(x => x.includes('/') || x === 'MGTS F211' || x === 'ECON F211')) list = [...list, 'ECON/MGTS F211/F211'];   // POE or POM; M.Sc. Economics and Development Studies have a fixed one
-  return list.map(x => x.includes('/') ? { any: ['ECON F211', 'MGTS F211'] } : { id: x }).filter(x => x.any || byId.has(x.id));
+  if (st.year === 2) list = [...list.filter(x => x !== EVS), EVS];   // every second-year chooses whether to take EVS now, so it isn't on the list until they do
+  return list.map(x => x.includes('/') ? { any: ['ECON F211', 'MGTS F211'] } : x === EVS && st.year === 2 ? { any: [EVS] } : { id: x }).filter(x => (x.any || [x.id]).every(i => byId.has(i)));
 }
 const missing = st => st.year === 1 ? [] : st.deg[0] === 'D' ? TT.degrees[st.deg].missing.filter(x => +x.split(' ')[1][1] === st.year) : [st.deg, st.deg2].filter(Boolean).flatMap(d => (TT.degrees[d]?.missing || []).filter(() => (st.year === 2) === (d === st.deg)));
 /* -> {cat, note} or {no: reason}. Cats: CDC, HUEL, ELEC (OPELs and DELs together), REPEAT */
@@ -103,7 +102,7 @@ function classify(c, st) {
   if (THESIS.test(c.id)) return st.year > 3 ? { cat: 'ELEC', last: true, own: true, heavy: true, note: 'No class hours. It counts towards your creds.' } : { no: 'Thesis is for the final year.' };
   if (/^BITS (F41[23]|G56\dT|G629T|G639)$/.test(c.id)) return { no: pre === 'BITS' && num[0] === 'F' ? 'PS-II is full time, so there’s no timetable to plan.' : 'This is for higher degree students.' };
   if (PROJECT.test(c.id)) return { cat: 'ELEC', last: true, own: [st.deg, st.deg2].some(d => d && PREFIX[d].includes(pre)), heavy: true, note: 'No class hours. You need a professor to guide you, so settle that before you register.' };
-  if (ids.includes(c.id)) return { cat: 'CDC', note: c.id === EVS && !charted(st.deg, st.year) ? EVS_NOTE : undefined };
+  if (ids.includes(c.id)) return { cat: 'CDC' };
   const twin = ids.find(x => same(x, c.id)); if (twin) return { no: `This is the same course as your CDC, ${twin}.` };
   const degs = [st.deg, st.deg2].filter(Boolean), core = degs.flatMap(d => TT.degrees[d]?.core || []);
   if (EARLY.includes(c.id)) return { cat: 'REPEAT', note: 'A first-year course. Take it only as a repeat.' };

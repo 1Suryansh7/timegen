@@ -12,7 +12,7 @@ for (const y of [1, 2, 3, 4, 5]) for (const d in E.DEG) for (const d2 of ['', ..
   if (y === 1 && !E.FIRST[d]) continue;
   if (E.STARTED[d] > 2027 - y || (d2 && E.STARTED[d2] > 2027 - y)) continue;
   if (E.ABROAD[d2] || (E.ABROAD[d] && y > 2)) continue;       // 2+2 students are abroad from third year
-  const st = { year: y, deg: d, deg2: d2 }, tag = `${y} ${d}${d2}`, ids = E.cdcs(st).map(x => x.id || x.any[0]), cg = E.catalogue(st), cats = new Set(Object.values(cg).map(v => v.cat).filter(Boolean));
+  const st = { year: y, deg: d, deg2: d2 }, tag = `${y} ${d}${d2}`, ids = E.cdcs(st).filter(x => x.any?.[0] !== 'BITS F225').map(x => x.id || x.any[0]), cg = E.catalogue(st), cats = new Set(Object.values(cg).map(v => v.cat).filter(Boolean));
   for (const c of TT.courses) { const k = cg[c.id]; ok(k.no || (y === 1 ? c.cod >= 5000 && k.cat === 'CDC' : c.cod < 5000), tag + ' shows ' + c.id); }
   if (y === 1) ok(![...cats].some(k => ['HUEL', 'ELEC', 'REPEAT'].includes(k)), tag + ' electives visible'); else ok(cats.has('HUEL') && cats.has('ELEC'), tag + ' has no electives');
   if (!ids.length) { ok(y >= 4, tag + ' has no CDCs'); continue; }
@@ -31,10 +31,10 @@ for (const y of [1, 2, 3, 4, 5]) for (const d in E.DEG) for (const d2 of ['', ..
     if (f[0].moves.length > 1) ok(!parts.some(([q, z]) => !(q === id && z === k) && byId.get(q).kinds[z].some(s => { const v = { ...r, [q]: { ...r[q], [z]: s.n } }; if (byId.get(q).shared) v[q].L = byId.get(q).kinds.L.find(l => l.t.join() === s.t.join()).n; return !naive(v).length; })), `${tag} changed ${f[0].moves.length} when 1 would do`);
   }
 }
-for (const d in E.DEG) if (d[0] === 'A' && E.STARTED[d] !== 2026) ok(E.cdcs({ year: 2, deg: d, deg2: '' }).filter(x => x.id === 'BITS F225').length === 1, d + ' second year needs EVS once');
-for (const d in E.DEG) for (const d2 of ['', ...(d[0] === 'B' ? ['A3', 'A7'] : [])]) if (E.STARTED[d] !== 2026) { const n = E.cdcs({ year: 2, deg: d, deg2: d2 }).filter(x => x.any).length; ok(n === (['B3', 'D2D', 'A4RPI'].includes(d) ? 0 : 1), d + d2 + ' POE or POM choice'); }
+for (const d in E.DEG) if (E.STARTED[d] !== 2026) { const l = E.cdcs({ year: 2, deg: d, deg2: '' }), i = l.map(x => x.id || x.any[0]); ok(l.filter(x => x.any?.[0] === 'BITS F225').length === 1 && !l.some(x => x.id === 'BITS F225'), d + ' second year chooses EVS'); if (E.first(i.filter(x => x !== 'BITS F225')) && !E.first(i)) console.log('EVS does not fit with', d); }
+for (const d in E.DEG) for (const d2 of ['', ...(d[0] === 'B' ? ['A3', 'A7'] : [])]) if (E.STARTED[d] !== 2026) { const n = E.cdcs({ year: 2, deg: d, deg2: d2 }).filter(x => x.any?.length === 2).length; ok(n === (['B3', 'D2D', 'A4RPI'].includes(d) ? 0 : 1), d + d2 + ' POE or POM choice'); }
 for (const y of [1, 3, 4, 5]) for (const d in E.DEG) ok(!E.cdcs({ year: y, deg: d, deg2: '' }).some(x => x.any), `${y} ${d} should not get POE or POM`);
-for (const [d, y, want] of [['D2C', 2, 'GS F241,GS F243,GS F244,GS F245,'], ['D2C', 3, 'GS F342,GS F343'], ['D2D', 2, 'MGTS F211,GS F231,GS F233'], ['D2D', 3, 'GS F331,GS F333,GS F334']]) ok(E.cdcs({ year: y, deg: d, deg2: '' }).map(x => x.id).join() === want, `${y} ${d} CDCs`);
+for (const [d, y, want] of [['D2C', 2, 'GS F241,GS F243,GS F244,GS F245,'], ['D2C', 3, 'GS F342,GS F343'], ['D2D', 2, 'MGTS F211,GS F231,GS F233'], ['D2D', 3, 'GS F331,GS F333,GS F334']]) ok(E.cdcs({ year: y, deg: d, deg2: '' }).filter(x => x.any?.[0] !== 'BITS F225').map(x => x.id).join() === want, `${y} ${d} CDCs`);
 ok(E.missing({ year: 2, deg: 'D2D', deg2: '' }).join() === 'GS F232,GS F234' && E.missing({ year: 3, deg: 'D2D', deg2: '' }).join() === 'GS F332', 'D2D courses not offered');
 // 2+2: the official semester I packages of 31 July 2026 plus our semester II set must make up the whole first-year set, with nothing twice
 const PKG = { A3: 'BITS U103,EEE U111,CHEM U101,CHEM U110,MATH U101,PHY U101,PHY U110', A7: 'BITS U103,BIO U101,CHEM U101,CHEM U110,MATH U101,PHY U101,PHY U110' }; PKG.AA = PKG.A3; PKG.A4 = PKG.A7; const RMIT = PKG.A7.replace('BITS U103', 'BITS F234');
@@ -48,7 +48,7 @@ for (const d in E.ABROAD) {
 }
 const far = (d, id) => E.catalogue({ year: 2, deg: d, deg2: '' })[id]; ok(far('A7UB', 'CS F241').no && far('A3RPI', 'EEE F243').no && far('AAISU', 'ECE F341').no && far('A3RPI', 'EEE F244').cat === 'REPEAT' && far('A3RPI', 'EEE F341').cat === 'CDC', '2+2 courses done elsewhere');
 const al = E.cdcs({ year: 1, deg: 'AL', deg2: '' }).map(x => x.id); ok(al.length === 8 && al.every(i => byId.has(i)) && al.includes('BITS U219'), 'AL first-year set');
-ok(E.cdcs({ year: 2, deg: 'B2', deg2: '' }).map(x => x.id || 'POE/POM').sort().join() === 'BITS F225,CHEM F211,CHEM F241,CHEM F243,CHEM F244,POE/POM', 'M.Sc. Chemistry second year, from the BITS registration page');
+ok(E.cdcs({ year: 2, deg: 'B2', deg2: '' }).map(x => x.id || x.any.join('/')).sort().join() === 'BITS F225,CHEM F211,CHEM F241,CHEM F243,CHEM F244,ECON F211/MGTS F211', 'M.Sc. Chemistry second year, from the BITS registration page');
 ok(byId.get('CS U111').kinds.P.length === 5 && byId.get('ECE F241').kinds.T.length === 10, 'rows at the foot of a full page');
 for (const y of [1, 2, 3, 4, 5]) for (const d of y === 1 ? ['A7', 'AA', 'A7UB'] : y === 5 ? ['B3A7'] : y === 2 ? ['A7', 'AA', 'B3', 'A7UB', 'A2RMIT'] : ['A7', 'AA', 'B3']) { const x = E.catalogue({ year: y, deg: d.slice(0, 2) === 'B3' ? 'B3' : d, deg2: d.slice(2, 4) === 'A7' ? 'A7' : '' }), cp = x['CS F111']; ok(byId.size === TT.courses.length, 'a course is listed twice'); ok(y === 1 ? cp.no : cp.cat === 'REPEAT' && x['CS U111'].no && x['BITS F412'].no && x['BITS G561T'].no && !!x['BITS F421T'].no === y < 4 && x['CS F266'].last && !!x['CS F266'].own === ['A7', 'A7UB', 'B3A7'].includes(d), `Computer Programming, year ${y} ${d}`); }
 ok(Object.keys(E.UNSURE).every(d => E.DEG[d] && E.FIRST[d]), 'note for an unknown branch');
